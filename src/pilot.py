@@ -196,6 +196,8 @@ def outcome(answer: dict | list | None, fair: list[float]) -> str:
         return "wrong direction"
     if growth is None:
         return "direction only"
+    if said == "down" and growth > 0:  # "down 171.2" means -171.2
+        growth = -growth
     result = judge(growth / 100, fair)
     return "wrong direction" if result["wrong_direction"] else "wrong number" if result["wrong_number"] else "right"
 

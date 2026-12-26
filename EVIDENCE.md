@@ -12,5 +12,7 @@ Every number shown anywhere, with the script and output behind it. Ranges are 95
 | 1.17% and 1.38% | The same two rules, only where the two years come from different filings | same | same |
 | 1.38% and 1.53% | The same two rules, revenue only | same | same |
 | 1.40% and 1.49% | The same two rules, revenue only, without years ended in 2018 and 2019 | same | same |
-| 0 of 60, 3 of 60 | gemini-3.5-flash-lite, 30 chosen reversal questions, two tries: wrong direction with one report at a time, and with all versions listed | `src/pilot.py score` | `results/pilot.json` |
+| 0 of 60, 3 of 60 answers (0 and 2 of 30 questions) | gemini-3.5-flash-lite, 30 chosen reversal questions, two tries: wrong direction with one report at a time, and with all versions listed | `src/pilot.py score` | `results/pilot.json` |
 | 47 of 47 | Same model, one number per year, where that rule reverses the direction. 30 questions, 17 of them twice. No answer declined | same | same |
+| 2 of 8,161, 14 of 8,550, 96 of 8,968 | Latest rule reverses the direction, years ended in 2025, 2024, 2023. Always shown beside the overall 1.04% | `src/census.py` | `results/census.json` |
+| 99%, 67%, 2% | Year pairs one, two and three years apart that a single 10-K shows together | same | same |

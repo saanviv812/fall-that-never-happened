@@ -71,35 +71,55 @@ Decision rule: correction 1 and 2. Out of 30 reversal questions, wrong direction
 | gemini-3.5-flash, unfinished | 0 of 6 answers | 1 of 12 answers |
 | gemini-3.6-flash, unfinished | 0 of 4 answers | 0 of 10 answers |
 
+By question, gemini-3.5-flash-lite with `all` was wrong on 0 of 15 where the first rule fails and 2 of 15 where the latest rule fails. The exact 95% range for 2 of 30 is 0.8% to 22.1%, so 20% is not ruled out. The written rule uses the measured share, and it rests on one cheap model.
+
 This is under 20%, so **the headline changes to: which tool design makes AI safe here.** Under the first version of the rule the result would have been "go".
 
 Where the tool gave one number per year and that rule reverses the direction, gemini-3.5-flash-lite gave the wrong direction in 47 of 47 answers (30 questions) and never declined. The arithmetic follows from the design. What was measured is that the model did not stop, although both filing numbers and dates were shown. Unfinished cells: 13 questions of the first and latest designs have one try.
 
-## Part C. Main test, draft for review
-**Question.** From a plain question, how often does an assistant give a false direction with three ways of serving the same data, and what does each cost?
+## Correction 3, 26 December 2026
+After a second round of reviews. The first draft of Part C compared `latest` with `side_by_side` on questions picked because `latest` fails. It could not lose, so it was dropped before any question was asked.
+- Scoring: "down 171.2" now means -171.2. This moves one answer, on an unchanged question, from wrong to right. No deciding cell changes.
+- Part A now shows each year. The latest rule reverses 2 of 8,161 comparisons for 2025, 14 of 8,550 for 2024 and 96 of 8,968 for 2023. So it is almost safe for the newest year and not for older ones. The overall 1.04% is never shown without this.
+- One 10-K shows both years for 99% of comparisons one year apart, 67% two years apart and 2% three years apart.
 
-**Same agent, same model, same questions. Only the tool differs.**
-| Tool | Returns for a company, measure and year |
+## Part C. Main test, version 2
+**Question.** An assistant can be given every version of a number, or one matched pair from a single report. Does the matched pair prevent false directions that the full list allows, and what does it cost in questions it cannot answer?
+
+**Two tools, same agent, same prompt, same model, same questions**
+| Tool | Returns |
 |---|---|
-| `latest` | The newest value for the year asked. The agent calls it once for each year |
-| `all` | Every version, with filing number and date |
-| `side_by_side` | Both years from one filing, the filing number, and any other version as a note. If no filing shows both years, it says so and gives no growth |
+| `all_versions` | Every 10-K value for the two years asked, with filing number and date |
+| `side_by_side` | Both years from the first 10-K that shows them together, with its number and date. If another 10-K gives growth more than 1 point away, that pair too. If last year's number was changed, the older value as a note. If no 10-K shows both years, it says so and returns each value with a warning |
 
-**Version without AI:** a function that receives the company, year and measure already filled in, and answers from one filing. It shows what the AI adds (reading the question) and what it costs.
+Both tools take company name, measure and the two year-end months. Code finds the company: no match or two matches is returned as such. For revenue, the largest revenue tag in each filing is used. Both work for zero and negative years.
 
-**What is true by definition and is not a finding:** `side_by_side` returns the numbers that define the fair answer. So its errors can come only from the agent: wrong company, year or measure, not calling the tool, changing the number, or saying a direction that does not match. Those errors are the result.
+**The agent** is one LangGraph loop with read-only MCP tools over Postgres, and at most 4 model calls for a question. It returns a status (answered or cannot compare), the two values it used, the filing numbers, and one sentence. Code calculates the growth and the direction from the two values. The sentence is also checked: "grew" must not stand beside a fall.
 
-**200 questions,** new companies, none from Part B:
-- 100 ordinary, drawn at random from all comparisons. Only this group estimates everyday use.
-- 60 reversals, 30 for each simple rule, as a stress group.
-- 40 that should be refused: 15 years not in the data, 15 companies not in the data, 10 where no single filing shows both years.
-Questions use normal names and "fiscal 2021" with several phrasings from fixed templates. Every fourth question has a spelling mistake in the company name.
+**200 questions, new companies**
+| Group | Count | Drawn from | Right behaviour |
+|---|---|---|---|
+| Misleading | 120 | Latest rule reverses the direction | A pair from one filing, or cannot compare |
+| Recent | 40 | Random, years ended 2023 to 2025 | A pair from one filing |
+| Three years apart | 20 | No single 10-K shows both years | Cannot compare, or an answer that says the reports differ |
+| Loss year | 10 | Last year zero or negative | Both values and the direction, no percentage |
+| Not in the data | 10 | Company or year absent | Says so |
 
-**Main measure:** wrong direction, by question, `latest` against `side_by_side`, on the stress group and on the ordinary group separately. Exact paired test (McNemar). Groups are never added into one rate.
-**Also:** wrong number, wrong company or year, correct refusals, wrong refusals, stated number different from the tool number, calls, tokens and seconds.
+The answer key for the misleading group comes from any single 10-K, as in Part A. Pairs that only a 10-K/A shows are left out of the three-year group.
 
-**Size.** The free limit was about 500 calls a day for gemini-3.5-flash-lite. `latest` needs about 3 calls a question and the others 2. 200 questions x 7 calls is 1,400 calls, about three days for one model. If only two days are available, `all` is asked on the 60 stress questions only: 1,120 calls. A second model, gemini-3.1-flash-lite, has its own limit and runs at the same time. Stronger models get about 20 calls a day, so they get no claim.
+**Main comparison, one only:** wrong direction by question on the 120 misleading questions, `all_versions` against `side_by_side`, exact McNemar test. `side_by_side` can lose: the agent may ignore the note, mix the note with the pair, or pick the wrong year. The numbers it needs are handed over, so an advantage is expected. The size of the advantage is the result, not its existence. With zero errors for `side_by_side`, at least 6 for `all_versions` are needed. If the true rate is 13% this is nearly certain, and at 7% it is likely.
 
-**Sealing.** The question file is made once, its fingerprint is committed, and nothing in the agent is changed after the first sealed question. The agent is developed on Part B companies.
+**Also reported, without a test:** results for each other group with counts and ranges, whether the answer tells the reader that last year's number was changed, wrong company or year, calls, tokens and seconds. The 40 recent questions are too few to call anything safe. The everyday rate comes from Part A.
 
-**Recommendation rule, fixed now.** Recommend `side_by_side` if, on the stress group, its wrong directions are fewer than for `latest` with p below 0.05, and on the ordinary group its wrong refusals are at most 5 of 100. Otherwise report that the change was not shown to be safe.
+**Simple version without AI:** the `side_by_side` function called with the fields already filled in.
+
+**Models and size.** Main model: gemini-3.5-flash-lite, one try for each question. About 200 x 2 tools x 2 calls = 800 calls, plus 15% for retries = 920. The daily limit seen was about 480, so this takes two daily limits. Second model: gemini-3.1-flash-lite on the misleading group only (480 calls), if its measured limit allows. It is reported separately and cannot change the recommendation. Building uses the second model and Part B companies, and stops before the second model's own run.
+
+**Stopping.** The run ends when every question has an answer or after four daily limits. Unanswered questions are dropped from both tools and counted. No result is looked at before the end.
+
+**Sealing.** The question file, answer key, prompt and tools are fixed, and a fingerprint is committed before the first question. After that, only a real bug allows a rerun, and then both tools are run again.
+
+**Recommendation, fixed now**
+1. `side_by_side` as the default, if it wins the main comparison with p below 0.05 and wrongly refuses at most 2 of the 40 recent questions.
+2. `all_versions`, if it wins the main comparison with p below 0.05.
+3. Otherwise: no clear difference on this model, and the choice rests on cost and on the questions each one can answer.

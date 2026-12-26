@@ -152,6 +152,21 @@ def main() -> None:
             "wrong direction by 5 points or more": rate(clear, f"{r}_big"),
             "wrong direction, only where the two years come from different filings": rate(mixed, f"{r}_wrong_direction"),
             "false falls": int((wrong[f"{r}_growth"] < 0).sum()), "false rises": int((wrong[f"{r}_growth"] >= 0).sum())}
+    # The newest years have had less time to be changed again, so the latest rule must be shown by year
+    out["by calendar year of the year end"] = {
+        str(y): {"of": len(g), "first": int(g.first_wrong_direction.sum()), "latest": int(g.latest_wrong_direction.sum())}
+        for y, g in clear.groupby(pd.to_datetime(clear.year_end).dt.year)}
+    # How far back can one 10-K compare? Share of year pairs, n years apart, that some single 10-K shows together
+    out["one report shows both years"] = {}
+    for n in (1, 2, 3):
+        total, together = db.execute("""
+            WITH ends AS (SELECT DISTINCT company, item, year_end FROM annual),
+                 pair AS (SELECT a.company, a.item, a.year_end AS late, b.year_end AS early FROM ends a JOIN ends b USING (company, item)
+                          WHERE date_diff('day', b.year_end, a.year_end) BETWEEN 365 * $n - 10 AND 365 * $n + 10)
+            SELECT count(*), count(*) FILTER (WHERE EXISTS (SELECT 1 FROM annual x JOIN annual y USING (company, item, accn)
+                   WHERE x.company = pair.company AND x.item = pair.item AND x.year_end = late AND y.year_end = early))
+            FROM pair""", {"n": n}).fetchone()
+        out["one report shows both years"][f"{n} years apart"] = {"count": together, "of": total, "share": round(together / total, 4)}
     (ROOT / "results/census.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

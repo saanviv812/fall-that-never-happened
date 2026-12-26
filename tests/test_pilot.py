@@ -37,3 +37,8 @@ def test_words_and_number_are_both_checked():
     assert outcome({"growth_pct": -22.1, "direction": "up"}, fair) == "wrong direction"
     assert outcome({"growth_pct": "3.9%", "direction": "up"}, fair) == "right"
     assert outcome({"growth_pct": None, "direction": "up"}, fair) == "direction only"
+
+
+def test_down_without_a_minus_sign_is_still_down():
+    assert outcome({"growth_pct": 171.23, "direction": "down"}, [-1.712]) == "right"
+    assert outcome({"growth_pct": 3.9, "direction": "down"}, [0.0393]) == "wrong direction"

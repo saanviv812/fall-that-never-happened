@@ -27,8 +27,7 @@
   "no answer": 1
  },
  "gemini-3.5-flash-lite | all | unchanged": {
-  "right": 39,
-  "wrong direction": 1
+  "right": 40
  },
  "gemini-3.5-flash-lite | filing | changed": {
   "right": 19
