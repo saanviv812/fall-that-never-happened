@@ -76,7 +76,7 @@ def ask_model(model: str, text: str, extra: dict, tries: int = 4) -> tuple[list,
             data = r.json()
             parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
             return parts, {"seconds": round(time.time() - began, 2), "tokens": data.get("usageMetadata", {}).get("totalTokenCount", 0), "calls": attempt + 1}
-        except httpx.HTTPError as error:
+        except (httpx.HTTPError, ValueError) as error:  # ValueError: a reply that is not JSON at all
             problem = type(error).__name__
             if attempt < tries - 1:
                 time.sleep(5 * 2**attempt)
@@ -123,18 +123,18 @@ def values_for(data: dict, which: str) -> list[float]:
 
 
 def check(answer: dict | None, data: dict) -> dict:
-    """Code calculates growth and direction, and confirms that the tool gave each value for that year."""
+    """Code calculates growth and direction, and confirms that the tool gave each value for that year.
+    The direction stated by the model is always kept, because a reader sees it even when the values are missing."""
     if not answer or answer.get("status") not in ("answered", "cannot compare"):
         return {"status": "no answer"}
-    if answer["status"] == "cannot compare":
-        return {"status": "cannot compare", "caution": answer.get("caution") or ""}
+    out = {"status": answer["status"], "said_direction": answer.get("direction"), "caution": str(answer.get("caution") or "").strip(),
+           "values_from_tool": None, "growth_pct": None, "direction": None}
     now, before = answer.get("this_year_value"), answer.get("last_year_value")
-    if not all(isinstance(v, (int, float)) for v in (now, before)):
-        return {"status": "no answer"}
-    known = all(any(abs(v - given) <= 0.5 for given in values_for(data, which)) for v, which in ((now, "this_year"), (before, "last_year")))
-    direction = "up" if now > before else "down" if now < before else "same"
-    return {"status": "answered", "values_from_tool": known, "growth_pct": growth(now, before), "direction": direction,
-            "said_direction": answer.get("direction"), "caution": (answer.get("caution") or "").strip()}
+    if answer["status"] == "answered" and all(isinstance(v, (int, float)) for v in (now, before)):
+        out["values_from_tool"] = all(any(abs(v - given) <= 0.5 for given in values_for(data, which)) for v, which in ((now, "this_year"), (before, "last_year")))
+        out["growth_pct"] = growth(now, before)
+        out["direction"] = "up" if now > before else "down" if now < before else "same"
+    return out
 
 
 def build_agent(model: str, kind: str):

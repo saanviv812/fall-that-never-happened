@@ -173,7 +173,7 @@ def main() -> None:
     out["warning beside the latest numbers"] = {"appears": int(warned.sum()), "of": len(clear),
         "reversals it covers": int((warned & wrong).sum()), "reversals": int(wrong.sum()),
         "direction right but growth over 1 point off": int((warned & ~wrong & clear.latest_wrong_number.to_numpy()).sum()),
-        "harmless, growth within 1 point": int((warned & ~clear.latest_wrong_number.to_numpy()).sum())}
+        "harmless, growth within 1 point": int((warned & ~wrong & ~clear.latest_wrong_number.to_numpy()).sum())}
     # How far back can one 10-K compare? Share of year pairs, n years apart, that some single 10-K shows together
     out["one report shows both years"] = {}
     for n in (1, 2, 3):

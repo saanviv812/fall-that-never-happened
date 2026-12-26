@@ -35,7 +35,8 @@ def test_said_direction_is_kept_beside_the_calculated_one():
 
 
 def test_missing_values_and_refusals():
-    assert check(answer(this_year_value=None), DATA)["status"] == "no answer"
+    empty = check(answer(this_year_value=None, direction="down"), DATA)
+    assert empty["values_from_tool"] is None and empty["said_direction"] == "down"
     assert check(None, DATA)["status"] == "no answer"
     assert check({"status": "cannot compare", "caution": "x"}, DATA)["status"] == "cannot compare"
 

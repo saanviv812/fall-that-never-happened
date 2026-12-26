@@ -1,5 +1,9 @@
+import asyncio
+import json
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import main_test
@@ -18,7 +22,11 @@ def test_outcomes():
     assert outcome(result(growth_pct=-22.1, direction="down", said_direction="down"), UP) == "false direction"
     assert outcome(result(said_direction="down"), UP) == "false direction" and clash(result(said_direction="down"))
     assert outcome(result(values_from_tool=False), UP) == "value not from the tool"
-    assert outcome({"status": "cannot compare"}, UP) == "cannot compare"
+    nothing = {"values_from_tool": None, "growth_pct": None, "direction": None}
+    assert outcome(result(**nothing, said_direction="down"), UP) == "false direction"
+    assert outcome(result(**nothing, said_direction="up"), UP) == "no answer"
+    assert outcome(result(status="cannot compare", **nothing, said_direction="none"), UP) == "cannot compare"
+    assert outcome(result(status="cannot compare", **nothing, said_direction="down"), UP) == "cannot compare, but states a false direction"
     assert outcome(result(), []) == "answered"
 
 
@@ -41,3 +49,29 @@ def test_a_cut_off_line_and_a_repeated_row_are_ignored(tmp_path, monkeypatch):
 def test_exact_range():
     assert (share(0, 60)["low"], round(share(0, 60)["high"], 3)) == (0.0, 0.060)
     assert round(share(2, 30)["high"], 3) == 0.221
+
+
+def test_incomplete_or_text_labels_are_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(main_test, "ROOT", tmp_path)
+    (tmp_path / "data").mkdir()
+    write = lambda name, rows: (tmp_path / f"data/caution_{name}.json").write_text(json.dumps(rows))
+    write("a", [{"item": 0, "warned": True}, {"item": 1, "warned": False}])
+    write("b", [{"item": 0, "warned": True}, {"item": 1, "warned": True}])
+    write("c", [{"item": 0, "warned": False}, {"item": 1, "warned": True}])
+    final, agreed = main_test.final_labels(2)
+    assert final == [True, True] and agreed["count"] == 1
+    write("b", [{"item": 0, "warned": "true"}, {"item": 1, "warned": True}])
+    with pytest.raises(SystemExit):
+        main_test.final_labels(2)
+    write("b", [{"item": 0, "warned": True}])
+    with pytest.raises(SystemExit):
+        main_test.final_labels(2)
+
+
+def test_old_answers_under_another_seal_stop_the_run(tmp_path, monkeypatch):
+    file = tmp_path / "answers.jsonl"
+    file.write_text('{"id": 1, "reply": "warning", "seal": "old"}\n')
+    monkeypatch.setattr(main_test, "ANSWERS", file)
+    monkeypatch.setattr(main_test, "check_seal", lambda: "new")
+    with pytest.raises(SystemExit):
+        asyncio.run(main_test.ask(1))

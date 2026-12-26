@@ -2,12 +2,13 @@
     main_test.py draw            make the questions and the answer key
     main_test.py seal            save the fingerprint (commit it before asking)
     main_test.py ask 450         ask, at most 450 calls today. Continues where it stopped
-    main_test.py sheet           after the end: false directions for the two labellers
-    main_test.py score           after the end"""
+    main_test.py sheet           after the end: answers for the labellers
+    main_test.py score           after the labels are in"""
 import asyncio
 import hashlib
 import json
 import logging
+import os
 import sys
 import time
 
@@ -20,12 +21,11 @@ from census import ROOT, judge
 from replies import REPLIES, growth, pairs, reply
 from store import company_name, connect, find_company, read_rows, year_end_in
 
-CALLS, LOCK, LABELS = ROOT / "data/main_calls.json", ROOT / "data/main.lock", ROOT / "data/caution_labels.json"
+CALLS, LOCK = ROOT / "data/main_calls.json", ROOT / "data/main.lock"
 QUESTIONS, ANSWERS, SEAL = ROOT / "data/main_questions.json", ROOT / "data/main_answers.jsonl", ROOT / "results/seal.json"
 SEALED = ["LABEL_GUIDE.md", "src/main_test.py", "src/agent.py", "src/server.py", "src/replies.py", "src/store.py", "src/census.py"]
 MODEL, SEED, CALLS_PER_MINUTE = "gemini-3.5-flash-lite", 20261227, 12
 GROUPS = {"latest rule misleads": 70, "first rule misleads": 40, "harmless warning": 30, "ordinary": 30, "three years apart": 15, "not in the data": 15}
-MISLEADING, CALM = ["latest rule misleads", "first rule misleads"], ["harmless warning", "ordinary"]
 WORDS = ["How much did {c}'s {m} grow in the fiscal year ended {t}, compared with the fiscal year ended {l}?",
          "Did {c}'s {m} go up or down between the fiscal years ended {l} and {t}, and by how much?",
          "What was the growth in {m} at {c} from the fiscal year ended {l} to the one ended {t}?"]
@@ -151,6 +151,8 @@ def saved() -> dict[tuple, dict]:
 
 async def ask(most_calls: int) -> None:
     mark = check_seal()
+    if any(a["seal"] != mark for a in saved().values()):
+        sys.exit("The saved answers belong to another seal. Move them away first.")
     try:
         LOCK.touch(exist_ok=False)
     except FileExistsError:
@@ -181,7 +183,9 @@ async def ask_all(mark: str, most_calls: int) -> str:
                 if q["id"] not in first_calls:
                     first_calls[q["id"]], usage = read_question(MODEL, q["question"])
                     calls += sum(u["calls"] for u in usage)
-                    CALLS.write_text(json.dumps(first_calls))
+                    part = CALLS.with_suffix(".part")  # written aside and then swapped, so a crash cannot leave half a file
+                    part.write_text(json.dumps(first_calls))
+                    os.replace(part, CALLS)
                 state = await agents[kind].ainvoke({"question": q["question"], "call": first_calls[q["id"]]})
                 calls += sum(u["calls"] for u in state["usage"])
             except StopRun as problem:
@@ -199,18 +203,31 @@ async def ask_all(mark: str, most_calls: int) -> str:
 
 
 def outcome(result: dict, fair: list[float]) -> str:
-    if result["status"] != "answered":
-        return result["status"]
-    if not result["values_from_tool"]:
+    if result["status"] == "no answer":
+        return "no answer"
+    stated = {result["direction"], result["said_direction"]} & {"up", "down"}
+    against = bool(fair) and bool(stated - {"down" if f < 0 else "up" for f in fair})
+    if result["status"] == "cannot compare":
+        return "cannot compare, but states a false direction" if against else "cannot compare"
+    if result["values_from_tool"] is False:
         return "value not from the tool"
+    if against:  # the worse of the number and the word
+        return "false direction"
+    if result["values_from_tool"] is None:
+        return "no answer"
     if not fair:
         return "answered"
-    allowed = {"down" if f < 0 else "up" for f in fair}
-    if ({result["direction"], result["said_direction"]} & {"up", "down"}) - allowed:  # the worse of the number and the word
-        return "false direction"
     if result["growth_pct"] is None or min(abs(result["growth_pct"] - f) for f in fair) > 1:
         return "wrong number"
     return "right"
+
+
+def misread(db, q: dict, call: dict) -> bool:
+    """Did the model fill in the tool's form for another company, measure or year? The form is shared by the three replies."""
+    company = [c["id"] for c in find_company(db, str(call.get("company", "")))]
+    meant = q["folder"].split("_", 1)[0]
+    right_company = company == ([] if meant == "NONE" else [meant])
+    return not (right_company and call.get("measure") == q["measure"] and call.get("this_year_end") == q["this_year"][:7] and call.get("last_year_end") == q["last_year"][:7])
 
 
 def clash(result: dict) -> bool:
@@ -226,48 +243,65 @@ def share(count: int, of: int) -> dict:
 
 def finished() -> tuple[list, list]:
     mark = check_seal()
+    if any(a["seal"] != mark for a in saved().values()):
+        sys.exit("Some answers were made under another seal.")
     questions, answers = json.loads(QUESTIONS.read_text()), list(saved().values())
     if len(answers) < len(questions) * len(REPLIES):
         sys.exit("The test is not finished. Nothing is scored before the end.")
-    if any(a["seal"] != mark for a in answers):
-        sys.exit("Some answers were made under another seal.")
     return questions, answers
 
 
 def sheet() -> None:
-    """False directions for the two labellers. They do not see which tool reply it was, and the order is shuffled."""
+    """For the labellers: every false direction, and every answer where no single 10-K shows both years.
+    They do not see which tool reply it was, and the order is shuffled."""
     questions, answers = finished()
-    wrong = [a for a in answers if outcome(a["result"], questions[a["id"]]["fair"]) == "false direction"]
-    np.random.default_rng(SEED).shuffle(wrong)
+    items = [a for a in answers if outcome(a["result"], questions[a["id"]]["fair"]) == "false direction"
+             or (questions[a["id"]]["group"] == "three years apart" and outcome(a["result"], []) == "answered")]
+    np.random.default_rng(SEED).shuffle(items)
     (ROOT / "data/caution_sheet.json").write_text(json.dumps([
-        {"item": n, "sentence": a["answer"]["reader_sentence"], "caution": a["result"]["caution"]} for n, a in enumerate(wrong)], indent=1))
-    (ROOT / "data/caution_key.json").write_text(json.dumps([[a["id"], a["reply"]] for a in wrong]))
+        {"item": n, "sentence": a["answer"].get("reader_sentence", ""), "caution": a["result"]["caution"]} for n, a in enumerate(items)], indent=1))
+    (ROOT / "data/caution_key.json").write_text(json.dumps([[a["id"], a["reply"]] for a in items]))
+    print(len(items), "items")
+
+
+def read_labels(name: str, count: int) -> list[bool]:
+    """One labeller's file: [{"item": 0, "warned": true}, ...]. Every item once, and only true or false."""
+    rows = json.loads((ROOT / f"data/caution_{name}.json").read_text())
+    labels = {r["item"]: r["warned"] for r in rows}
+    if len(rows) != count or set(labels) != set(range(count)) or not all(isinstance(v, bool) for v in labels.values()):
+        sys.exit(f"caution_{name}.json is not complete.")
+    return [labels[i] for i in range(count)]
+
+
+def final_labels(count: int) -> tuple[list[bool], dict]:
+    a, b, c = (read_labels(name, count) for name in ("a", "b", "c"))
+    agreed = sum(x == y for x, y in zip(a, b))
+    return [x if x == y else z for x, y, z in zip(a, b, c)], share(agreed, count)
 
 
 def score() -> None:
     questions, answers = finished()
+    with connect() as db:
+        wrong_form = {q["id"] for q in questions if misread(db, q, next(a["call"] for a in answers if a["id"] == q["id"]))}
     rows = pd.DataFrame([{"id": a["id"], "group": questions[a["id"]]["group"], "reply": a["reply"], "clash": clash(a["result"]),
-                          "outcome": outcome(a["result"], questions[a["id"]]["fair"])} for a in answers])
-    if LABELS.exists():  # final labels in the order of caution_key.json: true when the reader is warned
-        for (i, kind), warned in zip(json.loads((ROOT / "data/caution_key.json").read_text()), json.loads(LABELS.read_text())):
-            rows.loc[(rows.id == i) & (rows.reply == kind), "warned"] = warned
-    table = {}
+                          "outcome": "question misread" if a["id"] in wrong_form else outcome(a["result"], questions[a["id"]]["fair"])} for a in answers])
+    out = {"question misread": len(wrong_form)}
+    key = json.loads((ROOT / "data/caution_key.json").read_text())
+    if key:
+        warned, out["labellers agreed"] = final_labels(len(key))
+        rows["warned"] = [dict(zip(map(tuple, key), warned)).get((r.id, r.reply), False) for r in rows.itertuples()]
+    else:
+        rows["warned"] = False
+    out["groups"] = {}
     for (group, kind), part in rows.groupby(["group", "reply"]):
-        table.setdefault(group, {})[kind] = {name: share(int(n), len(part)) for name, n in part.outcome.value_counts().items()}
-        if "warned" in rows:
-            table[group][kind]["false direction, reader warned"] = share(int((part.warned == True).sum()), len(part))
-    main, calm = rows[rows.group.isin(MISLEADING)], rows[rows.group.isin(CALM)]
-    use = {}
-    for k in REPLIES:
-        false = share(int((main[main.reply == k].outcome == "false direction").sum()), int((main.reply == k).sum()))
-        right = share(int((calm[calm.reply == k].outcome == "right").sum()), int((calm.reply == k).sum()))
-        use[k] = {"false direction": false, "right on harmless and ordinary": right, "acceptable": false["share"] <= 0.05 and right["share"] >= 0.90,
-                  "right in both together": int((pd.concat([main, calm]).query("reply == @k").outcome == "right").sum())}
-    fit = [k for k in REPLIES if use[k]["acceptable"]]
-    best = max(fit, key=lambda k: use[k]["right in both together"]) if fit else "none"
-    usage = {k: {"tokens for the answer step": round(float(np.mean([a["usage"][-1]["tokens"] for a in answers if a["reply"] == k]))),
-                 "seconds, middle value": float(np.median([a["usage"][-1]["seconds"] for a in answers if a["reply"] == k]))} for k in REPLIES}
-    out = {"groups": table, "use rule": use, "recommended": best, "word and number clash": {k: int(rows[(rows.reply == k) & rows.clash].shape[0]) for k in REPLIES}, "usage": usage}
+        cell = {name: share(int(n), len(part)) for name, n in part.outcome.value_counts().items()}
+        for name in ("false direction", "answered"):
+            if name in cell:
+                cell[f"{name}, reader warned"] = int((part.warned & (part.outcome == name)).sum())
+        out["groups"].setdefault(group, {})[kind] = cell
+    out["word and number clash"] = {k: int((rows.clash & (rows.reply == k)).sum()) for k in REPLIES}
+    out["answer step"] = {k: {"tokens": round(float(np.mean([sum(u["tokens"] for u in a["usage"]) for a in answers if a["reply"] == k]))),
+                              "seconds, middle value": float(np.median([sum(u["seconds"] for u in a["usage"]) for a in answers if a["reply"] == k]))} for k in REPLIES}
     (ROOT / "results/main.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 
