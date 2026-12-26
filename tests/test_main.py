@@ -52,9 +52,8 @@ def test_exact_range():
 
 
 def test_incomplete_or_text_labels_are_refused(tmp_path, monkeypatch):
-    monkeypatch.setattr(main_test, "ROOT", tmp_path)
-    (tmp_path / "data").mkdir()
-    write = lambda name, rows: (tmp_path / f"data/caution_{name}.json").write_text(json.dumps(rows))
+    monkeypatch.setattr(main_test, "label_folder", lambda: tmp_path)
+    write = lambda name, rows: (tmp_path / f"{name}.json").write_text(json.dumps(rows))
     write("a", [{"item": 0, "warned": True}, {"item": 1, "warned": False}])
     write("b", [{"item": 0, "warned": True}, {"item": 1, "warned": True}])
     write("c", [{"item": 0, "warned": False}, {"item": 1, "warned": True}])
@@ -75,3 +74,34 @@ def test_old_answers_under_another_seal_stop_the_run(tmp_path, monkeypatch):
     monkeypatch.setattr(main_test, "check_seal", lambda: "new")
     with pytest.raises(SystemExit):
         asyncio.run(main_test.ask(1))
+
+
+def test_helper_files_of_another_seal_are_refused(tmp_path):
+    file = tmp_path / "calls.json"
+    main_test.write_marked(file, "one", {3: {"company": "IBM"}})
+    assert main_test.read_marked(file, "one") == {3: {"company": "IBM"}}
+    with pytest.raises(SystemExit):
+        main_test.read_marked(file, "two")
+
+
+def test_a_question_that_always_fails_is_left_out_after_three_runs(tmp_path, monkeypatch):
+    for name in ("ANSWERS", "CALLS", "FAILS", "QUESTIONS"):
+        monkeypatch.setattr(main_test, name, tmp_path / name)
+    main_test.QUESTIONS.write_text(json.dumps([{"id": 0, "question": "bad"}, {"id": 1, "question": "good"}]))
+    asked = []
+
+    class Fake:
+        async def ainvoke(self, state):
+            asked.append(state["question"])
+            if state["question"] == "bad":
+                raise main_test.ServiceDown("code 400")
+            return {"call": state["call"], "data": {}, "answer": {}, "raw": "", "result": {}, "usage": [{"calls": 0}]}
+
+    monkeypatch.setattr(main_test, "build_agent", lambda model, kind: Fake())
+    monkeypatch.setattr(main_test, "read_question", lambda model, q: ({"company": q}, [{"calls": 0}]))
+    monkeypatch.setattr(main_test, "check_seal", lambda: "m")
+    messages = [asyncio.run(main_test.ask_all("m", 999)) for _ in range(4)]
+    assert "1 questions still" in messages[0] and messages[3].startswith("finished")
+    assert asked.count("bad") == 9 and asked.count("good") == 3
+    questions, answers = main_test.finished()
+    assert {a["id"] for a in answers} == {1}

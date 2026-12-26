@@ -21,7 +21,8 @@ from census import ROOT, judge
 from replies import REPLIES, growth, pairs, reply
 from store import company_name, connect, find_company, read_rows, year_end_in
 
-CALLS, LOCK = ROOT / "data/main_calls.json", ROOT / "data/main.lock"
+CALLS, FAILS, LOCK = ROOT / "data/main_calls.json", ROOT / "data/main_failures.json", ROOT / "data/main.lock"
+MOST_FAILS = 3  # a question that the service refuses in three runs is left out for all three replies, and named
 QUESTIONS, ANSWERS, SEAL = ROOT / "data/main_questions.json", ROOT / "data/main_answers.jsonl", ROOT / "results/seal.json"
 SEALED = ["LABEL_GUIDE.md", "src/main_test.py", "src/agent.py", "src/server.py", "src/replies.py", "src/store.py", "src/census.py"]
 MODEL, SEED, CALLS_PER_MINUTE = "gemini-3.5-flash-lite", 20261227, 12
@@ -131,6 +132,22 @@ def seal() -> None:
     SEAL.write_text(json.dumps(fingerprint(), indent=1))
 
 
+def read_marked(file, mark: str) -> dict:
+    """A small helper file that belongs to one seal. Keys are question numbers."""
+    if not file.exists():
+        return {}
+    kept = json.loads(file.read_text())
+    if kept["seal"] != mark:
+        sys.exit(f"{file.name} belongs to another seal. Move it away first.")
+    return {int(k): v for k, v in kept["items"].items()}
+
+
+def write_marked(file, mark: str, items: dict) -> None:
+    part = file.with_suffix(".part")  # written aside and then swapped, so a crash cannot leave half a file
+    part.write_text(json.dumps({"seal": mark, "items": items}))
+    os.replace(part, file)
+
+
 def check_seal() -> str:
     if not SEAL.exists() or json.loads(SEAL.read_text()) != fingerprint():
         sys.exit("Questions, code or data differ from the seal.")
@@ -166,7 +183,7 @@ async def ask(most_calls: int) -> None:
 
 async def ask_all(mark: str, most_calls: int) -> str:
     questions, done = json.loads(QUESTIONS.read_text()), saved()
-    first_calls = {int(k): v for k, v in json.loads(CALLS.read_text()).items()} if CALLS.exists() else {}
+    first_calls, fails, failed_now = read_marked(CALLS, mark), read_marked(FAILS, mark), set()
     agents, used = {k: build_agent(MODEL, k) for k in REPLIES}, 0
     if ANSWERS.exists() and not ANSWERS.read_bytes().endswith(b"\n"):
         with ANSWERS.open("a", encoding="utf-8") as out:
@@ -174,7 +191,7 @@ async def ask_all(mark: str, most_calls: int) -> str:
     for i in np.random.default_rng(SEED).permutation(len(questions)):
         q = questions[i]
         for kind in map(str, np.random.default_rng(SEED + int(i)).permutation(REPLIES)):
-            if (q["id"], kind) in done:
+            if (q["id"], kind) in done or fails.get(q["id"], 0) >= MOST_FAILS:
                 continue
             if used >= most_calls:
                 return f"stopped at the call limit, {used} calls"
@@ -183,9 +200,7 @@ async def ask_all(mark: str, most_calls: int) -> str:
                 if q["id"] not in first_calls:
                     first_calls[q["id"]], usage = read_question(MODEL, q["question"])
                     calls += sum(u["calls"] for u in usage)
-                    part = CALLS.with_suffix(".part")  # written aside and then swapped, so a crash cannot leave half a file
-                    part.write_text(json.dumps(first_calls))
-                    os.replace(part, CALLS)
+                    write_marked(CALLS, mark, first_calls)
                 state = await agents[kind].ainvoke({"question": q["question"], "call": first_calls[q["id"]]})
                 calls += sum(u["calls"] for u in state["usage"])
             except StopRun as problem:
@@ -193,13 +208,16 @@ async def ask_all(mark: str, most_calls: int) -> str:
             except ServiceDown as problem:
                 print("service failed, will be asked again:", q["id"], kind, problem)
                 used += calls + 4
+                failed_now.add(q["id"])
+                write_marked(FAILS, mark, fails | {n: fails.get(n, 0) + 1 for n in failed_now})
                 continue
             used += calls
             row = {"id": q["id"], "reply": kind, "seal": mark, **{k: state[k] for k in ("call", "data", "answer", "raw", "result", "usage")}}
             with ANSWERS.open("a", encoding="utf-8") as out:
                 out.write(json.dumps(row) + "\n")
             await asyncio.sleep(max(0, calls * 60 / CALLS_PER_MINUTE - (time.time() - began)))
-    return f"finished, {used} calls"
+    left = len(failed_now)
+    return f"{'finished' if not left else f'{left} questions still to ask again'}, {used} calls"
 
 
 def outcome(result: dict, fair: list[float]) -> str:
@@ -246,9 +264,16 @@ def finished() -> tuple[list, list]:
     if any(a["seal"] != mark for a in saved().values()):
         sys.exit("Some answers were made under another seal.")
     questions, answers = json.loads(QUESTIONS.read_text()), list(saved().values())
-    if len(answers) < len(questions) * len(REPLIES):
+    dropped = {n for n, times in read_marked(FAILS, mark).items() if times >= MOST_FAILS and sum(a["id"] == n for a in answers) < len(REPLIES)}
+    answers = [a for a in answers if a["id"] not in dropped]
+    if len(answers) < (len(questions) - len(dropped)) * len(REPLIES):
         sys.exit("The test is not finished. Nothing is scored before the end.")
     return questions, answers
+
+
+def label_folder():
+    """One folder for each seal, so that labels of another run can never be used by mistake."""
+    return ROOT / f"data/labels-{digest(SEAL.read_bytes())[:12]}"
 
 
 def sheet() -> None:
@@ -258,18 +283,20 @@ def sheet() -> None:
     items = [a for a in answers if outcome(a["result"], questions[a["id"]]["fair"]) == "false direction"
              or (questions[a["id"]]["group"] == "three years apart" and outcome(a["result"], []) == "answered")]
     np.random.default_rng(SEED).shuffle(items)
-    (ROOT / "data/caution_sheet.json").write_text(json.dumps([
+    folder = label_folder()
+    folder.mkdir(exist_ok=True)
+    (folder / "sheet.json").write_text(json.dumps([
         {"item": n, "sentence": a["answer"].get("reader_sentence", ""), "caution": a["result"]["caution"]} for n, a in enumerate(items)], indent=1))
-    (ROOT / "data/caution_key.json").write_text(json.dumps([[a["id"], a["reply"]] for a in items]))
+    (folder / "key.json").write_text(json.dumps([[a["id"], a["reply"]] for a in items]))
     print(len(items), "items")
 
 
 def read_labels(name: str, count: int) -> list[bool]:
     """One labeller's file: [{"item": 0, "warned": true}, ...]. Every item once, and only true or false."""
-    rows = json.loads((ROOT / f"data/caution_{name}.json").read_text())
+    rows = json.loads((label_folder() / f"{name}.json").read_text())
     labels = {r["item"]: r["warned"] for r in rows}
     if len(rows) != count or set(labels) != set(range(count)) or not all(isinstance(v, bool) for v in labels.values()):
-        sys.exit(f"caution_{name}.json is not complete.")
+        sys.exit(f"The label file {name}.json is not complete.")
     return [labels[i] for i in range(count)]
 
 
@@ -282,11 +309,11 @@ def final_labels(count: int) -> tuple[list[bool], dict]:
 def score() -> None:
     questions, answers = finished()
     with connect() as db:
-        wrong_form = {q["id"] for q in questions if misread(db, q, next(a["call"] for a in answers if a["id"] == q["id"]))}
+        wrong_form = {q["id"] for q in questions if any(a["id"] == q["id"] for a in answers) and misread(db, q, next(a["call"] for a in answers if a["id"] == q["id"]))}
     rows = pd.DataFrame([{"id": a["id"], "group": questions[a["id"]]["group"], "reply": a["reply"], "clash": clash(a["result"]),
                           "outcome": "question misread" if a["id"] in wrong_form else outcome(a["result"], questions[a["id"]]["fair"])} for a in answers])
-    out = {"question misread": len(wrong_form)}
-    key = json.loads((ROOT / "data/caution_key.json").read_text())
+    out = {"question misread": len(wrong_form), "questions left out": sorted({q["id"] for q in questions} - {a["id"] for a in answers})}
+    key = json.loads((label_folder() / "key.json").read_text())
     if key:
         warned, out["labellers agreed"] = final_labels(len(key))
         rows["warned"] = [dict(zip(map(tuple, key), warned)).get((r.id, r.reply), False) for r in rows.itertuples()]
@@ -294,7 +321,10 @@ def score() -> None:
         rows["warned"] = False
     out["groups"] = {}
     for (group, kind), part in rows.groupby(["group", "reply"]):
-        cell = {name: share(int(n), len(part)) for name, n in part.outcome.value_counts().items()}
+        counts = part.outcome.value_counts().to_dict()
+        if group in list(GROUPS)[:4]:
+            counts = {"right": 0, "false direction": 0, "cannot compare": 0, "value not from the tool": 0, **counts}  # a zero is a result too
+        cell = {name: share(int(n), len(part)) for name, n in counts.items()}
         for name in ("false direction", "answered"):
             if name in cell:
                 cell[f"{name}, reader warned"] = int((part.warned & (part.outcome == name)).sum())

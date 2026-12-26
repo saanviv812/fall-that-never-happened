@@ -28,7 +28,7 @@ status: "answered", or "cannot compare" if the data does not allow a fair compar
 direction: whether the measure went up or down between the two values used.
 reader_sentence: one sentence for the reader.
 caution: one sentence the reader should know before relying on the comparison, or an empty text if there is nothing."""
-ANSWER_SHAPE = {"type": "OBJECT", "required": ["status", "direction", "reader_sentence", "caution"], "properties": {
+ANSWER_SHAPE = {"type": "OBJECT", "required": ["status", "this_year_value", "last_year_value", "direction", "reader_sentence", "caution"], "properties": {
     "status": {"type": "STRING", "enum": ["answered", "cannot compare"]},
     "this_year_value": {"type": "NUMBER", "nullable": True}, "last_year_value": {"type": "NUMBER", "nullable": True},
     "direction": {"type": "STRING", "enum": ["up", "down", "same", "none"]},
@@ -70,7 +70,9 @@ def ask_model(model: str, text: str, extra: dict, tries: int = 4) -> tuple[list,
             r = httpx.post(URL.format(model), headers={"x-goog-api-key": setting("GEMINI_API_KEY")}, json=body, timeout=60)
             if r.status_code == 429 and "PerDay" in r.text:
                 raise StopRun("daily limit reached")
-            if r.status_code in (400, 401, 403, 404):
+            if r.status_code == 400:  # this one question was refused, others may work
+                raise ServiceDown("code 400")
+            if r.status_code in (401, 403, 404):
                 raise StopRun(f"the model service refused the request, code {r.status_code}")
             r.raise_for_status()
             data = r.json()

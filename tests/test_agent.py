@@ -11,7 +11,7 @@ import pytest
 
 import agent
 import server
-from agent import StopRun, ask_model, build_agent, check, read_question, write_answer
+from agent import ServiceDown, StopRun, ask_model, build_agent, check, read_question, write_answer
 
 DATA = {"found": True, "this_year": {"value": 57350000000.0}, "last_year": {"value": 55179000000.0}}
 
@@ -63,7 +63,7 @@ def fake_post(monkeypatch, status=200, texts=()):
     return queue
 
 
-@pytest.mark.parametrize("status", [400, 403, 429])
+@pytest.mark.parametrize("status", [401, 403, 429])
 def test_refused_requests_stop_the_run(monkeypatch, status):
     fake_post(monkeypatch, status)
     with pytest.raises(StopRun):
@@ -89,3 +89,10 @@ def test_database_outage_stops_the_run_and_never_reaches_the_model(monkeypatch):
     call = {"company": "IBM", "measure": "revenue", "this_year_end": "2021-12", "last_year_end": "2020-12"}
     with pytest.raises(StopRun):
         asyncio.run(build_agent("m", "warning").ainvoke({"question": "q", "call": call}))
+
+
+def test_one_refused_question_does_not_stop_the_others(monkeypatch):
+    fake_post(monkeypatch, 400)
+    with pytest.raises(ServiceDown) as problem:
+        ask_model("m", "q", {})
+    assert not isinstance(problem.value, StopRun)

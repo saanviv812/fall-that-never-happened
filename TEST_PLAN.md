@@ -116,6 +116,7 @@ Left out before drawing: last year under $1 million, growth within 1 point of ze
 **Scoring, by question**
 - *False direction:* status is answered, and the calculated direction or the direction stated by the model is against every 10-K. A stated direction counts even if the values are missing.
 - *Cannot compare, but states a false direction:* counted by itself.
+- *Direction only in the sentence:* two labellers also read the sentence of every "cannot compare" answer in the four clear groups and mark whether it still states a direction as fact. If it does and the direction is false, it is shown beside the false directions.
 - *Question misread:* the shared form has another company, measure or year than the question. It stays in the totals of all three replies under its own name, because it is not the fault of the reply.
 - *Reader warned or not:* for false directions, and for answers in the three-years-apart group. Two separate AI labellers follow `LABEL_GUIDE.md` without knowing which reply it was, and a third decides differences. The agreement rate is reported.
 - *Right:* direction agrees, and growth is within 1 point of a 10-K pair.
@@ -140,6 +141,6 @@ This table is shown beside the result. In everyday use warnings are rare (6.6% o
 
 **Size.** 200 first calls + 200 x 3 second calls = 800, plus 15% for retries = 920. The daily limit seen was 434 to 480 calls, so this needs two to three daily limits. Model: gemini-3.5-flash-lite, one try. Nothing is said about other models unless they finish the same set.
 
-**Sealing.** Questions, answer key, prompt, all 600 tool replies and scoring code are fixed, and a fingerprint is committed before the first question. Building uses Part B companies. No result is looked at before the end. A real bug after that is recorded, and all three replies are run again.
+**Sealing.** Questions, answer key, prompt, all 600 tool replies and scoring code are fixed, and a fingerprint is committed before the first question. Building uses Part B companies. No result is looked at before the end. A real bug in asking is recorded, and all three replies are run again. A bug in counting is corrected in a separate script on the saved answers and written down here, without asking again. A question that the service refuses in three separate runs is left out for all three replies and named.
 
 **Changed after the architecture review, before sealing.** The first draw could not be passed by `warning`: 18 of 30 "harmless" questions had latest numbers over 1 point off. Those cases now belong to no group, and the questions were drawn again. So the cases with the right direction and the wrong size are not in the test. A word list for cautions was replaced by labellers. A database failure stops the run in place of being given to the model. After a second review the pass mark was removed, because the question mix decided it.
