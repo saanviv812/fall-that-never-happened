@@ -371,6 +371,29 @@
    "latest": 0
   }
  },
+ "companies with a false direction in a revenue trend": {
+  "2012 to 2021": {
+   "of": 2127,
+   "latest": 317,
+   "first": 321
+  },
+  "2014 to 2023": {
+   "of": 2143,
+   "latest": 293,
+   "first": 275
+  },
+  "2016 to 2025": {
+   "of": 2318,
+   "latest": 257,
+   "first": 265
+  }
+ },
+ "warning beside the latest numbers": {
+  "appears": 9822,
+  "of": 149571,
+  "reversals it covers": 1555,
+  "reversals": 1555
+ },
  "one report shows both years": {
   "1 years apart": {
    "count": 248629,

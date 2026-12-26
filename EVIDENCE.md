@@ -16,3 +16,6 @@ Every number shown anywhere, with the script and output behind it. Ranges are 95
 | 47 of 47 | Same model, one number per year, where that rule reverses the direction. 30 questions, 17 of them twice. No answer declined | same | same |
 | 2 of 8,161, 14 of 8,550, 96 of 8,968 | Latest rule reverses the direction, years ended in 2025, 2024, 2023. Always shown beside the overall 1.04% | `src/census.py` | `results/census.json` |
 | 99%, 67%, 2% | Year pairs one, two and three years apart that a single 10-K shows together | same | same |
+| 293 of 2,143 (13.7%) | Companies whose 2014 to 2023 revenue trend has at least one false direction with the latest rule. At least nine of ten comparisons present. First rule: 275 | same | same |
+| 317 of 2,127 and 257 of 2,318 | The same for 2012 to 2021 and 2016 to 2025 | same | same |
+| 9,822 of 149,571 | Comparisons where no single 10-K contains both latest values, so a warning would appear. Covers all 1,555 reversals by construction | same | same |

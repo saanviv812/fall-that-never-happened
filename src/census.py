@@ -156,6 +156,22 @@ def main() -> None:
     out["by calendar year of the year end"] = {
         str(y): {"of": len(g), "first": int(g.first_wrong_direction.sum()), "latest": int(g.latest_wrong_direction.sum())}
         for y, g in clear.groupby(pd.to_datetime(clear.year_end).dt.year)}
+    # A person who reads a ten-year revenue trend: how many companies show at least one false direction?
+    years = pd.to_datetime(clear.year_end).dt.year
+    out["companies with a false direction in a revenue trend"] = {}
+    for start in (2012, 2014, 2016):
+        trend = clear[(clear.measure == "revenue") & years.between(start, start + 9)]
+        whole = trend.groupby("company").agg(n=("year_end", "nunique"), latest=("latest_wrong_direction", "any"), first=("first_wrong_direction", "any"))
+        whole = whole[whole.n >= 9]  # at least nine of the ten yearly comparisons are there
+        out["companies with a false direction in a revenue trend"][f"{start} to {start + 9}"] = {
+            "of": len(whole), "latest": int(whole.latest.sum()), "first": int(whole["first"].sum())}
+    # When would a warning appear beside the two latest numbers? When no single 10-K contains both of them
+    shown = {(c, i, y, n, p) for c, i, y, n, p in db.execute(
+        "SELECT company, item, strftime(year_end, '%Y-%m-%d'), now, prior FROM same_filing").fetchall()}
+    warned = np.array([(r.company, r.item, str(r.year_end)[:10], r.latest_now, r.latest_prior) not in shown for r in clear.itertuples()])
+    wrong = clear.latest_wrong_direction.to_numpy()
+    out["warning beside the latest numbers"] = {"appears": int(warned.sum()), "of": len(clear),
+        "reversals it covers": int((warned & wrong).sum()), "reversals": int(wrong.sum())}
     # How far back can one 10-K compare? Share of year pairs, n years apart, that some single 10-K shows together
     out["one report shows both years"] = {}
     for n in (1, 2, 3):

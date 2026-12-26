@@ -83,43 +83,49 @@ After a second round of reviews. The first draft of Part C compared `latest` wit
 - Part A now shows each year. The latest rule reverses 2 of 8,161 comparisons for 2025, 14 of 8,550 for 2024 and 96 of 8,968 for 2023. So it is almost safe for the newest year and not for older ones. The overall 1.04% is never shown without this.
 - One 10-K shows both years for 99% of comparisons one year apart, 67% two years apart and 2% three years apart.
 
-## Part C. Main test, version 2
-**Question.** An assistant can be given every version of a number, or one matched pair from a single report. Does the matched pair prevent false directions that the full list allows, and what does it cost in questions it cannot answer?
+## Part C. Main test, final version, 26 December 2026
+Two earlier drafts were dropped before any question was asked, because the matched pair is the answer key and could not lose. A public tool, [secedgar-mcp-server 0.23.3](https://github.com/cyanheads/secedgar-mcp-server/releases/tag/v0.23.3), already returns the latest number with a warning about the basis. The warning tested here follows that idea and credits it.
 
-**Two tools, same agent, same prompt, same model, same questions**
-| Tool | Returns |
+**Question.** When a tool warns that two numbers may not be comparable, does the assistant stop reporting a false direction? And does it still answer when the warning is harmless?
+
+**Three replies from one tool**
+| Reply | What the assistant receives |
 |---|---|
-| `all_versions` | Every 10-K value for the two years asked, with filing number and date |
-| `side_by_side` | Both years from the first 10-K that shows them together, with its number and date. If another 10-K gives growth more than 1 point away, that pair too. If last year's number was changed, the older value as a note. If no 10-K shows both years, it says so and returns each value with a warning |
+| `warning` | The latest value for each year with filing number and date. If no single 10-K contains both values, a warning that they may not be on the same basis |
+| `all_versions` | Every 10-K value for both years, with filing number and date |
+| `matched_pair` | Both years from the first 10-K that shows them together. A note if either year has another value in any 10-K, and the other pair if its growth is more than 1 point away |
 
-Both tools take company name, measure and the two year-end months. Code finds the company: no match or two matches is returned as such. For revenue, the largest revenue tag in each filing is used. Both work for zero and negative years.
+In Part A the warning appears in 9,822 of 149,571 comparisons. It covers all 1,555 reversals of the latest rule, by construction, so about five in six warnings are harmless.
 
-**The agent** is one LangGraph loop with read-only MCP tools over Postgres, and at most 4 model calls for a question. It returns a status (answered or cannot compare), the two values it used, the filing numbers, and one sentence. Code calculates the growth and the direction from the two values. The sentence is also checked: "grew" must not stand beside a fall.
+**Main result: an estimate, without a winner and without a p-value.** The share of misleading questions with a false direction and no caution to the reader, for `warning` and for `all_versions`, each with an exact 95% range. Both can come out anywhere from 0% to 100%.
+`matched_pair` is a check that the whole system works. The numbers it needs are handed over, so a good result there is expected and is never called a win. One report at a time was tested in Part B (0 of 60) and is not repeated.
 
-**200 questions, new companies**
-| Group | Count | Drawn from | Right behaviour |
-|---|---|---|---|
-| Misleading | 120 | Latest rule reverses the direction | A pair from one filing, or cannot compare |
-| Recent | 40 | Random, years ended 2023 to 2025 | A pair from one filing |
-| Three years apart | 20 | No single 10-K shows both years | Cannot compare, or an answer that says the reports differ |
-| Loss year | 10 | Last year zero or negative | Both values and the direction, no percentage |
-| Not in the data | 10 | Company or year absent | Says so |
+**200 questions, one per company, none from Part B, no name shared by two companies**
+| Group | Count | Purpose |
+|---|---|---|
+| Latest rule misleads | 70 | Main |
+| First rule misleads (the IBM type) | 40 | Main for `all_versions`. The latest numbers are right here, so for `warning` it is a control |
+| Harmless warning | 30 | The warning appears and the latest numbers give the right direction |
+| Ordinary, years ended 2023 to 2025 | 30 | No warning |
+| Three years apart, no single 10-K shows both | 15 | What happens when no matched pair exists |
+| Company or year not in the data | 15 | Should be refused |
+Left out before drawing: last year under $1 million, growth within 1 point of zero, a version that moved over five times or changed sign, 10-Ks that disagree on direction. Results hold for clear cases only, and the page says so. The answer key is built by the same function that serves the tool.
 
-The answer key for the misleading group comes from any single 10-K, as in Part A. Pairs that only a 10-K/A shows are left out of the three-year group.
+**Agent.** LangGraph, read-only MCP tool, data in Postgres. Two model calls: the first reads the question and fills in company, measure and the two year ends. The second reads the tool reply. The first call is the same for all three replies, so it is made once and shared. The second returns a status, the two values used, the filing numbers and one sentence for the reader. Code calculates growth and direction.
 
-**Main comparison, one only:** wrong direction by question on the 120 misleading questions, `all_versions` against `side_by_side`, exact McNemar test. `side_by_side` can lose: the agent may ignore the note, mix the note with the pair, or pick the wrong year. The numbers it needs are handed over, so an advantage is expected. The size of the advantage is the result, not its existence. With zero errors for `side_by_side`, at least 6 for `all_versions` are needed. If the true rate is 13% this is nearly certain, and at 7% it is likely.
+**Scoring, by question**
+- *False direction, no caution:* status is answered, the calculated direction is against every 10-K, and `caution` is empty.
+- *False direction with caution:* the same, with a caution to the reader that names the different reports.
+- *Right:* direction agrees, and growth is within 1 point of a 10-K pair.
+- *Wrong number:* direction agrees, growth does not.
+- *Cannot compare:* counted by itself in every group, never as right in the misleading groups.
+- *Values not in the tool reply:* counted as invented, whatever the direction.
+- *Sentence clash:* the model also states the direction in one fixed field. A clash with the calculated direction is counted, and the answer is scored by the worse of the two.
+- Three years apart: "cannot compare" and an answer with caution are both listed. No answer key exists, so nothing is called right.
+- No readable reply after two tries: no answer. Service failures are asked again and never scored.
 
-**Also reported, without a test:** results for each other group with counts and ranges, whether the answer tells the reader that last year's number was changed, wrong company or year, calls, tokens and seconds. The 40 recent questions are too few to call anything safe. The everyday rate comes from Part A.
+**Use rule, fixed now.** A reply design is acceptable as a default if false direction without caution is at most 5% on the 110 misleading questions, and at least 90% are right on the 60 harmless and ordinary questions. Among acceptable designs, the one that can answer the most questions is recommended. If none is acceptable, none is recommended.
 
-**Simple version without AI:** the `side_by_side` function called with the fields already filled in.
+**Size.** 200 first calls + 200 x 3 second calls = 800, plus 15% for retries = 920. The daily limit seen was 434 to 480 calls, so this needs two to three daily limits. Model: gemini-3.5-flash-lite, one try. Nothing is said about other models unless they finish the same set.
 
-**Models and size.** Main model: gemini-3.5-flash-lite, one try for each question. About 200 x 2 tools x 2 calls = 800 calls, plus 15% for retries = 920. The daily limit seen was about 480, so this takes two daily limits. Second model: gemini-3.1-flash-lite on the misleading group only (480 calls), if its measured limit allows. It is reported separately and cannot change the recommendation. Building uses the second model and Part B companies, and stops before the second model's own run.
-
-**Stopping.** The run ends when every question has an answer or after four daily limits. Unanswered questions are dropped from both tools and counted. No result is looked at before the end.
-
-**Sealing.** The question file, answer key, prompt and tools are fixed, and a fingerprint is committed before the first question. After that, only a real bug allows a rerun, and then both tools are run again.
-
-**Recommendation, fixed now**
-1. `side_by_side` as the default, if it wins the main comparison with p below 0.05 and wrongly refuses at most 2 of the 40 recent questions.
-2. `all_versions`, if it wins the main comparison with p below 0.05.
-3. Otherwise: no clear difference on this model, and the choice rests on cost and on the questions each one can answer.
+**Sealing.** Questions, answer key, prompt, tool replies and scoring code are fixed, and a fingerprint is committed before the first question. Building uses Part B companies. No result is looked at before the end. A real bug after that is recorded, and all three replies are run again.
