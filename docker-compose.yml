@@ -1,0 +1,16 @@
+name: fall-that-never-happened
+services:
+  db:
+    image: postgres:16
+    container_name: fall-db
+    environment:
+      POSTGRES_DB: filings
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports: ["127.0.0.1:5436:5432"]
+    volumes: ["fall-db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d filings"]
+      interval: 3s
+      retries: 20
+volumes:
+  fall-db:
