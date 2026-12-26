@@ -57,11 +57,12 @@ def reply(rows: list[dict], this_year: str, last_year: str, kind: str) -> dict:
                     "warning": WARNING}
         chosen = same_report[0]
         out = {"found": True, "same_report": chosen}
-        notes = [f"Another annual report gives {v['value']:.0f} for the year ended {end} (filing {v['filing']}, filed {v['filed']})."
-                 for end, used in ((this_year, chosen["this_year"]), (last_year, chosen["last_year"]))
-                 for v in versions[end] if v["value"] != used]
-        if notes:
-            out["notes"] = notes
+        others = [{"year_end": end, **v}
+                  for end, used in ((this_year, chosen["this_year"]), (last_year, chosen["last_year"]))
+                  for v in versions[end] if v["value"] != used]
+        if others:
+            out["note"] = "Other annual reports give different values. They may not be on the same basis as this report."
+            out["other_values"] = others
         first = growth(chosen["this_year"], chosen["last_year"])
         for other in reversed(same_report[1:]):
             now = growth(other["this_year"], other["last_year"])

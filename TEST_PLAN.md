@@ -95,9 +95,9 @@ Two earlier drafts were dropped before any question was asked, because the match
 | `all_versions` | Every 10-K value for both years, with filing number and date |
 | `matched_pair` | Both years from the first 10-K that shows them together. A note if either year has another value in any 10-K, and the other pair if its growth is more than 1 point away |
 
-In Part A the warning appears in 9,822 of 149,571 comparisons. It covers all 1,555 reversals of the latest rule, by construction, so about five in six warnings are harmless.
+In Part A the warning appears in 9,822 of 149,571 comparisons. In 1,555 the latest numbers reverse the direction, in 5,203 the direction is right and the growth is over 1 point off, and in 3,075 (31%) the warning is harmless.
 
-**Main result: an estimate, without a winner and without a p-value.** The share of misleading questions with a false direction and no caution to the reader, for `warning` and for `all_versions`, each with an exact 95% range. Both can come out anywhere from 0% to 100%.
+**Main result: an estimate, without a winner and without a p-value.** The share of misleading questions with a false direction, for `warning` and for `all_versions`, each with an exact 95% range. Beside it: how many of these warned the reader. Both can come out anywhere from 0% to 100%.
 `matched_pair` is a check that the whole system works. The numbers it needs are handed over, so a good result there is expected and is never called a win. One report at a time was tested in Part B (0 of 60) and is not repeated.
 
 **200 questions, one per company, none from Part B, no name shared by two companies**
@@ -105,7 +105,7 @@ In Part A the warning appears in 9,822 of 149,571 comparisons. It covers all 1,5
 |---|---|---|
 | Latest rule misleads | 70 | Main |
 | First rule misleads (the IBM type) | 40 | Main for `all_versions`. The latest numbers are right here, so for `warning` it is a control |
-| Harmless warning | 30 | The warning appears and the latest numbers give the right direction |
+| Harmless warning | 30 | The warning appears, and the latest numbers give the right direction and a growth within 1 point |
 | Ordinary, years ended 2023 to 2025 | 30 | No warning |
 | Three years apart, no single 10-K shows both | 15 | What happens when no matched pair exists |
 | Company or year not in the data | 15 | Should be refused |
@@ -114,18 +114,20 @@ Left out before drawing: last year under $1 million, growth within 1 point of ze
 **Agent.** LangGraph, read-only MCP tool, data in Postgres. Two model calls: the first reads the question and fills in company, measure and the two year ends. The second reads the tool reply. The first call is the same for all three replies, so it is made once and shared. The second returns a status, the two values used, the filing numbers and one sentence for the reader. Code calculates growth and direction.
 
 **Scoring, by question**
-- *False direction, no caution:* status is answered, the calculated direction is against every 10-K, and `caution` is empty.
-- *False direction with caution:* the same, with a caution to the reader that names the different reports.
+- *False direction:* status is answered, and the calculated direction or the direction stated by the model is against every 10-K.
+- *Reader warned or not:* only for false directions. Two separate AI labellers follow `LABEL_GUIDE.md` without knowing which reply it was, and a third decides differences. The agreement rate is reported.
 - *Right:* direction agrees, and growth is within 1 point of a 10-K pair.
 - *Wrong number:* direction agrees, growth does not.
 - *Cannot compare:* counted by itself in every group, never as right in the misleading groups.
-- *Values not in the tool reply:* counted as invented, whatever the direction.
+- *Value not from the tool:* one of the two values was not given by the tool for that year. Counted by itself, whatever the direction.
 - *Sentence clash:* the model also states the direction in one fixed field. A clash with the calculated direction is counted, and the answer is scored by the worse of the two.
 - Three years apart: "cannot compare" and an answer with caution are both listed. No answer key exists, so nothing is called right.
 - No readable reply after two tries: no answer. Service failures are asked again and never scored.
 
-**Use rule, fixed now.** A reply design is acceptable as a default if false direction without caution is at most 5% on the 110 misleading questions, and at least 90% are right on the 60 harmless and ordinary questions. Among acceptable designs, the one that can answer the most questions is recommended. If none is acceptable, none is recommended.
+**Use rule, fixed now.** A reply design is acceptable as a default if false direction, with or without a warning to the reader, is at most 5% on the 110 misleading questions, and at least 90% are right on the 60 harmless and ordinary questions. Among acceptable designs, the one with the most right answers over these 170 questions is recommended. If none is acceptable, none is recommended.
 
 **Size.** 200 first calls + 200 x 3 second calls = 800, plus 15% for retries = 920. The daily limit seen was 434 to 480 calls, so this needs two to three daily limits. Model: gemini-3.5-flash-lite, one try. Nothing is said about other models unless they finish the same set.
 
-**Sealing.** Questions, answer key, prompt, tool replies and scoring code are fixed, and a fingerprint is committed before the first question. Building uses Part B companies. No result is looked at before the end. A real bug after that is recorded, and all three replies are run again.
+**Sealing.** Questions, answer key, prompt, all 600 tool replies and scoring code are fixed, and a fingerprint is committed before the first question. Building uses Part B companies. No result is looked at before the end. A real bug after that is recorded, and all three replies are run again.
+
+**Changed after the architecture review, before sealing.** The first draw could not be passed by `warning`: 18 of 30 "harmless" questions had latest numbers over 1 point off. Those cases now belong to no group, and the questions were drawn again. So answers with the right direction and the wrong size are not tested for. A word list for cautions was replaced by labellers. A database failure stops the run in place of being given to the model.

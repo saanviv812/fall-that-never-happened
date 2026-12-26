@@ -3,6 +3,7 @@ Run: .venv/Scripts/python src/server.py            (matched pairs, over stdio)""
 import sys
 from typing import Literal
 
+import psycopg
 from mcp.server.mcpserver import MCPServer
 
 from replies import REPLIES, reply
@@ -22,6 +23,12 @@ def build(kind: str) -> MCPServer:
                       this_year_end: Month, last_year_end: Month) -> dict:
         """Annual values in US dollars from a company's 10-K reports for two fiscal years, to work out growth.
         company: the name as given in the question. this_year_end and last_year_end: month in which each fiscal year ended, as YYYY-MM."""
+        try:
+            return look_up(company, measure, this_year_end, last_year_end)
+        except psycopg.Error:  # said in one fixed form, so that nobody takes it for an answer about the company
+            return {"outage": True, "message": "The data store cannot be reached."}
+
+    def look_up(company: str, measure: str, this_year_end: str, last_year_end: str) -> dict:
         with connect() as db:
             found = find_company(db, company[:200])
             if not found:

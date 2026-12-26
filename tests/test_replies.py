@@ -20,7 +20,7 @@ ASK = ("2021-12-31", "2020-12-31")
 def test_matched_pair_uses_one_report_and_mentions_the_older_number():
     out = reply(IBM, *ASK, "matched_pair")
     assert (out["same_report"]["this_year"], out["same_report"]["last_year"]) == (57.35e9, 55.18e9)
-    assert "73620000000" in out["notes"][0]
+    assert [v["value"] for v in out["other_values"]] == [73.62e9]
 
 
 def test_warning_is_quiet_when_one_report_shows_both_latest_values():
@@ -32,12 +32,12 @@ def test_warning_appears_when_the_latest_values_come_from_two_reports():
     out = reply(LATER, "2022-12-31", "2021-12-31", "warning")
     assert (out["this_year"]["value"], out["last_year"]["value"]) == (90.0, 100.0) and "warning" in out
     fixed = reply(LATER, "2022-12-31", "2021-12-31", "matched_pair")
-    assert fixed["same_report"]["this_year"] == 110.0 and "90" in fixed["notes"][0]
+    assert fixed["same_report"]["this_year"] == 110.0 and fixed["other_values"][0]["value"] == 90.0
 
 
 def test_all_versions_hides_nothing_and_says_nothing_extra():
     out = reply(IBM, *ASK, "all_versions")
-    assert len(out["last_year"]) == 2 and "warning" not in out and "notes" not in out
+    assert len(out["last_year"]) == 2 and "warning" not in out and "note" not in out
 
 
 def test_no_report_with_both_years():

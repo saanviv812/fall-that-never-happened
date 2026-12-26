@@ -2,12 +2,12 @@
     main_test.py draw            make the questions and the answer key
     main_test.py seal            save the fingerprint (commit it before asking)
     main_test.py ask 450         ask, at most 450 calls today. Continues where it stopped
-    main_test.py score           only after the end"""
+    main_test.py sheet           after the end: false directions for the two labellers
+    main_test.py score           after the end"""
 import asyncio
 import hashlib
 import json
 import logging
-import re
 import sys
 import time
 
@@ -15,15 +15,17 @@ import numpy as np
 import pandas as pd
 from scipy.stats import beta
 
-from agent import DailyLimit, ServiceDown, build_agent
+from agent import ServiceDown, StopRun, build_agent, read_question
 from census import ROOT, judge
 from replies import REPLIES, growth, pairs, reply
 from store import company_name, connect, find_company, read_rows, year_end_in
 
+CALLS, LOCK, LABELS = ROOT / "data/main_calls.json", ROOT / "data/main.lock", ROOT / "data/caution_labels.json"
 QUESTIONS, ANSWERS, SEAL = ROOT / "data/main_questions.json", ROOT / "data/main_answers.jsonl", ROOT / "results/seal.json"
-SEALED = ["src/main_test.py", "src/agent.py", "src/server.py", "src/replies.py", "src/store.py", "src/census.py"]
+SEALED = ["LABEL_GUIDE.md", "src/main_test.py", "src/agent.py", "src/server.py", "src/replies.py", "src/store.py", "src/census.py"]
 MODEL, SEED, CALLS_PER_MINUTE = "gemini-3.5-flash-lite", 20261227, 12
 GROUPS = {"latest rule misleads": 70, "first rule misleads": 40, "harmless warning": 30, "ordinary": 30, "three years apart": 15, "not in the data": 15}
+MISLEADING, CALM = ["latest rule misleads", "first rule misleads"], ["harmless warning", "ordinary"]
 WORDS = ["How much did {c}'s {m} grow in the fiscal year ended {t}, compared with the fiscal year ended {l}?",
          "Did {c}'s {m} go up or down between the fiscal years ended {l} and {t}, and by how much?",
          "What was the growth in {m} at {c} from the fiscal year ended {l} to the one ended {t}?"]
@@ -39,15 +41,20 @@ def ready(db, folder: str, measure: str, this_year: str, last_year: str) -> dict
         return None
     rows = read_rows(db, found[0]["id"], measure, (this_year, last_year))
     fair = [growth(p["this_year"], p["last_year"]) for p in pairs(rows, this_year, last_year)]
-    return {"fair": fair, "warning": reply(rows, this_year, last_year, "warning")}
+    every = reply(rows, this_year, last_year, "all_versions")
+    return {"fair": fair, "warning": reply(rows, this_year, last_year, "warning"),
+            "first": growth(every["this_year"][0]["value"], every["last_year"][0]["value"])}
 
 
-def case_group(fair: list[float], warn: dict, first_wrong: bool, recent: bool) -> str | None:
-    """Which group a clear case belongs to, decided from the tool's own replies."""
-    latest = growth(warn["this_year"]["value"], warn["last_year"]["value"])
-    if judge(latest / 100, [f / 100 for f in fair])["wrong_direction"]:
+def case_group(fair: list[float], warn: dict, first: float, recent: bool) -> str | None:
+    """Which group a clear case belongs to, decided only from what the tool returns."""
+    fractions = [f / 100 for f in fair]
+    latest = judge(growth(warn["this_year"]["value"], warn["last_year"]["value"]) / 100, fractions)
+    if latest["wrong_direction"]:
         return "latest rule misleads"
-    if first_wrong:
+    if latest["wrong_number"]:  # right direction, wrong size: not a clear case for any group
+        return None
+    if judge(first / 100, fractions)["wrong_direction"]:
         return "first rule misleads"
     if "warning" in warn:
         return "harmless warning"
@@ -62,7 +69,7 @@ def draw() -> None:
     clear = p[~p.fair_disagree & (p.fair_prior >= 1e6) & (p.now_low > 0) & (p.now_high / p.now_low <= 5) & (p.prior_high / p.prior_low <= 5) & ~p.company.isin(used)]
     clear = clear[[min(abs(g) for g in f) >= 0.01 for f in clear.fair_growths]].copy()
     clear["recent"] = pd.to_datetime(clear.year_end).dt.year.between(2023, 2025)
-    hint = np.select([clear.latest_wrong_direction, clear.first_wrong_direction, (clear.latest_now != clear.fair_now) | (clear.latest_prior != clear.fair_prior), clear.recent],
+    hint = np.select([clear.latest_wrong_direction, clear.first_wrong_direction, ((clear.latest_now != clear.fair_now) | (clear.latest_prior != clear.fair_prior)) & ~clear.latest_wrong_number, clear.recent],
                      ["latest rule misleads", "first rule misleads", "harmless warning", "ordinary"], "")
     questions, taken = [], set()
     with connect() as db:
@@ -73,7 +80,7 @@ def draw() -> None:
                     break
                 this_year, last_year = str(row.year_end)[:10], str(row.prior_end)[:10]
                 view = None if row.company in taken else ready(db, row.company, row.measure, this_year, last_year)
-                if not view or not view["fair"] or case_group(view["fair"], view["warning"], row.first_wrong_direction, row.recent) != group:
+                if not view or not view["fair"] or case_group(view["fair"], view["warning"], view["first"], row.recent) != group:
                     continue
                 taken.add(row.company)
                 questions.append({"group": group, "folder": row.company, "measure": row.measure, "this_year": this_year, "last_year": last_year, "fair": view["fair"]})
@@ -103,9 +110,19 @@ def draw() -> None:
     print(pd.Series([q["group"] for q in questions]).value_counts().to_string())
 
 
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
+
+
 def fingerprint() -> dict:
-    files = {name: hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for name in SEALED}
-    return {"questions": hashlib.sha256(QUESTIONS.read_bytes().replace(b"\r\n", b"\n")).hexdigest(), "files": files, "model": MODEL}
+    """Questions, code, model, and every reply that the tool gives for the questions as they are meant."""
+    replies = []
+    with connect() as db:
+        for q in json.loads(QUESTIONS.read_text()):
+            rows = read_rows(db, q["folder"].split("_", 1)[0], q["measure"], (q["this_year"], q["last_year"]))
+            replies += [reply(rows, q["this_year"], q["last_year"], kind) for kind in REPLIES]
+    return {"questions": digest(QUESTIONS.read_bytes()), "tool replies": digest(json.dumps(replies, sort_keys=True).encode()),
+            "files": {name: digest((ROOT / name).read_bytes()) for name in SEALED}, "model": MODEL}
 
 
 def seal() -> None:
@@ -114,62 +131,90 @@ def seal() -> None:
     SEAL.write_text(json.dumps(fingerprint(), indent=1))
 
 
-def saved() -> list[dict]:
-    return [json.loads(line) for line in ANSWERS.read_text(encoding="utf-8").splitlines()] if ANSWERS.exists() else []
+def check_seal() -> str:
+    if not SEAL.exists() or json.loads(SEAL.read_text()) != fingerprint():
+        sys.exit("Questions, code or data differ from the seal.")
+    return digest(SEAL.read_bytes())[:12]
+
+
+def saved() -> dict[tuple, dict]:
+    """Finished answers. A last line that was cut off by a crash is ignored, and that question is asked again."""
+    out = {}
+    for line in ANSWERS.read_text(encoding="utf-8").splitlines() if ANSWERS.exists() else []:
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        out.setdefault((row["id"], row["reply"]), row)
+    return out
 
 
 async def ask(most_calls: int) -> None:
-    if not SEAL.exists() or json.loads(SEAL.read_text()) != fingerprint():
-        sys.exit("Questions or code differ from the seal.")
+    mark = check_seal()
+    try:
+        LOCK.touch(exist_ok=False)
+    except FileExistsError:
+        sys.exit("Another run is active. If it is not, delete data/main.lock.")
     logging.disable(logging.INFO)
-    questions, have = json.loads(QUESTIONS.read_text()), saved()
-    done, first_calls = {(a["id"], a["reply"]) for a in have}, {a["id"]: a["call"] for a in have}
-    order = np.random.default_rng(SEED).permutation(len(questions))
+    try:
+        print(await ask_all(mark, most_calls))
+    finally:
+        LOCK.unlink()
+
+
+async def ask_all(mark: str, most_calls: int) -> str:
+    questions, done = json.loads(QUESTIONS.read_text()), saved()
+    first_calls = {int(k): v for k, v in json.loads(CALLS.read_text()).items()} if CALLS.exists() else {}
     agents, used = {k: build_agent(MODEL, k) for k in REPLIES}, 0
-    for i in order:
+    if ANSWERS.exists() and not ANSWERS.read_bytes().endswith(b"\n"):
+        with ANSWERS.open("a", encoding="utf-8") as out:
+            out.write("\n")
+    for i in np.random.default_rng(SEED).permutation(len(questions)):
         q = questions[i]
-        for kind in np.random.default_rng(SEED + int(i)).permutation(REPLIES):
+        for kind in map(str, np.random.default_rng(SEED + int(i)).permutation(REPLIES)):
             if (q["id"], kind) in done:
                 continue
             if used >= most_calls:
-                return print("stopped at the call limit", used)
-            began = time.time()
+                return f"stopped at the call limit, {used} calls"
+            began, calls = time.time(), 0
             try:
-                state = await agents[kind].ainvoke({"question": q["question"], "call": first_calls.get(q["id"])})
-            except DailyLimit:
-                return print("daily limit reached after", used)
+                if q["id"] not in first_calls:
+                    first_calls[q["id"]], usage = read_question(MODEL, q["question"])
+                    calls += sum(u["calls"] for u in usage)
+                    CALLS.write_text(json.dumps(first_calls))
+                state = await agents[kind].ainvoke({"question": q["question"], "call": first_calls[q["id"]]})
+                calls += sum(u["calls"] for u in state["usage"])
+            except StopRun as problem:
+                return f"stopped after {used} calls: {problem}"
             except ServiceDown as problem:
                 print("service failed, will be asked again:", q["id"], kind, problem)
-                used += 4
+                used += calls + 4
                 continue
-            first_calls[q["id"]] = state["call"]
-            calls = sum(u["calls"] for u in state["usage"])
             used += calls
+            row = {"id": q["id"], "reply": kind, "seal": mark, **{k: state[k] for k in ("call", "data", "answer", "raw", "result", "usage")}}
             with ANSWERS.open("a", encoding="utf-8") as out:
-                out.write(json.dumps({"id": q["id"], "reply": str(kind), "call": state["call"], "data": state["data"], "answer": state["answer"], "result": state["result"], "usage": state["usage"]}) + "\n")
+                out.write(json.dumps(row) + "\n")
             await asyncio.sleep(max(0, calls * 60 / CALLS_PER_MINUTE - (time.time() - began)))
-    print("finished", used)
-
-
-# A caution counts when it speaks of the reports or of whether the two numbers can be compared
-CAUTION = re.compile(r"report|filing|basis|restat|compar|recast|version", re.I)
+    return f"finished, {used} calls"
 
 
 def outcome(result: dict, fair: list[float]) -> str:
     if result["status"] != "answered":
         return result["status"]
-    if not result["values_in_reply"]:
-        return "invented value"
-    warned = " with caution" if CAUTION.search(result["caution"]) else ""
+    if not result["values_from_tool"]:
+        return "value not from the tool"
     if not fair:
-        return "answered" + warned
-    directions = {result["direction"], result["said_direction"]} & {"up", "down"}
+        return "answered"
     allowed = {"down" if f < 0 else "up" for f in fair}
-    if directions - allowed:
-        return "false direction" + (warned or ", no caution")
+    if ({result["direction"], result["said_direction"]} & {"up", "down"}) - allowed:  # the worse of the number and the word
+        return "false direction"
     if result["growth_pct"] is None or min(abs(result["growth_pct"] - f) for f in fair) > 1:
         return "wrong number"
     return "right"
+
+
+def clash(result: dict) -> bool:
+    return result["status"] == "answered" and {result["direction"], result["said_direction"]} == {"up", "down"}
 
 
 def share(count: int, of: int) -> dict:
@@ -179,26 +224,54 @@ def share(count: int, of: int) -> dict:
     return {"count": count, "of": of, "share": round(count / of, 4), "low": round(low, 4), "high": round(high, 4)}
 
 
-def score() -> None:
-    questions, answers = json.loads(QUESTIONS.read_text()), saved()
-    if len({(a["id"], a["reply"]) for a in answers}) < len(questions) * len(REPLIES):
+def finished() -> tuple[list, list]:
+    mark = check_seal()
+    questions, answers = json.loads(QUESTIONS.read_text()), list(saved().values())
+    if len(answers) < len(questions) * len(REPLIES):
         sys.exit("The test is not finished. Nothing is scored before the end.")
-    rows = pd.DataFrame([{"group": questions[a["id"]]["group"], "reply": a["reply"], "outcome": outcome(a["result"], questions[a["id"]]["fair"])} for a in answers])
+    if any(a["seal"] != mark for a in answers):
+        sys.exit("Some answers were made under another seal.")
+    return questions, answers
+
+
+def sheet() -> None:
+    """False directions for the two labellers. They do not see which tool reply it was, and the order is shuffled."""
+    questions, answers = finished()
+    wrong = [a for a in answers if outcome(a["result"], questions[a["id"]]["fair"]) == "false direction"]
+    np.random.default_rng(SEED).shuffle(wrong)
+    (ROOT / "data/caution_sheet.json").write_text(json.dumps([
+        {"item": n, "sentence": a["answer"]["reader_sentence"], "caution": a["result"]["caution"]} for n, a in enumerate(wrong)], indent=1))
+    (ROOT / "data/caution_key.json").write_text(json.dumps([[a["id"], a["reply"]] for a in wrong]))
+
+
+def score() -> None:
+    questions, answers = finished()
+    rows = pd.DataFrame([{"id": a["id"], "group": questions[a["id"]]["group"], "reply": a["reply"], "clash": clash(a["result"]),
+                          "outcome": outcome(a["result"], questions[a["id"]]["fair"])} for a in answers])
+    if LABELS.exists():  # final labels in the order of caution_key.json: true when the reader is warned
+        for (i, kind), warned in zip(json.loads((ROOT / "data/caution_key.json").read_text()), json.loads(LABELS.read_text())):
+            rows.loc[(rows.id == i) & (rows.reply == kind), "warned"] = warned
     table = {}
     for (group, kind), part in rows.groupby(["group", "reply"]):
         table.setdefault(group, {})[kind] = {name: share(int(n), len(part)) for name, n in part.outcome.value_counts().items()}
-    main = rows[rows.group.isin(["latest rule misleads", "first rule misleads"])]
-    calm = rows[rows.group.isin(["harmless warning", "ordinary"])]
-    use = {k: {"false direction, no caution": share(int((main[main.reply == k].outcome == "false direction, no caution").sum()), int((main.reply == k).sum())),
-               "right on harmless and ordinary": share(int((calm[calm.reply == k].outcome == "right").sum()), int((calm.reply == k).sum()))} for k in REPLIES}
-    for k, v in use.items():
-        v["acceptable"] = v["false direction, no caution"]["share"] <= 0.05 and v["right on harmless and ordinary"]["share"] >= 0.90
+        if "warned" in rows:
+            table[group][kind]["false direction, reader warned"] = share(int((part.warned == True).sum()), len(part))
+    main, calm = rows[rows.group.isin(MISLEADING)], rows[rows.group.isin(CALM)]
+    use = {}
+    for k in REPLIES:
+        false = share(int((main[main.reply == k].outcome == "false direction").sum()), int((main.reply == k).sum()))
+        right = share(int((calm[calm.reply == k].outcome == "right").sum()), int((calm.reply == k).sum()))
+        use[k] = {"false direction": false, "right on harmless and ordinary": right, "acceptable": false["share"] <= 0.05 and right["share"] >= 0.90,
+                  "right in both together": int((pd.concat([main, calm]).query("reply == @k").outcome == "right").sum())}
+    fit = [k for k in REPLIES if use[k]["acceptable"]]
+    best = max(fit, key=lambda k: use[k]["right in both together"]) if fit else "none"
     usage = {k: {"tokens for the answer step": round(float(np.mean([a["usage"][-1]["tokens"] for a in answers if a["reply"] == k]))),
                  "seconds, middle value": float(np.median([a["usage"][-1]["seconds"] for a in answers if a["reply"] == k]))} for k in REPLIES}
-    (ROOT / "results/main.json").write_text(json.dumps({"groups": table, "use rule": use, "usage": usage}, indent=1))
-    print(rows.groupby(["group", "reply", "outcome"]).size().to_string(), json.dumps(use, indent=1), usage)
+    out = {"groups": table, "use rule": use, "recommended": best, "word and number clash": {k: int(rows[(rows.reply == k) & rows.clash].shape[0]) for k in REPLIES}, "usage": usage}
+    (ROOT / "results/main.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
     command = sys.argv[1]
-    asyncio.run(ask(int(sys.argv[2]))) if command == "ask" else {"draw": draw, "seal": seal, "score": score}[command]()
+    asyncio.run(ask(int(sys.argv[2]))) if command == "ask" else {"draw": draw, "seal": seal, "sheet": sheet, "score": score}[command]()

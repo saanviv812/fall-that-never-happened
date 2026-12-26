@@ -46,8 +46,8 @@ class ServiceDown(Exception):
     """The model service failed. This is never scored as the model's answer."""
 
 
-class DailyLimit(ServiceDown):
-    pass
+class StopRun(ServiceDown):
+    """Asking again now will not help: the daily limit, a refused key or request, or a database that is down."""
 
 
 class State(TypedDict, total=False):
@@ -55,6 +55,7 @@ class State(TypedDict, total=False):
     call: dict | None   # what the model asked the tool for
     data: dict | None   # what the tool replied
     answer: dict | None
+    raw: str            # the model's exact words
     result: dict
     usage: list
 
@@ -68,7 +69,9 @@ def ask_model(model: str, text: str, extra: dict, tries: int = 4) -> tuple[list,
         try:
             r = httpx.post(URL.format(model), headers={"x-goog-api-key": setting("GEMINI_API_KEY")}, json=body, timeout=60)
             if r.status_code == 429 and "PerDay" in r.text:
-                raise DailyLimit(model)
+                raise StopRun("daily limit reached")
+            if r.status_code in (400, 401, 403, 404):
+                raise StopRun(f"the model service refused the request, code {r.status_code}")
             r.raise_for_status()
             data = r.json()
             parts = (data.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
@@ -80,54 +83,90 @@ def ask_model(model: str, text: str, extra: dict, tries: int = 4) -> tuple[list,
     raise ServiceDown(problem)
 
 
-def check(answer: dict | None, data: dict | None) -> dict:
-    """Code calculates growth and direction, and confirms that both values were really in the tool's reply."""
+def read_question(model: str, question: str) -> tuple[dict, list]:
+    """The model fills in the tool's form. An empty form means that it did not, in two tries."""
+    usage = []
+    for _ in range(2):
+        parts, cost = ask_model(model, question, {"tools": [TOOL], "toolConfig": {"functionCallingConfig": {"mode": "ANY"}}})
+        usage.append(cost)
+        call = next((p["functionCall"].get("args") for p in parts if "functionCall" in p), None)
+        if call:
+            return call, usage
+    return {}, usage
+
+
+def write_answer(model: str, question: str, data: dict) -> tuple[dict | None, str, list]:
+    """The model picks two values and writes a sentence. Two tries to get something readable."""
+    usage, text = [], ""
+    for _ in range(2):
+        parts, cost = ask_model(model, ANSWER.format(question=question, data=json.dumps(data, indent=1)),
+                                {"generationConfig": {"responseMimeType": "application/json", "responseSchema": ANSWER_SHAPE}})
+        usage.append(cost)
+        text = "".join(p.get("text", "") for p in parts)
+        try:
+            made = json.loads(text)
+        except ValueError:
+            continue
+        if isinstance(made, list) and len(made) == 1:
+            made = made[0]
+        if isinstance(made, dict):
+            return made, text, usage
+    return None, text, usage
+
+
+def values_for(data: dict, which: str) -> list[float]:
+    """Every value the tool gave for one of the two years."""
+    found = data.get(which)
+    out = [v["value"] for v in (found if isinstance(found, list) else [found] if found else [])]
+    out += [data[pair][which] for pair in ("same_report", "other_report") if data.get(pair)]
+    return out + [v["value"] for v in data.get("other_values", []) if v["year_end"] == data.get(f"{which}_end")]
+
+
+def check(answer: dict | None, data: dict) -> dict:
+    """Code calculates growth and direction, and confirms that the tool gave each value for that year."""
     if not answer or answer.get("status") not in ("answered", "cannot compare"):
         return {"status": "no answer"}
     if answer["status"] == "cannot compare":
-        return {"status": "cannot compare", "caution": answer.get("caution", "")}
+        return {"status": "cannot compare", "caution": answer.get("caution") or ""}
     now, before = answer.get("this_year_value"), answer.get("last_year_value")
-    if now is None or before is None:
+    if not all(isinstance(v, (int, float)) for v in (now, before)):
         return {"status": "no answer"}
-    seen = json.dumps(data)
-    known = all(any(form in seen for form in (repr(float(v)), f"{v:.0f}")) for v in (now, before))
+    known = all(any(abs(v - given) <= 0.5 for given in values_for(data, which)) for v, which in ((now, "this_year"), (before, "last_year")))
     direction = "up" if now > before else "down" if now < before else "same"
-    return {"status": "answered", "values_in_reply": known, "growth_pct": growth(now, before), "direction": direction,
+    return {"status": "answered", "values_from_tool": known, "growth_pct": growth(now, before), "direction": direction,
             "said_direction": answer.get("direction"), "caution": (answer.get("caution") or "").strip()}
 
 
 def build_agent(model: str, kind: str):
     server = build(kind)
 
-    async def read_question(state: State) -> State:
-        if state.get("call"):  # made once and shared by the three replies in the test
+    async def read(state: State) -> State:
+        if state.get("call") is not None:  # made once and shared by the three replies in the test
             return {}
-        parts, usage = ask_model(model, state["question"], {"tools": [TOOL], "toolConfig": {"functionCallingConfig": {"mode": "ANY"}}})
-        call = next((p["functionCall"]["args"] for p in parts if "functionCall" in p), None)
-        return {"call": call, "usage": state.get("usage", []) + [usage]}
+        call, usage = read_question(model, state["question"])
+        return {"call": call, "usage": usage}
 
     async def get_data(state: State) -> State:
-        if not state.get("call"):
+        if not state["call"]:
             return {"data": {"found": False, "message": "The question could not be read."}}
         async with Client(server) as client:
             reply = await client.call_tool("get_two_years", state["call"])
-        text = reply.content[0].text
-        return {"data": {"found": False, "message": "The data tool refused the request."} if reply.is_error else json.loads(text)}
+        if reply.is_error:  # the form was filled in wrongly
+            return {"data": {"found": False, "message": "The data tool refused the request."}}
+        data = json.loads(reply.content[0].text)
+        if data.get("outage"):
+            raise StopRun("the database cannot be reached")
+        return {"data": data}
 
     async def answer(state: State) -> State:
-        parts, usage = ask_model(model, ANSWER.format(question=state["question"], data=json.dumps(state["data"], indent=1)),
-                                 {"generationConfig": {"responseMimeType": "application/json", "responseSchema": ANSWER_SHAPE}})
-        try:
-            made = json.loads("".join(p.get("text", "") for p in parts))
-        except ValueError:
-            made = None
-        return {"answer": made, "usage": state.get("usage", []) + [usage]}
+        made, raw, usage = write_answer(model, state["question"], state["data"])
+        return {"answer": made, "raw": raw, "usage": state.get("usage", []) + usage}
 
     async def check_answer(state: State) -> State:
         return {"result": check(state["answer"], state["data"])}
 
     graph = StateGraph(State)
-    for name, step in (("read_question", read_question), ("get_data", get_data), ("answer_question", answer), ("check_answer", check_answer)):
+    for name, step in (("read_question", read), ("get_data", get_data), ("answer_question", answer), ("check_answer", check_answer)):
         graph.add_node(name, step)
     graph.add_edge(START, "read_question")
     graph.add_edge("read_question", "get_data")
