@@ -30,3 +30,6 @@ RESUME_LINE.md
 LAUNCH_CHECK.md
 pressure-tests/
 .pytest_cache/
+
+site/node_modules/
+site/dist/

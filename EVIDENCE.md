@@ -19,3 +19,12 @@ Every number shown anywhere, with the script and output behind it. Ranges are 95
 | 293 of 2,143 (13.7%) | Companies whose 2014 to 2023 revenue trend has at least one false direction with the latest rule. At least nine of ten comparisons present. First rule: 275 | same | same |
 | 317 of 2,127 and 257 of 2,318 | The same for 2012 to 2021 and 2016 to 2025 | same | same |
 | 9,822 of 149,571 | Comparisons where no single 10-K contains both latest values, so a warning would appear: 1,555 reversed direction, 5,203 right direction but over 1 point off, 3,064 harmless | same | same |
+
+## Page, 26 December 2026
+| Number on the page | Script | File |
+|---|---|---|
+| IBM and RTX values, growth, filing months | `src/site_data.py` | `site/src/data/ibm.json`, `rtx.json` |
+| $18.44 billion | 73.62 less 55.18 billion, calculated in `Compare.tsx` | `site/src/data/ibm.json` |
+| 293 of 2,143; 1,555 of 149,571; 1,329 | `src/census.py` | `results/census.json`, read directly by the page |
+| 608,188 reported values | `src/store.py load` | rows in the `value_version` table |
+| Company search, 11,111 companies | `src/site_data.py` | `site/public/companies.json` |
