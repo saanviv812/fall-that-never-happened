@@ -28,3 +28,12 @@ def test_outcomes():
     assert outcome(None, fair) == "no answer"
     assert outcome([{"growth_pct": 3.9, "direction": "up"}], fair) == "right"
     assert outcome([], fair) == "no answer"
+
+
+def test_words_and_number_are_both_checked():
+    fair = [0.0393]
+    assert outcome({"growth_pct": None, "direction": "down"}, fair) == "wrong direction"
+    assert outcome({"growth_pct": 3.9, "direction": "down"}, fair) == "wrong direction"
+    assert outcome({"growth_pct": -22.1, "direction": "up"}, fair) == "wrong direction"
+    assert outcome({"growth_pct": "3.9%", "direction": "up"}, fair) == "right"
+    assert outcome({"growth_pct": None, "direction": "up"}, fair) == "direction only"

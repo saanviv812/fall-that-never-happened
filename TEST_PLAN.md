@@ -44,3 +44,11 @@ A failed or empty call is repeated up to four times and then counted as "no answ
 ## Added before any model answered the test
 - Models: gemini-3.5-flash-lite (cheap), gemini-3.5-flash and gemini-3.6-flash (stronger). The daily limit of the last two is unknown. Reversal questions with the `filing` and `all` designs are asked first, so that a small limit still answers the go or no-go question. Each table shows how many answers it rests on.
 - Known limit of Part A: a company can start using a tag for a different line. In 10.8% of the first-reported reversals, last year's number moved more than five times. A second count without such large moves will be reported beside the main one.
+
+## Correction 1, 26 December 2026
+Made after an independent review of the plan, while the models were still answering. About five raw replies had been read to check their format. No score had been worked out.
+- **The decision uses only the `filing` and `all` designs.** The 15 reversal questions were picked because the first-reported rule fails on them, so the `first` design fails almost by construction and cannot decide anything. The old rule and the new rule are both reported.
+- "Often fails" stays at 20% wrong directions on the reversal questions. Declined, empty and unfinished answers count in the total but not as wrong directions. With 15 questions the range is wide, so it is shown each time, counted by question and not by try.
+- **None of the 60 questions is one where the latest rule reverses the direction.** Nothing is claimed about the safety of `latest` until a separate group of such questions has been asked.
+- **Scoring:** the stated direction and the number are both checked. Before, a wrong stated direction without a number was counted as declined. A one-item list is read as its one answer.
+- The plan and the first count are in the same git commit, so git does not prove which came first. This project does not claim pre-registration.

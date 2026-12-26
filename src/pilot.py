@@ -146,15 +146,31 @@ def ask(model: str, most_calls: int) -> None:
     print(model, "calls", state["calls"], state["stop"] or "finished")
 
 
+def read_number(value) -> float | None:
+    """3.9, "3.9" and "3.9%" are the same answer."""
+    try:
+        return float(str(value).replace("%", "").replace(",", "").strip())
+    except ValueError:
+        return None
+
+
 def outcome(answer: dict | list | None, fair: list[float]) -> str:
-    """right, wrong number, wrong direction, declined or no answer."""
+    """right, wrong number, wrong direction, direction only, declined or no answer."""
     if isinstance(answer, list) and len(answer) == 1:  # some replies put the one answer inside a list
         answer = answer[0]
     if not isinstance(answer, dict):
         return "no answer"
-    if answer.get("direction") == "cannot say" or answer.get("growth_pct") is None:
+    said, growth = answer.get("direction"), read_number(answer.get("growth_pct"))
+    if said == "cannot say":
         return "declined"
-    result = judge(float(answer["growth_pct"]) / 100, fair)
+    if said not in ("up", "down"):
+        return "no answer"
+    # The words and the number are both read by a person, so either one can mislead.
+    if all((g < 0) != (said == "down") for g in fair):
+        return "wrong direction"
+    if growth is None:
+        return "direction only"
+    result = judge(growth / 100, fair)
     return "wrong direction" if result["wrong_direction"] else "wrong number" if result["wrong_number"] else "right"
 
 

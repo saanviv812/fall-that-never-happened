@@ -9,5 +9,4 @@ Every number shown anywhere, with the script and output behind it.
 | 155,294 comparisons | One company, one measure, one year against the year before | `src/census.py` | `results/census.json` |
 | 1,449 (0.93%, range 0.87 to 1.00) | First reported numbers reverse the direction | same | same |
 | 1,616 (1.04%, range 0.97 to 1.11) | Latest numbers reverse the direction | same | same |
-| 1,411 of 6,900 (20.4%, range 19.4 to 21.5) | First reported, where last year's number changed by over 1% | same | same |
-| 186 of 6,900 (2.7%, range 2.3 to 3.1) | Latest, same group | same | same |
+| 1,411 of 6,900 (20.4%, range 19.4 to 21.5) | First reported, where last year's number changed by over 1%. Never compare with the latest rule: this group is defined by the first rule's own error | same | same |
