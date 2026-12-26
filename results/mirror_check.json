@@ -1,0 +1,8 @@
+{
+ "sample rows": 1970,
+ "found with same value and filing date": 1939,
+ "found with another value": 0,
+ "not found": 31,
+ "not found, filed after 2026-09-30": 31,
+ "newest filing in the whole copy": "2026-10-02"
+}

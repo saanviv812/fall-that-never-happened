@@ -1,0 +1,32 @@
+# private or large
+data/
+.env
+.env.*
+!.env.example
+company-pages/
+LEARNING.md
+
+# generated
+node_modules/
+dist/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+START.md
+
+# working notes, kept on this computer
+AGENTS.md
+BRIEF.md
+START.md
+PROGRESS.md
+DECISIONS.md
+RESEARCH.md
+NEEDS_SAANVI.md
+PRESSURE_TESTS.md
+SUMMARY_FOR_SAANVI.md
+INTERVIEW.md
+RESUME_LINE.md
+LAUNCH_CHECK.md
+pressure-tests/
+.pytest_cache/

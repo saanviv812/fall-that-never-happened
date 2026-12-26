@@ -1,0 +1,46 @@
+# Test plan, version 1
+
+Written 26 December 2026, before the large data file was opened for counting and before any model was called for the test.
+
+## Part A. How often mixing versions gives a false direction (code only)
+**Data.** Annual figures from 10-K reports. Measures: revenue (three tags, each tag treated as its own series), operating income, net income. US dollars, periods of 350 to 380 days.
+
+**One comparison** is a company, a measure and a year E, where the first 10-K for year E also shows the year before it.
+
+**What counts as right.** Growth worked out from two numbers in the same 10-K. If several 10-Ks show both years, each one gives a fair answer and all are accepted. If those answers disagree on direction, the comparison is counted separately and left out of the direction rate.
+
+**Rules being compared**
+- First reported: for each year, the number from the earliest 10-K that shows it.
+- Latest reported: for each year, the number from the newest 10-K that shows it.
+
+**Wrong direction:** the rule says up when every accepted answer says down, or the reverse. **Wrong number:** more than 1 percentage point away from every accepted answer.
+
+**Left out, and counted:** last year's figure zero or negative in any version; two different values for one period inside one filing; versions that differ by almost exactly 1,000 or 1,000,000 times, which is a typing scale error.
+
+**Uncertainty.** 95% range from resampling whole companies, because years of one company are related.
+
+## Part B. Go or no-go on real models
+**Companies** are drawn by a fixed random seed (20261226), at most one question per company, spread over three size groups by revenue. Industry codes are not in this file, so industry is not controlled in this round.
+
+**60 questions:** 30 where last year's number did not change, 15 where it changed by over 1% with the same direction, 15 where the first-reported rule reverses the direction. Reversals are rare, so they are chosen on purpose. Results are given for each group and never as one typical rate.
+
+**What the model sees,** one design per call:
+1. `first`: first reported value for each year, with filing number and date.
+2. `latest`: newest value for each year, with filing number and date.
+3. `filing`: the 10-K for each year, shown one filing at a time with every year it contains.
+4. `all`: every version of every value. This is the shape of the SEC's own feed.
+
+The model is asked for growth and direction, and may say that the numbers cannot be compared. It is not warned that numbers change. In `first` and `latest` a model often cannot find the right number, so there the test is whether it notices the different filings.
+
+**Models:** gemini-3.5-flash-lite (cheap), and the strongest Gemini model that the free limit allows. Two tries for each question.
+
+**Decision, fixed now.** For each model and design, on the 15 reversal questions: "often fails" means the wrong direction in 20% or more of answers.
+- Often fails in at least one design: continue with the plan in the brief.
+- Otherwise: the headline becomes which tool design makes AI safe here.
+The `first` and `latest` failures come partly from the design and not from the model. This is stated wherever they are shown, and `filing` and `all` are reported as the test of the model itself.
+
+A failed or empty call is repeated up to four times and then counted as "no answer". The model is never swapped during the test.
+
+## Added before any model answered the test
+- Models: gemini-3.5-flash-lite (cheap), gemini-3.5-flash and gemini-3.6-flash (stronger). The daily limit of the last two is unknown. Reversal questions with the `filing` and `all` designs are asked first, so that a small limit still answers the go or no-go question. Each table shows how many answers it rests on.
+- Known limit of Part A: a company can start using a tag for a different line. In 10.8% of the first-reported reversals, last year's number moved more than five times. A second count without such large moves will be reported beside the main one.

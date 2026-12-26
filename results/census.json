@@ -1,0 +1,163 @@
+{
+ "left_out": {
+  "found": 243143,
+  "last year zero or negative": 87229,
+  "two values in one filing": 2,
+  "scale error": 114
+ },
+ "comparisons": 155798,
+ "companies": 11070,
+ "fair answers disagree on direction": 504,
+ "rules": {
+  "all": {
+   "first wrong_direction": {
+    "count": 1449,
+    "of": 155294,
+    "share": 0.00933,
+    "low": 0.00874,
+    "high": 0.00995
+   },
+   "first wrong_number": {
+    "count": 6821,
+    "of": 155294,
+    "share": 0.04392,
+    "low": 0.04237,
+    "high": 0.04562
+   },
+   "latest wrong_direction": {
+    "count": 1616,
+    "of": 155294,
+    "share": 0.01041,
+    "low": 0.00974,
+    "high": 0.01105
+   },
+   "latest wrong_number": {
+    "count": 6964,
+    "of": 155294,
+    "share": 0.04484,
+    "low": 0.04322,
+    "high": 0.04654
+   }
+  },
+  "last year changed by over 1%": {
+   "first wrong_direction": {
+    "count": 1411,
+    "of": 6900,
+    "share": 0.20449,
+    "low": 0.19367,
+    "high": 0.21542
+   },
+   "first wrong_number": {
+    "count": 6588,
+    "of": 6900,
+    "share": 0.95478,
+    "low": 0.94964,
+    "high": 0.96011
+   },
+   "latest wrong_direction": {
+    "count": 186,
+    "of": 6900,
+    "share": 0.02696,
+    "low": 0.02262,
+    "high": 0.0314
+   },
+   "latest wrong_number": {
+    "count": 738,
+    "of": 6900,
+    "share": 0.10696,
+    "low": 0.09706,
+    "high": 0.11585
+   }
+  },
+  "net income": {
+   "first wrong_direction": {
+    "count": 66,
+    "of": 45481,
+    "share": 0.00145,
+    "low": 0.00111,
+    "high": 0.00182
+   },
+   "first wrong_number": {
+    "count": 1005,
+    "of": 45481,
+    "share": 0.0221,
+    "low": 0.02062,
+    "high": 0.02356
+   },
+   "latest wrong_direction": {
+    "count": 124,
+    "of": 45481,
+    "share": 0.00273,
+    "low": 0.00225,
+    "high": 0.00319
+   },
+   "latest wrong_number": {
+    "count": 1053,
+    "of": 45481,
+    "share": 0.02315,
+    "low": 0.02173,
+    "high": 0.02468
+   }
+  },
+  "operating income": {
+   "first wrong_direction": {
+    "count": 333,
+    "of": 36798,
+    "share": 0.00905,
+    "low": 0.00804,
+    "high": 0.01009
+   },
+   "first wrong_number": {
+    "count": 2404,
+    "of": 36798,
+    "share": 0.06533,
+    "low": 0.06223,
+    "high": 0.06844
+   },
+   "latest wrong_direction": {
+    "count": 405,
+    "of": 36798,
+    "share": 0.01101,
+    "low": 0.00996,
+    "high": 0.01214
+   },
+   "latest wrong_number": {
+    "count": 2583,
+    "of": 36798,
+    "share": 0.07019,
+    "low": 0.067,
+    "high": 0.07334
+   }
+  },
+  "revenue": {
+   "first wrong_direction": {
+    "count": 1050,
+    "of": 73015,
+    "share": 0.01438,
+    "low": 0.01338,
+    "high": 0.01539
+   },
+   "first wrong_number": {
+    "count": 3412,
+    "of": 73015,
+    "share": 0.04673,
+    "low": 0.04488,
+    "high": 0.0486
+   },
+   "latest wrong_direction": {
+    "count": 1087,
+    "of": 73015,
+    "share": 0.01489,
+    "low": 0.01394,
+    "high": 0.01595
+   },
+   "latest wrong_number": {
+    "count": 3328,
+    "of": 73015,
+    "share": 0.04558,
+    "low": 0.04377,
+    "high": 0.04745
+   }
+  }
+ }
+}
