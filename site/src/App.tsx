@@ -1,7 +1,7 @@
 import census from "../../results/census.json";
 import { Compare } from "./Compare";
-import ibm from "./data/ibm.json";
-import rtx from "./data/rtx.json";
+import ibm from "./examples/ibm.json";
+import rtx from "./examples/rtx.json";
 import { Search } from "./Search";
 import type { Company } from "./types";
 

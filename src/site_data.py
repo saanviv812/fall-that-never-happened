@@ -1,6 +1,6 @@
 """Small files for the page: every company, and each comparison whose direction reverses when reports are mixed.
 Run after census.py: .venv/Scripts/python src/site_data.py
-Out: site/public/companies.json, site/src/data/ibm.json and rtx.json, the two companies the page opens with"""
+Out: site/public/companies.json, site/src/examples/ibm.json and rtx.json, the two companies the page opens with"""
 import json
 import re
 
@@ -71,10 +71,10 @@ def main() -> None:
     public = ROOT / "site/public"
     public.mkdir(parents=True, exist_ok=True)
     (public / "companies.json").write_text(json.dumps(out, separators=(",", ":")))
-    (ROOT / "site/src/data").mkdir(parents=True, exist_ok=True)
+    (ROOT / "site/src/examples").mkdir(parents=True, exist_ok=True)
     for file, number in (("ibm", 51143), ("rtx", 101829)):
         one = next(c for c in out if c["id"] == number)
-        (ROOT / f"site/src/data/{file}.json").write_text(json.dumps(one, indent=1))
+        (ROOT / f"site/src/examples/{file}.json").write_text(json.dumps(one, indent=1))
     print(len(rows), "comparisons,", len(out), "companies,", sum(len(c["reversed"]) for c in out), "reversed by at least one rule")
 
 
