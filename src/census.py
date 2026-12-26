@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MEASURES = {
     "Revenues": "revenue",
     "RevenueFromContractWithCustomerExcludingAssessedTax": "revenue",
+    "RevenueFromContractWithCustomerIncludingAssessedTax": "revenue",
     "SalesRevenueNet": "revenue",
     "OperatingIncomeLoss": "operating income",
     "NetIncomeLoss": "net income",
@@ -26,17 +27,26 @@ WHERE item IN (SELECT unnest($items)) AND unit_type = 'USD' AND form = '10-K' AN
   AND date_diff('day', CAST(start AS DATE), CAST("end" AS DATE)) BETWEEN 350 AND 380
 GROUP BY ALL;
 
+-- a revenue tag can hold one small line, such as fees. The company's revenue is the largest of the tags in that filing
+CREATE TABLE part_only AS
+SELECT company, item, accn, year_end
+FROM (SELECT *, max(value) OVER (PARTITION BY company, accn, year_end) AS largest FROM annual WHERE contains(lower(item), 'revenue'))
+WHERE value < 0.999 * largest;
+
 -- both years inside one filing: every row here is one fair answer
 CREATE TABLE same_filing AS
 SELECT n.company, n.item, n.year_end, p.year_end AS prior_end, n.accn, n.filed,
        n.value AS now, p.value AS prior,
-       greatest(n.versions_in_filing, p.versions_in_filing) > 1 AS conflict
+       greatest(n.versions_in_filing, p.versions_in_filing) > 1 AS conflict,
+       EXISTS (FROM part_only o WHERE o.company = n.company AND o.item = n.item AND o.accn = n.accn
+               AND o.year_end IN (n.year_end, p.year_end)) AS part_of_revenue
 FROM annual n JOIN annual p USING (company, item, accn)
 WHERE date_diff('day', p.year_end, n.year_end) BETWEEN 350 AND 380;
 
 CREATE TABLE versions AS
 SELECT company, item, year_end, arg_min(value, (filed, accn)) AS first_value,
-       arg_max(value, (filed, accn)) AS latest_value, min(value) AS low, max(value) AS high
+       arg_max(value, (filed, accn)) AS latest_value,
+       arg_min(accn, (filed, accn)) AS first_accn, arg_max(accn, (filed, accn)) AS latest_accn, min(value) AS low, max(value) AS high
 FROM annual GROUP BY ALL;
 
 CREATE TABLE pairs AS
@@ -44,7 +54,8 @@ SELECT s.company, s.item, s.year_end, s.prior_end,
        arg_min(s.now, (s.filed, s.accn)) AS fair_now, arg_min(s.prior, (s.filed, s.accn)) AS fair_prior,
        arg_min(s.accn, (s.filed, s.accn)) AS fair_accn,
        list(s.now / nullif(s.prior, 0) - 1) AS fair_growths,
-       bool_or(s.conflict) AS conflict,
+       bool_or(s.conflict) AS conflict, bool_or(s.part_of_revenue) AS part_of_revenue,
+       any_value(n.first_accn) <> any_value(p.first_accn) AS first_mixes, any_value(n.latest_accn) <> any_value(p.latest_accn) AS latest_mixes,
        any_value(n.first_value) AS first_now, any_value(p.first_value) AS first_prior,
        any_value(n.latest_value) AS latest_now, any_value(p.latest_value) AS latest_prior,
        any_value(p.low) AS prior_low, any_value(p.high) AS prior_high,
@@ -97,6 +108,11 @@ def main() -> None:
     keep = pairs["prior_low"] > 0
     left_out["last year zero or negative"] = int((~keep).sum())
     pairs = pairs[keep]
+    left_out["revenue tag holds only a part of revenue"] = int(pairs["part_of_revenue"].sum())
+    pairs = pairs[~pairs["part_of_revenue"]]
+    before = len(pairs)
+    pairs = pairs.drop_duplicates(["company", "measure", "year_end"])  # two revenue tags with the same total
+    left_out["same revenue under a second tag"] = before - len(pairs)
     left_out["two values in one filing"] = int(pairs["conflict"].sum())
     pairs = pairs[~pairs["conflict"]]
     scale = [scale_error(a, b) or scale_error(c, d) for a, b, c, d in
@@ -117,9 +133,20 @@ def main() -> None:
     clear = pairs[~pairs.fair_disagree]
     out = {"left_out": left_out, "comparisons": len(pairs), "companies": int(pairs.company.nunique()),
            "fair answers disagree on direction": int(pairs.fair_disagree.sum()), "rules": {}}
-    for name, part in [("all", clear), ("last year changed by over 1%", clear[clear.changed])] + list(clear.groupby("measure")):
+    steady = (clear.prior_high / clear.prior_low <= 5) & (clear.now_low > 0) & (clear.now_high / clear.now_low <= 5)
+    for name, part in [("all", clear), ("this year positive, and no version moved over 5 times", clear[steady])] + list(clear.groupby("measure")):
         out["rules"][name] = {f"{r} {k}": rate(part, f"{r}_{k}") for r in ("first", "latest")
                               for k in ("wrong_direction", "wrong_number")}
+    for r in ("first", "latest"):
+        gap = [min(abs(g - f) for f in list(fair)) >= 0.05 for g, fair in zip(clear[f"{r}_growth"], clear.fair_growths)]
+        gap = np.array(gap)
+        clear = clear.assign(**{f"{r}_big": clear[f"{r}_wrong_direction"] & gap})
+        mixed = clear[clear[f"{r}_mixes"]]
+        wrong = clear[clear[f"{r}_wrong_direction"]]
+        out["rules"][f"{r}, more detail"] = {
+            "wrong direction by 5 points or more": rate(clear, f"{r}_big"),
+            "wrong direction, only where the two years come from different filings": rate(mixed, f"{r}_wrong_direction"),
+            "false falls": int((wrong[f"{r}_growth"] < 0).sum()), "false rises": int((wrong[f"{r}_growth"] >= 0).sum())}
     (ROOT / "results/census.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

@@ -68,8 +68,30 @@ def show(rows: list[dict], design: str, q: dict) -> str:
     return "\n".join(line([r for r in rows if r["year_end"] == end][pick]) for end in (q["prior_end"], q["year_end"]))
 
 
-def make_questions() -> None:
-    chosen = choose(pd.read_parquet(ROOT / "data/pairs.parquet"))
+def choose_more(pairs: pd.DataFrame, questions: list[dict]) -> pd.DataFrame:
+    """Correction 2: 15 questions where the latest rule reverses the direction, and one for each reversal question removed."""
+    pairs = pairs[~pairs.fair_disagree & (pairs.fair_prior >= 1e6) & ~pairs.company.isin({q["folder"] for q in questions})].copy()
+    pairs["group"] = np.where(pairs.first_wrong_direction, "reversed", np.where(pairs.latest_wrong_direction, "latest reversed", ""))
+    pairs["size"] = pd.qcut(pairs.fair_prior.rank(method="first"), 3, labels=["small", "medium", "large"]).astype(str)
+    pairs = pairs.sample(frac=1, random_state=SEED).drop_duplicates("company")
+    missing = 15 - sum(q["group"] == "reversed" for q in questions)
+    sizes = [pairs[(pairs.group == "latest reversed") & (pairs["size"] == s)].head(5) for s in ("small", "medium", "large")]
+    return pd.concat([pairs[pairs.group == "reversed"].head(missing), *sizes])
+
+
+def add_questions() -> None:
+    """Remove questions that the corrected count no longer accepts, then add the new ones under new numbers."""
+    pairs = pd.read_parquet(ROOT / "data/pairs.parquet")
+    valid = {(p.company, p.item, str(p.year_end)[:10]) for p in pairs.itertuples()}
+    old = json.loads(QUESTIONS.read_text())
+    kept = [q for q in old if (q["folder"], q["item"], q["year_end"]) in valid]
+    print("removed:", [(q["id"], q["company"], q["group"]) for q in old if q not in kept])
+    make_questions(choose_more(pairs, kept), kept, 100)
+
+
+def make_questions(chosen: pd.DataFrame | None = None, kept: list[dict] = [], start: int = 0) -> None:
+    if chosen is None:
+        chosen = choose(pd.read_parquet(ROOT / "data/pairs.parquet"))
     db = duckdb.connect()
     db.register("chosen", chosen[["company", "item"]])
     facts = db.execute("""
@@ -78,8 +100,8 @@ def make_questions() -> None:
         WHERE f.unit_type = 'USD' AND f.form = '10-K' AND f.start IS NOT NULL
           AND date_diff('day', f.start::DATE, f."end"::DATE) BETWEEN 350 AND 380
         GROUP BY ALL""", [str(ROOT / "data/raw/Facts_UsGaap.parquet")]).df()
-    questions = []
-    for number, row in enumerate(chosen.itertuples()):
+    questions = list(kept)
+    for number, row in enumerate(chosen.itertuples(), start):
         mine = facts[(facts.company == row.company) & (facts.item == row.item)]
         year_end, prior_end = str(row.year_end)[:10], str(row.prior_end)[:10]
         q = {"id": number, "group": row.group, "size": row.size, "company": row.company.split("_", 1)[1].replace("_", " "),
@@ -97,11 +119,11 @@ def ask(model: str, most_calls: int) -> None:
     questions = json.loads(QUESTIONS.read_text())
     ANSWERS.mkdir(exist_ok=True)
     saved = ANSWERS / f"{model}.jsonl"
-    done = {(a["id"], a["design"], a["try"]) for a in map(json.loads, saved.read_text().splitlines())} if saved.exists() else set()
+    done = {(a["id"], a["design"], a["try"]) for a in map(json.loads, saved.read_text().splitlines()) if a["error"] != "HTTPStatusError"} if saved.exists() else set()
     jobs = [(q, d, t) for t in range(TRIES) for q in questions for d in DESIGNS if (q["id"], d, t) not in done]
     np.random.default_rng(SEED).shuffle(jobs)
     # First try before second. Inside a try, the questions that decide go or no-go come first, in case the daily limit is small.
-    jobs.sort(key=lambda j: (j[2], not (j[0]["group"] == "reversed" and j[1] in ("filing", "all"))))
+    jobs.sort(key=lambda j: (j[2], not ("reversed" in j[0]["group"] and j[1] in ("filing", "all"))))
     lock, state = threading.Lock(), {"calls": 0, "next": time.time(), "stop": ""}
 
     def turn() -> bool:
@@ -118,8 +140,8 @@ def ask(model: str, most_calls: int) -> None:
         q, design, attempt = job
         body = {"contents": [{"parts": [{"text": PROMPT.format(question=q["question"], data=q["data"][design])}]}],
                 "generationConfig": {"responseMimeType": "application/json"}}
-        error = ""
         for again in range(4):
+            answer, data, error, broken = None, {}, "", False
             if not turn():
                 return
             began = time.time()
@@ -134,9 +156,13 @@ def ask(model: str, most_calls: int) -> None:
                 text = "".join(p.get("text", "") for p in data["candidates"][0]["content"]["parts"])
                 answer = json.loads(text)
                 break
-            except (httpx.HTTPError, KeyError, ValueError) as problem:
-                error, answer, data = type(problem).__name__, None, {}
-                time.sleep(5 * 2**again)
+            except httpx.HTTPError as problem:  # the service failed, not the model
+                error, broken = type(problem).__name__, True
+            except (KeyError, IndexError, ValueError) as problem:  # the model sent nothing that can be read
+                error = type(problem).__name__
+            time.sleep(5 * 2**again)
+        if broken:  # not saved, so the next run asks again
+            return
         with lock, saved.open("a", encoding="utf-8") as out:
             out.write(json.dumps({"model": model, "id": q["id"], "design": design, "try": attempt, "answer": answer, "error": error if answer is None else "",
                                   "seconds": round(time.time() - began, 2), "tokens": data.get("usageMetadata", {}).get("totalTokenCount")}) + "\n")
@@ -178,6 +204,8 @@ def score() -> None:
     questions = {q["id"]: q for q in json.loads(QUESTIONS.read_text())}
     table = defaultdict(lambda: defaultdict(int))
     for a in (json.loads(line) for file in sorted(ANSWERS.glob("*.jsonl")) for line in file.read_text().splitlines()):
+        if a["id"] not in questions or a["error"] == "HTTPStatusError":  # removed question, or a service failure saved by the first version
+            continue
         q = questions[a["id"]]
         table[f"{a['model']} | {a['design']} | {q['group']}"][outcome(a["answer"], q["fair_growths"])] += 1
     frame = pd.DataFrame(table).T.fillna(0).astype(int).sort_index()
@@ -186,4 +214,4 @@ def score() -> None:
 
 
 if __name__ == "__main__":
-    {"questions": make_questions, "score": score, "ask": lambda: ask(sys.argv[2], int(sys.argv[3]))}[sys.argv[1]]()
+    {"questions": make_questions, "more": add_questions, "score": score, "ask": lambda: ask(sys.argv[2], int(sys.argv[3]))}[sys.argv[1]]()
