@@ -20,11 +20,11 @@
     "high": 0.00947
    },
    "first wrong_number": {
-    "count": 6458,
+    "count": 6457,
     "of": 149571,
-    "share": 0.04318,
-    "low": 0.04179,
-    "high": 0.04471
+    "share": 0.04317,
+    "low": 0.04178,
+    "high": 0.04469
    },
    "latest wrong_direction": {
     "count": 1555,
@@ -50,9 +50,9 @@
     "high": 0.00901
    },
    "first wrong_number": {
-    "count": 5498,
+    "count": 5497,
     "of": 136817,
-    "share": 0.04019,
+    "share": 0.04018,
     "low": 0.0388,
     "high": 0.04168
    },
@@ -110,11 +110,11 @@
     "high": 0.01009
    },
    "first wrong_number": {
-    "count": 2403,
+    "count": 2402,
     "of": 36785,
-    "share": 0.06533,
-    "low": 0.06224,
-    "high": 0.06843
+    "share": 0.0653,
+    "low": 0.06222,
+    "high": 0.0684
    },
    "latest wrong_direction": {
     "count": 404,
@@ -159,6 +159,22 @@
     "share": 0.04623,
     "low": 0.04437,
     "high": 0.0482
+   }
+  },
+  "revenue, without years ended 2018 and 2019": {
+   "first wrong_direction": {
+    "count": 818,
+    "of": 58655,
+    "share": 0.01395,
+    "low": 0.01295,
+    "high": 0.01496
+   },
+   "latest wrong_direction": {
+    "count": 872,
+    "of": 58655,
+    "share": 0.01487,
+    "low": 0.0138,
+    "high": 0.01601
    }
   },
   "first, more detail": {

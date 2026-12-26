@@ -62,5 +62,44 @@ From two more independent reviews. Still no score had been worked out. 61 replie
 - **Wording.** The fair answer is "as shown side by side in one report". It is not always the same accounting: when the revenue rule ASC 606 came in around 2018, some companies did not change last year's figures. These years are counted separately before the final result.
 - **More counts:** reversals of 5 points or more, comparisons where the two years really come from different filings, and versions that never moved more than five times.
 
-## Part C, first draft of the main test
-The basis check picks two numbers from one report, and the fair answer is defined the same way. So "the check gives the fair answer" is true by definition and is never reported as a finding. The main test measures what can still go wrong from a plain question: company, year, measure, choice of tool, refusal, and whether the final sentence agrees with the calculated number. A simple function without any AI is one of the versions compared. The full plan is written and reviewed before the agent is built.
+## Go or no-go result, 26 December 2026
+Decision rule: correction 1 and 2. Out of 30 reversal questions, wrong direction in at least one try. Only gemini-3.5-flash-lite has answered every deciding question twice.
+
+| Model | `filing` | `all` |
+|---|---|---|
+| gemini-3.5-flash-lite | 0 of 60 answers, 0 of 30 questions | 3 of 60 answers, 2 of 30 questions |
+| gemini-3.5-flash, unfinished | 0 of 6 answers | 1 of 12 answers |
+| gemini-3.6-flash, unfinished | 0 of 4 answers | 0 of 10 answers |
+
+This is under 20%, so **the headline changes to: which tool design makes AI safe here.** Under the first version of the rule the result would have been "go".
+
+Where the tool gave one number per year and that rule reverses the direction, gemini-3.5-flash-lite gave the wrong direction in 47 of 47 answers (30 questions) and never declined. The arithmetic follows from the design. What was measured is that the model did not stop, although both filing numbers and dates were shown. Unfinished cells: 13 questions of the first and latest designs have one try.
+
+## Part C. Main test, draft for review
+**Question.** From a plain question, how often does an assistant give a false direction with three ways of serving the same data, and what does each cost?
+
+**Same agent, same model, same questions. Only the tool differs.**
+| Tool | Returns for a company, measure and year |
+|---|---|
+| `latest` | The newest value for the year asked. The agent calls it once for each year |
+| `all` | Every version, with filing number and date |
+| `side_by_side` | Both years from one filing, the filing number, and any other version as a note. If no filing shows both years, it says so and gives no growth |
+
+**Version without AI:** a function that receives the company, year and measure already filled in, and answers from one filing. It shows what the AI adds (reading the question) and what it costs.
+
+**What is true by definition and is not a finding:** `side_by_side` returns the numbers that define the fair answer. So its errors can come only from the agent: wrong company, year or measure, not calling the tool, changing the number, or saying a direction that does not match. Those errors are the result.
+
+**200 questions,** new companies, none from Part B:
+- 100 ordinary, drawn at random from all comparisons. Only this group estimates everyday use.
+- 60 reversals, 30 for each simple rule, as a stress group.
+- 40 that should be refused: 15 years not in the data, 15 companies not in the data, 10 where no single filing shows both years.
+Questions use normal names and "fiscal 2021" with several phrasings from fixed templates. Every fourth question has a spelling mistake in the company name.
+
+**Main measure:** wrong direction, by question, `latest` against `side_by_side`, on the stress group and on the ordinary group separately. Exact paired test (McNemar). Groups are never added into one rate.
+**Also:** wrong number, wrong company or year, correct refusals, wrong refusals, stated number different from the tool number, calls, tokens and seconds.
+
+**Size.** The free limit was about 500 calls a day for gemini-3.5-flash-lite. `latest` needs about 3 calls a question and the others 2. 200 questions x 7 calls is 1,400 calls, about three days for one model. If only two days are available, `all` is asked on the 60 stress questions only: 1,120 calls. A second model, gemini-3.1-flash-lite, has its own limit and runs at the same time. Stronger models get about 20 calls a day, so they get no claim.
+
+**Sealing.** The question file is made once, its fingerprint is committed, and nothing in the agent is changed after the first sealed question. The agent is developed on Part B companies.
+
+**Recommendation rule, fixed now.** Recommend `side_by_side` if, on the stress group, its wrong directions are fewer than for `latest` with p below 0.05, and on the ordinary group its wrong refusals are at most 5 of 100. Otherwise report that the change was not shown to be safe.

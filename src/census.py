@@ -6,6 +6,7 @@ from pathlib import Path
 
 import duckdb
 import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 MEASURES = {
@@ -101,7 +102,7 @@ def main() -> None:
     first, rest = SQL.strip().split(";", 1)
     db.execute(first, {"file": str(ROOT / "data/raw/Facts_UsGaap.parquet"), "items": list(MEASURES)})
     db.execute(rest)
-    pairs = db.sql("SELECT * FROM pairs ORDER BY company, item, year_end").df()
+    pairs = db.sql("SELECT * FROM pairs ORDER BY company, item, year_end, prior_end").df()
     pairs["measure"] = pairs["item"].map(MEASURES)
     left_out = {"found": len(pairs)}
 
@@ -137,6 +138,10 @@ def main() -> None:
     for name, part in [("all", clear), ("this year positive, and no version moved over 5 times", clear[steady])] + list(clear.groupby("measure")):
         out["rules"][name] = {f"{r} {k}": rate(part, f"{r}_{k}") for r in ("first", "latest")
                               for k in ("wrong_direction", "wrong_number")}
+    # The revenue rule ASC 606 started around 2018, and some companies left last year's figures on the old rule
+    year = pd.to_datetime(clear.year_end).dt.year
+    part = clear[(clear.measure == "revenue") & ~year.isin([2018, 2019])]
+    out["rules"]["revenue, without years ended 2018 and 2019"] = {f"{r} wrong_direction": rate(part, f"{r}_wrong_direction") for r in ("first", "latest")}
     for r in ("first", "latest"):
         gap = [min(abs(g - f) for f in list(fair)) >= 0.05 for g, fair in zip(clear[f"{r}_growth"], clear.fair_growths)]
         gap = np.array(gap)

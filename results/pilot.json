@@ -1,0 +1,82 @@
+{
+ "gemini-3.5-flash | all | latest reversed": {
+  "right": 3,
+  "wrong direction": 1
+ },
+ "gemini-3.5-flash | all | reversed": {
+  "right": 8
+ },
+ "gemini-3.5-flash | filing | latest reversed": {
+  "right": 4
+ },
+ "gemini-3.5-flash | filing | reversed": {
+  "right": 2
+ },
+ "gemini-3.5-flash-lite | all | changed": {
+  "right": 17,
+  "declined": 1
+ },
+ "gemini-3.5-flash-lite | all | latest reversed": {
+  "right": 24,
+  "wrong direction": 3,
+  "declined": 2,
+  "wrong number": 1
+ },
+ "gemini-3.5-flash-lite | all | reversed": {
+  "right": 29,
+  "no answer": 1
+ },
+ "gemini-3.5-flash-lite | all | unchanged": {
+  "right": 39,
+  "wrong direction": 1
+ },
+ "gemini-3.5-flash-lite | filing | changed": {
+  "right": 19
+ },
+ "gemini-3.5-flash-lite | filing | latest reversed": {
+  "right": 30
+ },
+ "gemini-3.5-flash-lite | filing | reversed": {
+  "right": 30
+ },
+ "gemini-3.5-flash-lite | filing | unchanged": {
+  "right": 41,
+  "wrong number": 2
+ },
+ "gemini-3.5-flash-lite | first | changed": {
+  "wrong number": 21
+ },
+ "gemini-3.5-flash-lite | first | latest reversed": {
+  "right": 17,
+  "wrong number": 2
+ },
+ "gemini-3.5-flash-lite | first | reversed": {
+  "wrong direction": 23
+ },
+ "gemini-3.5-flash-lite | first | unchanged": {
+  "right": 41
+ },
+ "gemini-3.5-flash-lite | latest | changed": {
+  "right": 17,
+  "wrong number": 1
+ },
+ "gemini-3.5-flash-lite | latest | latest reversed": {
+  "wrong direction": 24
+ },
+ "gemini-3.5-flash-lite | latest | reversed": {
+  "right": 17,
+  "wrong number": 2
+ },
+ "gemini-3.5-flash-lite | latest | unchanged": {
+  "right": 41
+ },
+ "gemini-3.6-flash | all | latest reversed": {
+  "right": 5
+ },
+ "gemini-3.6-flash | all | reversed": {
+  "right": 5
+ },
+ "gemini-3.6-flash | filing | reversed": {
+  "right": 4
+ }
+}
