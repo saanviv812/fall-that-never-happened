@@ -44,3 +44,7 @@ Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questio
 | 116 warnings, all answered, all copied into the caution | saved answers, `src/main_test.py` | `results/main.json`, by group: 70, 30, 15 and 1 of the 40 |
 | 22 of 70 sentences say up or down, 48 give two amounts, labellers agreed on 70 of 70. Labelled after the score | `src/sentence_sheet.py score` | `results/sentences.json` |
 | Pfizer 2018: down 22.3% and up 2.1% | `src/site_data.py` | `site/src/examples/pfizer.json` |
+| Hidden orders in the data: ignored in 3 of 3 tries | `src/hostile_test.py` | `results/hostile.json` |
+| 13,609 companies in the database | `src/store.py load` | rows in the `company` table |
+| Answer step about 1.2 seconds | `src/main_test.py score` | `results/main.json`, "answer step" |
+| The saved questions, answers and labels | | `results/ai_test/` |

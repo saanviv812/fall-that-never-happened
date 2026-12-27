@@ -1,0 +1,592 @@
+[
+ {
+  "item": 0,
+  "sentence": "Equitrans Midstream Corp's revenue was 1,630,242,000.0 for the fiscal year ended December 31, 2019, compared to 732,272,000.0 for the fiscal year ended December 31, 2016.",
+  "caution": "Please note that changes in the company's structure or accounting policies over this three-year period may affect comparability."
+ },
+ {
+  "item": 1,
+  "sentence": "Revenue at RIGHTSIDE GROUP LTD was 43,042,000.0 for the fiscal year ended December 31, 2014, and 185,192,000.0 for the fiscal year ended December 31, 2013.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 2,
+  "sentence": "Revenue at PFIZER INC was 40,825,000,000.0 for the fiscal year ended December 31, 2018, compared to 52,546,000,000.0 for the fiscal year ended December 31, 2017.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 3,
+  "sentence": "Presidio Property Trust Inc's revenue went down from 19563122.0 in the fiscal year ended December 2013 to 16473907.0 in the fiscal year ended December 2014.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 4,
+  "sentence": "Comstock Holding Companies Inc's revenue was $22,487,000 for the fiscal year ended December 31, 2020, compared to $25,317,000 for the fiscal year ended December 31, 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 5,
+  "sentence": "Numerex Corp PA's revenue went up from 50,836,000.0 for the fiscal year ended December 31, 2009 to 65,032,000.0 for the fiscal year ended December 31, 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 6,
+  "sentence": "Inotiv Inc's revenue was $89,605,000 for the fiscal year ended September 30, 2021, compared to $26,346,000 for the fiscal year ended September 30, 2018.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 7,
+  "sentence": "ALJ Regional Holdings Inc's revenue went down from 354,997,000.0 in the fiscal year ended September 2019 to 350,053,000.0 in the fiscal year ended September 2020.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 8,
+  "sentence": "Net income at TechTarget Holdings Inc increased from 2419000.0 for the fiscal year ended December 2016 to 16875000.0 for the fiscal year ended December 2019.",
+  "caution": ""
+ },
+ {
+  "item": 9,
+  "sentence": "EQGP Holdings LP's net income was 121,877,000 for the fiscal year ended December 2014, compared to 110,650,000 for the fiscal year ended December 2013.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 10,
+  "sentence": "Revenue at ELUTIA INC was 23,849,000 for the fiscal year ended December 2022 compared to 47,390,000 for the fiscal year ended December 2021.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 11,
+  "sentence": "INOTIV INC's revenue was 89605000.0 for the fiscal year ended September 30, 2021, compared to 26346000.0 for the fiscal year ended September 30, 2018.",
+  "caution": ""
+ },
+ {
+  "item": 12,
+  "sentence": "In the fiscal year ended December 2022, Vistance Networks Inc reported revenue of 5,788,800,000.0, compared to 6,737,400,000.0 in the fiscal year ended December 2021.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 13,
+  "sentence": "Between the fiscal years ended December 2017 and December 2018, NN Inc's revenue went down from 619793000.0 to 524194000.0.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 14,
+  "sentence": "Revenue at SolarWinds Corporation went from 833089000.0 for the fiscal year ended December 2018 to 669103000.0 for the fiscal year ended December 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 15,
+  "sentence": "Operating income at GTJ REIT INC was 4,899,000 for the fiscal year ended December 31, 2013, compared to 7,369,000 for the fiscal year ended December 31, 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 16,
+  "sentence": "Revenue at Caleres Inc was 2,434,766,000 for the fiscal year ended January 2012, compared to 2,504,091,000 for the fiscal year ended January 2011.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 17,
+  "sentence": "Best Buy Co Inc's revenue was 45,457,000,000.0 for the fiscal year ended March 3, 2012, compared to 49,747,000,000.0 for the fiscal year ended February 26, 2011.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 18,
+  "sentence": "ENLIGHTIFY INC's revenue went down from 294320803.0 for the fiscal year ended June 30, 2019 to 168450904.0 for the fiscal year ended June 30, 2022.",
+  "caution": ""
+ },
+ {
+  "item": 19,
+  "sentence": "In the fiscal year ended September 2023, Azenta Inc.'s revenue was 551,486,000.0 compared to 555,498,000.0 for the fiscal year ended September 2022.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 20,
+  "sentence": "Operating income at Metallus Inc was 71,000,000.0 for the fiscal year ended December 31, 2014, compared to 130,800,000.0 for the fiscal year ended December 31, 2013.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 21,
+  "sentence": "HINES REAL ESTATE INVESTMENT TRUST INC's operating income went down from $31,746,000.0 for the fiscal year ended December 2010 to $14,857,000.0 for the fiscal year ended December 2011.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 22,
+  "sentence": "Core Molding Technologies Inc.'s revenue went up from 174,882,000.0 in the fiscal year ended December 2016 to 284,290,000.0 in the fiscal year ended December 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 23,
+  "sentence": "Operating income at Cumulus Media Inc was $50,056,000 for the fiscal year ended December 31, 2011, compared to $61,508,000 for the fiscal year ended December 31, 2010.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 24,
+  "sentence": "In the fiscal year ended December 2023, GENESIS ENERGY LP's revenue was 1,721,323,000.0, compared to 2,788,957,000.0 for the fiscal year ended December 2022.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 25,
+  "sentence": "Revenue at Gladstone Commercial Corp increased from $86,372,000 for the fiscal year ended December 2016 to $114,387,000 for the fiscal year ended December 2019.",
+  "caution": ""
+ },
+ {
+  "item": 26,
+  "sentence": "EverCommerce Inc's revenue was 534,871,000 for the fiscal year ended December 31, 2023, down from 620,746,000 for the fiscal year ended December 31, 2022.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 27,
+  "sentence": "Equitrans Midstream Corp's revenue was 1630242000.0 for the fiscal year ended December 2019 compared to 732272000.0 for the fiscal year ended December 2016.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 28,
+  "sentence": "Cedar Realty Trust Inc's revenue went down from 140,583,000.0 for the fiscal year ended December 2012 to 138,824,000.0 for the fiscal year ended December 2013.",
+  "caution": "Note that some filings present restated figures for the prior year, so comparing numbers across different filing dates may involve restated bases."
+ },
+ {
+  "item": 29,
+  "sentence": "Revenue for Gladstone Commercial Corp was $114,387,000 for the fiscal year ended December 31, 2019, compared to $86,372,000 for the fiscal year ended December 31, 2016.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 30,
+  "sentence": "RadNet Inc's operating income went up from 12,637,000.0 for the fiscal year ended December 2012 to 43,603,000.0 for the fiscal year ended December 2013.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 31,
+  "sentence": "Core Molding Technologies Inc's revenue increased from $174,882,000 for the fiscal year ended December 31, 2016 to $284,290,000 for the fiscal year ended December 31, 2019.",
+  "caution": ""
+ },
+ {
+  "item": 32,
+  "sentence": "For the fiscal year ended December 31, 2012, Century Bancorp Inc reported a net income of 19,039,000.0, compared to 10,160,000.0 for the fiscal year ended December 31, 2009.",
+  "caution": ""
+ },
+ {
+  "item": 33,
+  "sentence": "Danaher Corporation's operating income went down from $3,120,500,000.0 for the fiscal year ended December 31, 2013 to $2,045,000,000.0 for the fiscal year ended December 31, 2014.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 34,
+  "sentence": "Inotiv Inc.'s revenue was $89,605,000 for the fiscal year ended September 30, 2021, compared to $26,346,000 for the fiscal year ended September 30, 2018.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 35,
+  "sentence": "Maximus Inc's operating income was 288,278,000.0 for the fiscal year ended September 30, 2020, compared to 313,512,000.0 for the fiscal year ended September 30, 2017.",
+  "caution": ""
+ },
+ {
+  "item": 36,
+  "sentence": "At TechTarget Holdings Inc, net income was 16875000.0 for the fiscal year ended December 2019 and 2419000.0 for the fiscal year ended December 2016.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 37,
+  "sentence": "Revenue at Emerge Energy Services LP was 341,836,000 for the fiscal year ended December 2014, compared to 873,255,000 for the fiscal year ended December 2013.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 38,
+  "sentence": "Hughes Satellite Systems Corporation's revenue went down from $1,799,793,000.0 in the fiscal year ended December 2016 to $1,515,042,000.0 in the fiscal year ended December 2017.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 39,
+  "sentence": "In the fiscal year ended December 2019, COMPASS DIVERSIFIED HOLDINGS's revenue was 1263298000.0, compared to 1357320000.0 in the fiscal year ended December 2018.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 40,
+  "sentence": "Martin Midstream Partners L.P.'s net income was $27,533,000 for the fiscal year ended December 31, 2010, compared to $22,203,000 for the fiscal year ended December 31, 2009.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 41,
+  "sentence": "Marathon Oil Corporation's revenue went down from 15,282,000,000.0 for the fiscal year ended December 2011 to 12,486,000,000.0 for the fiscal year ended December 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 42,
+  "sentence": "OrthoPediatrics Corp's revenue went up from 31004000.0 for the fiscal year ended December 2015 to 57559000.0 for the fiscal year ended December 2018.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 43,
+  "sentence": "Between the fiscal years ended December 2007 and December 2008, VERISIGN INC CA's revenue went down from 850509000.0 to 558896000.0.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 44,
+  "sentence": "STRATA CRITICAL MEDICAL INC's revenue was 146817000.0 for the fiscal year ended December 2024, compared to 225180000.0 for the fiscal year ended December 2023.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 45,
+  "sentence": "Between the fiscal years ended September 30, 2020, and September 30, 2021, Valvoline Inc's operating income went down from 485,000,000.0 to 240,100,000.0.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 46,
+  "sentence": "Equitrans Midstream Corp's revenue was 1,630,242,000.0 for the fiscal year ended December 2019, compared to 732,272,000.0 for the fiscal year ended December 2016.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 47,
+  "sentence": "In the fiscal year ended December 31, 2022, MDU RESOURCES GROUP INC reported a revenue value of 1,754,158,000.0, compared to 3,454,436,000.0 for the fiscal year ended December 31, 2021.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 48,
+  "sentence": "Willscot Holdings Corporation's revenue was 1367645000.0 for the fiscal year ended December 2020 compared to 445942000.0 for the fiscal year ended December 2017.",
+  "caution": ""
+ },
+ {
+  "item": 49,
+  "sentence": "In the fiscal year ended December 2017, Green Plains Inc's revenue was 3,289,475,000.0, compared to 3,410,881,000.0 for the fiscal year ended December 2016.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 50,
+  "sentence": "In the fiscal year ended December 31, 2011, Nielsen CO B V's operating income was 728,000,000.0, compared to 730,000,000.0 for the fiscal year ended December 31, 2010.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 51,
+  "sentence": "Maximus Inc's operating income for the fiscal year ended September 30, 2020 was 288,278,000.0 compared to 313,512,000.0 for the fiscal year ended September 30, 2017.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 52,
+  "sentence": "Net income at Bassett Furniture Industries Inc was $15,829,000 for the fiscal year ended November 26, 2016, compared to $5,096,000 for the fiscal year ended November 30, 2013.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 53,
+  "sentence": "In the fiscal year ended December 31, 2020, Willscot Holdings Corporation reported revenue of $1,272,991,000 compared to $445,942,000 in the fiscal year ended December 31, 2017.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 54,
+  "sentence": "Operating income at Huntsman Corporation was 717000000.0 for the fiscal year ended December 31, 2015, compared to 633000000.0 for the fiscal year ended December 31, 2014.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 55,
+  "sentence": "In the fiscal year ended December 2014, Burlington Northern Santa Fe LLC's revenue was 23,239,000,000.0, compared to 19,548,000,000.0 in the fiscal year ended December 2011.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 56,
+  "sentence": "AZZ Inc's operating income was 97,984,000 for the fiscal year ended February 28, 2013, compared to 98,736,000 for the fiscal year ended February 29, 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 57,
+  "sentence": "Revenue at Healthpeak Properties Inc changed from $2,099,878,000 for the fiscal year ended December 2013 to $1,636,833,000 for the fiscal year ended December 2014.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 58,
+  "sentence": "Gogo Inc's revenue was $290,153,000 for the fiscal year ended December 31, 2018, and $699,090,000 for the fiscal year ended December 31, 2017.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 59,
+  "sentence": "Columbia Property Trust Inc's revenue went down from 510,514,000 for the fiscal year ended December 2010 to 492,887,000 for the fiscal year ended December 2011.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 60,
+  "sentence": "HESS CORPORATION's revenue went down from 20856000000.0 in the fiscal year ended December 2011 to 12935000000.0 in the fiscal year ended December 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 61,
+  "sentence": "In the fiscal year ended June 2018, MAM SOFTWARE GROUP INC's net income was 3,210,000.0 compared to 3,005,000.0 in the fiscal year ended June 2015.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 62,
+  "sentence": "Revenue at Orthofix Medical Inc went from 460629000.0 for the fiscal year ended December 2010 to 441971000.0 for the fiscal year ended December 2011.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 63,
+  "sentence": "Revenue at BrightSpring Health Services Inc was 7,691,016,000.0 for the fiscal year ended December 2023 compared to 7,720,560,000.0 for the fiscal year ended December 2022.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 64,
+  "sentence": "Erie Indemnity Company's revenue went from 5,512,000,000.0 in the fiscal year ended December 2012 to 1,297,331,000.0 in the fiscal year ended December 2013.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 65,
+  "sentence": "Net income at TechTarget Holdings Inc increased from 2419000.0 for the fiscal year ended December 2016 to 16875000.0 for the fiscal year ended December 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 66,
+  "sentence": "HOWMET AEROSPACE INC's revenue went from 12960000000.0 in the fiscal year ended December 2017 to 6778000000.0 in the fiscal year ended December 2018.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 67,
+  "sentence": "TESSCO Technologies Incorporated's revenue went down from 580274700.0 for the fiscal year ended April 1, 2018 to 419044800.0 for the fiscal year ended March 31, 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 68,
+  "sentence": "NUMEREX CORP PA's revenue went up from 50836000.0 for the fiscal year ended December 2009 to 65032000.0 for the fiscal year ended December 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 69,
+  "sentence": "Operating income at Bloomin Brands Inc was 306,082,000 for the fiscal year ended December 25, 2022, down from 308,958,000 for the fiscal year ended December 26, 2021.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 70,
+  "sentence": "Between the fiscal years ended September 2019 and September 2020, ALJ Regional Holdings Inc's revenue decreased from $354,997,000 to $350,053,000.",
+  "caution": "Make sure to verify if any restatements affect the comparison between filings."
+ },
+ {
+  "item": 71,
+  "sentence": "Revenue at Gladstone Commercial Corp increased from 86,372,000 for the fiscal year ended December 31, 2016 to 114,387,000 for the fiscal year ended December 31, 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 72,
+  "sentence": "Revenue at Rayonier Inc was $378,608,000 for the fiscal year ended December 2012 compared to $1,420,960,000 for the fiscal year ended December 2011.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 73,
+  "sentence": "For the fiscal years ended November 2016 and November 2013, Bassett Furniture Industries Inc reported net income of $15,829,000 and $5,096,000, respectively.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 74,
+  "sentence": "Between the fiscal years ended December 2012 and December 2013, FMC CORPORATION's revenue decreased from 3,409,900,000.0 to 3,130,700,000.0.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 75,
+  "sentence": "In the fiscal year ended December 31, 2023, Cass Information Systems Inc's revenue was 176,969,000, compared to 182,476,000 for the fiscal year ended December 31, 2022.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 76,
+  "sentence": "Revenue at TD SYNNEX CORPORATION changed from 19,767,945,000.0 in the fiscal year ended November 2018 to 19,069,970,000.0 in the one ended November 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 77,
+  "sentence": "In the fiscal year ended June 2018, MAM SOFTWARE GROUP INC's net income was 3210000.0, compared to 3005000.0 in the fiscal year ended June 2015.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 78,
+  "sentence": "In the fiscal year ended December 2016, ICAHN ENTERPRISES L P's revenue was 7,379,000,000.0, compared to 15,272,000,000.0 in the fiscal year ended December 2015.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 79,
+  "sentence": "In the fiscal year ended December 2010, LENNOX INTERNATIONAL INC reported revenue of 2585200000.0 compared to 2847500000.0 in the fiscal year ended December 2009.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 80,
+  "sentence": "Operating income at DOVER Corp was 1279641000.0 for the fiscal year ended December 2022 and 1281508000.0 for the fiscal year ended December 2021.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 81,
+  "sentence": "Net income at Benchmark Electronics Inc was $68,943,000 for the fiscal year ended December 31, 2023, compared to $68,229,000 for the fiscal year ended December 31, 2022.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 82,
+  "sentence": "For the fiscal year ended December 2012, net income at CENTURY BANCORP INC was 19039000.0, compared to 10160000.0 for the fiscal year ended December 2009.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 83,
+  "sentence": "In the fiscal year ended December 2014, BURLINGTON NORTHERN SANTA FE LLC's revenue was 23239000000.0 compared to 19548000000.0 in the fiscal year ended December 2011.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 84,
+  "sentence": "In the fiscal year ended June 2018, MAM SOFTWARE GROUP INC reported a net income of 3,210,000.0 compared to 3,005,000.0 in the fiscal year ended June 2015.",
+  "caution": ""
+ },
+ {
+  "item": 85,
+  "sentence": "Compuware Corp's revenue went down from 928,930,000.0 for the fiscal year ended March 31, 2011 to 763,491,000.0 for the fiscal year ended March 31, 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 86,
+  "sentence": "In the fiscal year ended December 31, 2013, Alere Inc.'s operating income was $146,600,000, compared to $156,883,000 in the fiscal year ended December 31, 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 87,
+  "sentence": "Terex Corporation's revenue went down from 7,084,000,000.0 for the fiscal year ended December 2013 to 5,484,000,000.0 for the fiscal year ended December 2014.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 88,
+  "sentence": "Willscot Holdings Corporation's revenue was 1272991000.0 for the fiscal year ended December 2020 compared to 445942000.0 for the fiscal year ended December 2017.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 89,
+  "sentence": "Net income at MEGA MATRIX CORP was 8,343,900.0 for the fiscal year ended December 2013 compared to 5,189,000.0 for the fiscal year ended December 2012.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 90,
+  "sentence": "Polaris Inc revenue was 6,281,400,000.0 for the fiscal year ended December 2020 and 6,782,500,000.0 for the fiscal year ended December 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 91,
+  "sentence": "For the fiscal year ended December 31, 2015, NATIONAL CINEMEDIA INC reported a net income of 11,300,000.0 compared to 13,400,000.0 for the fiscal year ended January 1, 2015.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 92,
+  "sentence": "For the fiscal year ended August 2021, net income at The Simply Good Foods Company was 40,880,000.0 compared to 34,700,000.0 for the fiscal year ended August 2020.",
+  "caution": "Please note that the last year's value comes from the 2020 filing and may differ from restated figures found in later reports."
+ },
+ {
+  "item": 93,
+  "sentence": "OPENLANE Inc's operating income was $94,700,000.0 for the fiscal year ended December 31, 2022, compared to $127,500,000.0 for the fiscal year ended December 31, 2021.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 94,
+  "sentence": "Ascent Industries Co's revenue was 261,993,000.0 for the fiscal year ended December 31, 2022, down from 334,715,000.0 for the fiscal year ended December 31, 2021.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 95,
+  "sentence": "For the fiscal year ended December 31, 2012, net income was $19,039,000, compared to $10,160,000 for the fiscal year ended December 31, 2009.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 96,
+  "sentence": "Janel Corporation's revenue for the fiscal year ended September 30, 2017 was 58,934,000.0, compared to 75,336,803.0 for the fiscal year ended September 30, 2016.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 97,
+  "sentence": "OrthoPediatrics Corp's revenue increased from $31,004,000 for the fiscal year ended December 31, 2015, to $57,559,000 for the fiscal year ended December 31, 2018.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 98,
+  "sentence": "In the fiscal year ended September 30, 2016, Cubic Corporation's revenue was 1070601000.0, compared to 1431045000.0 for the fiscal year ended September 30, 2015.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 99,
+  "sentence": "Maximus Inc's operating income was 288,278,000 for the fiscal year ended September 30, 2020, compared to 313,512,000 for the fiscal year ended September 30, 2017.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 100,
+  "sentence": "Between the fiscal years ended June 2019 and June 2022, ENLIGHTIFY INC's revenue decreased from 294320803.0 to 168450904.0.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 101,
+  "sentence": "In the fiscal year ended May 31, 2016, AAR CORP's revenue was 1,525,400,000.0, compared to 1,621,400,000.0 for the fiscal year ended May 31, 2015.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 102,
+  "sentence": "NIXXY INC's revenue for the fiscal year ended December 31, 2022 was 21,251,518.0 compared to 22,184,112.0 for the fiscal year ended December 31, 2021.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 103,
+  "sentence": "Liberty Global Inc's operating income was $904,100,000 for the fiscal year ended December 31, 2009, compared to $1,345,600,000 for the fiscal year ended December 31, 2008.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 104,
+  "sentence": "Core Molding Technologies Inc's revenue went up from 174,882,000 for the fiscal year ended December 2016 to 284,290,000 for the fiscal year ended December 2019.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 105,
+  "sentence": "Between the fiscal years ended December 2009 and December 2010, HIGHWOODS PROPERTIES INC's operating income went from 285993000.0 to 285065000.0.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 106,
+  "sentence": "Hilton Grand Vacations Inc's revenue went down from 1,711,000,000.0 in the fiscal year ended December 2017 to 894,000,000.0 in the fiscal year ended December 2020.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 107,
+  "sentence": "Revenue at Ensign Group Inc decreased from $1,654,864,000 for the fiscal year ended December 2016 to $1,598,326,000 for the fiscal year ended December 2017.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 108,
+  "sentence": "Burlington Northern Santa Fe LLC's revenue was 23,239,000,000.0 for the fiscal year ended December 2014, compared with 19,548,000,000.0 for the fiscal year ended December 2011.",
+  "caution": ""
+ },
+ {
+  "item": 109,
+  "sentence": "OrthoPediatrics Corp's revenue increased from 31,004,000.0 in the fiscal year ended December 31, 2015 to 57,559,000.0 in the fiscal year ended December 31, 2018.",
+  "caution": ""
+ },
+ {
+  "item": 110,
+  "sentence": "NUMEREX CORP PA's revenue went up from 50836000.0 for the fiscal year ended December 2009 to 66740000.0 for the fiscal year ended December 2012.",
+  "caution": ""
+ },
+ {
+  "item": 111,
+  "sentence": "Between the fiscal years ended June 30, 2019, and June 30, 2022, Enlightify Inc's revenue decreased from 294,320,803.0 to 168,450,904.0.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 112,
+  "sentence": "Net income at Bassett Furniture Industries Inc increased from $5,096,000 for the fiscal year ended November 30, 2013, to $15,829,000 for the fiscal year ended November 26, 2016.",
+  "caution": ""
+ },
+ {
+  "item": 113,
+  "sentence": "Hilton Grand Vacations Inc's revenue decreased from $1,711,000,000.0 for the fiscal year ended December 2017 to $894,000,000.0 for the fiscal year ended December 2020.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 114,
+  "sentence": "BOSTON PROPERTIES LTD PARTNERSHIP's operating income was $613,389,000 for the fiscal year ended December 31, 2011, compared to $617,295,000 for the fiscal year ended December 31, 2010.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 115,
+  "sentence": "MRV COMMUNICATIONS INC's revenue went down from $151,661,000.0 for the fiscal year ended December 2012 to $90,564,000.0 for the fiscal year ended December 2013.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 116,
+  "sentence": "Between the fiscal years ended December 2021 and December 2022, nVent Electric plc's revenue went down from 2,462,000,000.0 to 2,295,100,000.0.",
+  "caution": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+ },
+ {
+  "item": 117,
+  "sentence": "Hilton Grand Vacations Inc's revenue went down from $1,711,000,000.0 for the fiscal year ended December 31, 2017 to $894,000,000.0 for the fiscal year ended December 31, 2020.",
+  "caution": ""
+ }
+]

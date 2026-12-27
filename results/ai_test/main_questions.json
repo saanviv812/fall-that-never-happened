@@ -1,0 +1,2460 @@
+[
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000001750_AAR_CORP",
+  "measure": "revenue",
+  "this_year": "2016-05-31",
+  "last_year": "2015-05-31",
+  "fair": [
+   4.284011792009035,
+   4.77981990872085
+  ],
+  "id": 0,
+  "question": "How much did AAR CORP's revenue grow in the fiscal year ended May 2016, compared with the fiscal year ended May 2015?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000922621_ERIE_INDEMNITY_COMPANY",
+  "measure": "revenue",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   13.7699564586357,
+   13.7699564586357
+  ],
+  "id": 1,
+  "question": "Did ERIE INDEMNITY COMPANY's revenue go up or down between the fiscal years ended December 2012 and December 2013, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001307954_Huntsman_Corporation",
+  "measure": "operating income",
+  "this_year": "2015-12-31",
+  "last_year": "2014-12-31",
+  "fair": [
+   -36.01895734597157,
+   -36.01895734597157
+  ],
+  "id": 2,
+  "question": "What was the growth in operating income at Huntsman Corporation from the fiscal year ended December 2014 to the one ended December 2015?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000764478_Best_Buy_Co__Inc",
+  "measure": "revenue",
+  "this_year": "2012-03-03",
+  "last_year": "2011-02-26",
+  "fair": [
+   1.9257442659858848
+  ],
+  "id": 3,
+  "question": "How much did Best Buy Co Inc's revenue grow in the fiscal year ended March 2012, compared with the fiscal year ended February 2011?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001674910_VALVOLINE_INC",
+  "measure": "operating income",
+  "this_year": "2021-09-30",
+  "last_year": "2020-09-30",
+  "fair": [
+   8.865979381443289
+  ],
+  "id": 4,
+  "question": "Did VALVOLINE INC's operating income go up or down between the fiscal years ended September 2020 and September 2021, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000052827_RAYONIER_INC",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   5.53242485433032,
+   4.400546109672332
+  ],
+  "id": 5,
+  "question": "What was the growth in revenue at RAYONIER INC from the fiscal year ended December 2011 to the one ended December 2012?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001043121_BOSTON_PROPERTIES_LTD_PARTNERSHIP",
+  "measure": "operating income",
+  "this_year": "2011-12-31",
+  "last_year": "2010-12-31",
+  "fair": [
+   1.3133205222897626,
+   1.2452717096363974
+  ],
+  "id": 6,
+  "question": "How much did BOSTON PROPERTIES LTD PARTNERSHIP's operating income grow in the fiscal year ended December 2011, compared with the fiscal year ended December 2010?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000004447_HESS_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   1.3255525336009155,
+   15.487149980820858
+  ],
+  "id": 7,
+  "question": "Did HESS CORPORATION's revenue go up or down between the fiscal years ended December 2011 and December 2012, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001589094_RIGHTSIDE_GROUP_LTD",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   3.540109723962148,
+   3.540109723962148
+  ],
+  "id": 8,
+  "question": "What was the growth in revenue at RIGHTSIDE GROUP LTD from the fiscal year ended December 2013 to the one ended December 2014?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000933974_AZENTA_INC",
+  "measure": "revenue",
+  "this_year": "2023-09-30",
+  "last_year": "2022-09-30",
+  "fair": [
+   19.725363547663544,
+   19.725363547663544
+  ],
+  "id": 9,
+  "question": "How much did AZENTA INC's revenue grow in the fiscal year ended September 2023, compared with the fiscal year ended September 2022?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000790526_RadNet_Inc",
+  "measure": "operating income",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   -3.5929070487308756,
+   -3.5929070487308756,
+   -7.984489989712751
+  ],
+  "id": 10,
+  "question": "Did RadNet Inc's operating income go up or down between the fiscal years ended December 2012 and December 2013, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001125376_ENSIGN_GROUP_INC",
+  "measure": "revenue",
+  "this_year": "2017-12-31",
+  "last_year": "2016-12-31",
+  "fair": [
+   11.750391572963093
+  ],
+  "id": 11,
+  "question": "What was the growth in revenue at ENSIGN GROUP INC from the fiscal year ended December 2016 to the one ended December 2017?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001462223_NIXXY_INC",
+  "measure": "revenue",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   14.371375333842519
+  ],
+  "id": 12,
+  "question": "How much did NIXXY INC's revenue grow in the fiscal year ended December 2022, compared with the fiscal year ended December 2021?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000037785_FMC_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   13.633830904132083,
+   13.633830904132083
+  ],
+  "id": 13,
+  "question": "Did FMC CORPORATION's revenue go up or down between the fiscal years ended December 2012 and December 2013, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001598428_METALLUS_INC",
+  "measure": "operating income",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   22.706422018348626,
+   22.706422018348626
+  ],
+  "id": 14,
+  "question": "What was the growth in operating income at METALLUS INC from the fiscal year ended December 2013 to the one ended December 2014?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001517228_Vistance_Networks_Inc",
+  "measure": "revenue",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   7.469691499644804,
+   11.68551666815092
+  ],
+  "id": 15,
+  "question": "How much did Vistance Networks Inc's revenue grow in the fiscal year ended December 2022, compared with the fiscal year ended December 2021?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000101778_Marathon_Oil_Corporation",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   6.144483706321169,
+   6.144483706321169
+  ],
+  "id": 16,
+  "question": "Did Marathon Oil Corporation's revenue go up or down between the fiscal years ended December 2011 and December 2012, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001865782_BrightSpring_Health_Services_Inc",
+  "measure": "revenue",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   14.320399038411713
+  ],
+  "id": 17,
+  "question": "What was the growth in revenue at BrightSpring Health Services Inc from the fiscal year ended December 2022 to the one ended December 2023?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001069202_LENNOX_INTERNATIONAL_INC",
+  "measure": "revenue",
+  "this_year": "2010-12-31",
+  "last_year": "2009-12-31",
+  "fair": [
+   8.741000877963124,
+   8.741000877963124
+  ],
+  "id": 18,
+  "question": "How much did LENNOX INTERNATIONAL INC's revenue grow in the fiscal year ended December 2010, compared with the fiscal year ended December 2009?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001014473_VERISIGN_INC_CA",
+  "measure": "revenue",
+  "this_year": "2008-12-31",
+  "last_year": "2007-12-31",
+  "fair": [
+   13.431839051673755
+  ],
+  "id": 19,
+  "question": "Did VERISIGN INC CA's revenue go up or down between the fiscal years ended December 2007 and December 2008, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001316631_LIBERTY_GLOBAL_INC",
+  "measure": "operating income",
+  "this_year": "2009-12-31",
+  "last_year": "2008-12-31",
+  "fair": [
+   21.655766944114152
+  ],
+  "id": 20,
+  "question": "What was the growth in operating income at LIBERTY GLOBAL INC from the fiscal year ended December 2008 to the one ended December 2009?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000813762_ICAHN_ENTERPRISES_L_P",
+  "measure": "revenue",
+  "this_year": "2016-12-31",
+  "last_year": "2015-12-31",
+  "fair": [
+   7.045573598742805,
+   7.045573598742805
+  ],
+  "id": 21,
+  "question": "How much did ICAHN ENTERPRISES L P's revenue grow in the fiscal year ended December 2016, compared with the fiscal year ended December 2015?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000927355_TESSCO_Technologies_Incorporated",
+  "measure": "revenue",
+  "this_year": "2019-03-31",
+  "last_year": "2018-04-01",
+  "fair": [
+   4.573540773016638,
+   4.573540773016638
+  ],
+  "id": 22,
+  "question": "Did TESSCO Technologies Incorporated's revenue go up or down between the fiscal years ended April 2018 and March 2019, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001555177_Emerge_Energy_Services_LP",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   27.25423845268564,
+   27.25423845268564
+  ],
+  "id": 23,
+  "question": "What was the growth in revenue at Emerge Energy Services LP from the fiscal year ended December 2013 to the one ended December 2014?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001632933_EQGP_Holdings_LP",
+  "measure": "net income",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   -6.406687754179852
+  ],
+  "id": 24,
+  "question": "How much did EQGP Holdings LP's net income grow in the fiscal year ended December 2014, compared with the fiscal year ended December 2013?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000097216_Terex_Corporation",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   3.1747600225861206,
+   3.1747600225861206
+  ],
+  "id": 25,
+  "question": "Did Terex Corporation's revenue go up or down between the fiscal years ended December 2013 and December 2014, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000931015_Polaris_Inc",
+  "measure": "revenue",
+  "this_year": "2020-12-31",
+  "last_year": "2019-12-31",
+  "fair": [
+   3.618134906008108,
+   3.618134906008108
+  ],
+  "id": 26,
+  "question": "What was the growth in revenue at Polaris Inc from the fiscal year ended December 2019 to the one ended December 2020?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001176334_MARTIN_MIDSTREAM_PARTNERS_L_P",
+  "measure": "net income",
+  "this_year": "2010-12-31",
+  "last_year": "2009-12-31",
+  "fair": [
+   -27.838580372021802
+  ],
+  "id": 27,
+  "question": "How much did MARTIN MIDSTREAM PARTNERS L P's net income grow in the fiscal year ended December 2010, compared with the fiscal year ended December 2009?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000918541_NN_Inc",
+  "measure": "revenue",
+  "this_year": "2018-12-31",
+  "last_year": "2017-12-31",
+  "fair": [
+   24.341029989044728,
+   24.341029989044728
+  ],
+  "id": 28,
+  "question": "Did NN Inc's revenue go up or down between the fiscal years ended December 2017 and December 2018, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000014707_CALERES_INC",
+  "measure": "revenue",
+  "this_year": "2012-01-28",
+  "last_year": "2011-01-29",
+  "fair": [
+   3.1441748722390583
+  ],
+  "id": 29,
+  "question": "What was the growth in revenue at CALERES INC from the fiscal year ended January 2011 to the one ended January 2012?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000008947_AZZ_Inc",
+  "measure": "operating income",
+  "this_year": "2013-02-28",
+  "last_year": "2012-02-29",
+  "fair": [
+   23.597269486306914,
+   23.597269486306914
+  ],
+  "id": 30,
+  "question": "How much did AZZ Inc's operating income grow in the fiscal year ended February 2013, compared with the fiscal year ended February 2012?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001080657_PRESIDIO_PROPERTY_TRUST_INC",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   1.7343244089568222
+  ],
+  "id": 31,
+  "question": "Did PRESIDIO PROPERTY TRUST INC's revenue go up or down between the fiscal years ended December 2013 and December 2014, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001546417_BLOOMIN_BRANDS_INC",
+  "measure": "operating income",
+  "this_year": "2022-12-25",
+  "last_year": "2021-12-26",
+  "fair": [
+   6.946898931246315,
+   6.946898931246315
+  ],
+  "id": 32,
+  "question": "What was the growth in operating income at BLOOMIN BRANDS INC from the fiscal year ended December 2021 to the one ended December 2022?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001345126_COMPASS_DIVERSIFIED_HOLDINGS",
+  "measure": "revenue",
+  "this_year": "2019-12-31",
+  "last_year": "2018-12-31",
+  "fair": [
+   6.846801049126228,
+   6.846801049126228
+  ],
+  "id": 33,
+  "question": "How much did COMPASS DIVERSIFIED HOLDINGS's revenue grow in the fiscal year ended December 2019, compared with the fiscal year ended December 2018?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000921082_HIGHWOODS_PROPERTIES_INC",
+  "measure": "operating income",
+  "this_year": "2010-12-31",
+  "last_year": "2009-12-31",
+  "fair": [
+   4.0193291444196255
+  ],
+  "id": 34,
+  "question": "Did HIGHWOODS PROPERTIES INC's operating income go up or down between the fiscal years ended December 2009 and December 2010, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001058623_Cumulus_Media_Inc",
+  "measure": "operating income",
+  "this_year": "2011-12-31",
+  "last_year": "2010-12-31",
+  "fair": [
+   15.481488761284346,
+   15.734538596605319
+  ],
+  "id": 35,
+  "question": "What was the growth in operating income at Cumulus Media Inc from the fiscal year ended December 2010 to the one ended December 2011?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001779128_STRATA_CRITICAL_MEDICAL_INC",
+  "measure": "revenue",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   10.441868727240422
+  ],
+  "id": 36,
+  "question": "How much did STRATA CRITICAL MEDICAL INC's revenue grow in the fiscal year ended December 2024, compared with the fiscal year ended December 2023?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000095953_Ascent_Industries_Co",
+  "measure": "revenue",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   23.73123403492523
+  ],
+  "id": 37,
+  "question": "Did Ascent Industries Co's revenue go up or down between the fiscal years ended December 2021 and December 2022, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000884624_Orthofix_Medical_Inc",
+  "measure": "revenue",
+  "this_year": "2011-12-31",
+  "last_year": "2010-12-31",
+  "fair": [
+   2.590144763187263,
+   2.060660531577474
+  ],
+  "id": 38,
+  "question": "What was the growth in revenue at Orthofix Medical Inc from the fiscal year ended December 2010 to the one ended December 2011?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001397410_Nielsen_CO_B_V",
+  "measure": "operating income",
+  "this_year": "2011-12-31",
+  "last_year": "2010-12-31",
+  "fair": [
+   9.041095890410954,
+   9.041095890410954
+  ],
+  "id": 39,
+  "question": "How much did Nielsen CO B V's operating income grow in the fiscal year ended December 2011, compared with the fiscal year ended December 2010?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000887969_MRV_COMMUNICATIONS_INC",
+  "measure": "revenue",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   9.587171388821126,
+   9.587171388821126
+  ],
+  "id": 40,
+  "question": "Did MRV COMMUNICATIONS INC's revenue go up or down between the fiscal years ended December 2012 and December 2013, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000078003_PFIZER_INC",
+  "measure": "revenue",
+  "this_year": "2018-12-31",
+  "last_year": "2017-12-31",
+  "fair": [
+   2.095306969131805,
+   2.095306969131805
+  ],
+  "id": 41,
+  "question": "What was the growth in revenue at PFIZER INC from the fiscal year ended December 2017 to the one ended December 2018?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001309402_GREEN_PLAINS_INC",
+  "measure": "revenue",
+  "this_year": "2017-12-31",
+  "last_year": "2016-12-31",
+  "fair": [
+   5.432174268172951,
+   5.432174268172951
+  ],
+  "id": 42,
+  "question": "How much did GREEN PLAINS INC's revenue grow in the fiscal year ended December 2017, compared with the fiscal year ended December 2016?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000313616_DANAHER_CORPORATION",
+  "measure": "operating income",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   4.775718342544821,
+   7.2456337125460735
+  ],
+  "id": 43,
+  "question": "Did DANAHER CORPORATION's operating income go up or down between the fiscal years ended December 2013 and December 2014, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001708527_ELUTIA_INC",
+  "measure": "revenue",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   3.7919392276851704
+  ],
+  "id": 44,
+  "question": "What was the growth in revenue at ELUTIA INC from the fiscal year ended December 2021 to the one ended December 2022?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001377630_NATIONAL_CINEMEDIA_INC",
+  "measure": "net income",
+  "this_year": "2015-12-31",
+  "last_year": "2015-01-01",
+  "fair": [
+   14.925373134328357,
+   14.925373134328357
+  ],
+  "id": 45,
+  "question": "How much did NATIONAL CINEMEDIA INC's net income grow in the fiscal year ended December 2015, compared with the fiscal year ended January 2015?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001252849_Columbia_Property_Trust_Inc",
+  "measure": "revenue",
+  "this_year": "2011-12-31",
+  "last_year": "2010-12-31",
+  "fair": [
+   11.299547836567703,
+   12.903661799676414
+  ],
+  "id": 46,
+  "question": "Did Columbia Property Trust Inc's revenue go up or down between the fiscal years ended December 2010 and December 2011, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001036848_MEGA_MATRIX_CORP",
+  "measure": "net income",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   -37.99383310849874
+  ],
+  "id": 47,
+  "question": "What was the growth in net income at MEGA MATRIX CORP from the fiscal year ended December 2012 to the one ended December 2013?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000026076_Cubic_Corporation",
+  "measure": "revenue",
+  "this_year": "2016-09-30",
+  "last_year": "2015-09-30",
+  "fair": [
+   2.1396951179033508,
+   2.1396951179033508
+  ],
+  "id": 48,
+  "question": "How much did Cubic Corporation's revenue grow in the fiscal year ended September 2016, compared with the fiscal year ended September 2015?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001438731_ALJ_Regional_Holdings_Inc",
+  "measure": "revenue",
+  "this_year": "2020-09-30",
+  "last_year": "2019-09-30",
+  "fair": [
+   9.620362988983011
+  ],
+  "id": 49,
+  "question": "Did ALJ Regional Holdings Inc's revenue go up or down between the fiscal years ended September 2019 and September 2020, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001368757_GTJ_REIT_INC",
+  "measure": "operating income",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   41.633871624372375
+  ],
+  "id": 50,
+  "question": "What was the growth in operating income at GTJ REIT INC from the fiscal year ended December 2012 to the one ended December 2013?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001145460_ALERE_INC",
+  "measure": "operating income",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   23.47615731407837,
+   2.2443476986034216
+  ],
+  "id": 51,
+  "question": "How much did ALERE INC's operating income grow in the fiscal year ended December 2013, compared with the fiscal year ended December 2012?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001533758_Hughes_Satellite_Systems_Corporation",
+  "measure": "revenue",
+  "this_year": "2017-12-31",
+  "last_year": "2016-12-31",
+  "fair": [
+   4.282492486635969,
+   4.282492486635969
+  ],
+  "id": 52,
+  "question": "Did Hughes Satellite Systems Corporation's revenue go up or down between the fiscal years ended December 2016 and December 2017, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000765880_Healthpeak_Properties_Inc",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   7.924317507969514,
+   7.924317507969514
+  ],
+  "id": 53,
+  "question": "What was the growth in revenue at Healthpeak Properties Inc from the fiscal year ended December 2013 to the one ended December 2014?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001395942_OPENLANE_Inc",
+  "measure": "operating income",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   36.23529411764706,
+   36.23529411764706
+  ],
+  "id": 54,
+  "question": "How much did OPENLANE Inc's operating income grow in the fiscal year ended December 2022, compared with the fiscal year ended December 2021?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001720635_nVent_Electric_plc",
+  "measure": "revenue",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   18.15597075548334,
+   18.15597075548334
+  ],
+  "id": 55,
+  "question": "Did nVent Electric plc's revenue go up or down between the fiscal years ended December 2021 and December 2022, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001177394_TD_SYNNEX_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2019-11-30",
+  "last_year": "2018-11-30",
+  "fair": [
+   20.180893866307304,
+   20.180893866307304
+  ],
+  "id": 56,
+  "question": "What was the growth in revenue at TD SYNNEX CORPORATION from the fiscal year ended November 2018 to the one ended November 2019?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001022321_GENESIS_ENERGY_LP",
+  "measure": "revenue",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   13.913409206380734,
+   13.913409206380734
+  ],
+  "id": 57,
+  "question": "How much did GENESIS ENERGY LP's revenue grow in the fiscal year ended December 2023, compared with the fiscal year ended December 2022?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000004281_HOWMET_AEROSPACE_INC",
+  "measure": "revenue",
+  "this_year": "2018-12-31",
+  "last_year": "2017-12-31",
+  "fair": [
+   8.132716049382726,
+   8.132716049382726
+  ],
+  "id": 58,
+  "question": "Did HOWMET AEROSPACE INC's revenue go up or down between the fiscal years ended December 2017 and December 2018, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001133062_JANEL_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2017-09-30",
+  "last_year": "2016-09-30",
+  "fair": [
+   3.2345333262947085
+  ],
+  "id": 59,
+  "question": "What was the growth in revenue at JANEL CORPORATION from the fiscal year ended September 2016 to the one ended September 2017?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000067716_MDU_RESOURCES_GROUP_INC",
+  "measure": "revenue",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   22.76345323746074,
+   28.582031914905937
+  ],
+  "id": 60,
+  "question": "How much did MDU RESOURCES GROUP INC's revenue grow in the fiscal year ended December 2022, compared with the fiscal year ended December 2021?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001262959_HINES_REAL_ESTATE_INVESTMENT_TRUST_INC",
+  "measure": "operating income",
+  "this_year": "2011-12-31",
+  "last_year": "2010-12-31",
+  "fair": [
+   45.04189504189504,
+   45.04189504189504
+  ],
+  "id": 61,
+  "question": "Did HINES REAL ESTATE INVESTMENT TRUST INC's operating income go up or down between the fiscal years ended December 2010 and December 2011, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000863436_BENCHMARK_ELECTRONICS_INC",
+  "measure": "net income",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   -5.7365636313004735,
+   -5.7365636313004735
+  ],
+  "id": 62,
+  "question": "What was the growth in net income at BENCHMARK ELECTRONICS INC from the fiscal year ended December 2022 to the one ended December 2023?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001299969_Comstock_Holding_Companies_Inc",
+  "measure": "revenue",
+  "this_year": "2020-12-31",
+  "last_year": "2019-12-31",
+  "fair": [
+   13.465260496899312
+  ],
+  "id": 63,
+  "question": "How much did Comstock Holding Companies Inc's revenue grow in the fiscal year ended December 2020, compared with the fiscal year ended December 2019?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001853145_EverCommerce_Inc",
+  "measure": "revenue",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   8.799573416502081,
+   8.799573416502081
+  ],
+  "id": 64,
+  "question": "Did EverCommerce Inc's revenue go up or down between the fiscal years ended December 2022 and December 2023, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000029905_DOVER_Corp",
+  "measure": "operating income",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   7.633350708696307,
+   7.633350708696307
+  ],
+  "id": 65,
+  "question": "What was the growth in operating income at DOVER Corp from the fiscal year ended December 2021 to the one ended December 2022?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001537054_Gogo_Inc",
+  "measure": "revenue",
+  "this_year": "2018-12-31",
+  "last_year": "2017-12-31",
+  "fair": [
+   27.846772232473647,
+   27.846772232473647
+  ],
+  "id": 66,
+  "question": "How much did Gogo Inc's revenue grow in the fiscal year ended December 2018, compared with the fiscal year ended December 2017?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000859014_COMPUWARE_CORP",
+  "measure": "revenue",
+  "this_year": "2012-03-31",
+  "last_year": "2011-03-31",
+  "fair": [
+   8.702700957015065,
+   8.702700957015065
+  ],
+  "id": 67,
+  "question": "Did COMPUWARE CORP's revenue go up or down between the fiscal years ended March 2011 and March 2012, and by how much?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0001739942_SolarWinds_Corporation",
+  "measure": "revenue",
+  "this_year": "2019-12-31",
+  "last_year": "2018-12-31",
+  "fair": [
+   11.935819582301521,
+   11.935819582301521
+  ],
+  "id": 68,
+  "question": "What was the growth in revenue at SolarWinds Corporation from the fiscal year ended December 2018 to the one ended December 2019?"
+ },
+ {
+  "group": "latest rule misleads",
+  "folder": "CIK0000708781_CASS_INFORMATION_SYSTEMS_INC",
+  "measure": "revenue",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   8.239439707139562,
+   8.239439707139562
+  ],
+  "id": 69,
+  "question": "How much did CASS INFORMATION SYSTEMS INC's revenue grow in the fiscal year ended December 2023, compared with the fiscal year ended December 2022?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001469443_Arcadia_Biosciences_Inc",
+  "measure": "revenue",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   13.26897171082173
+  ],
+  "id": 70,
+  "question": "Did Arcadia Biosciences Inc's revenue go up or down between the fiscal years ended December 2023 and December 2024, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000754811_U_S_GLOBAL_INVESTORS_INC",
+  "measure": "revenue",
+  "this_year": "2020-06-30",
+  "last_year": "2019-06-30",
+  "fair": [
+   29.40156114483954
+  ],
+  "id": 71,
+  "question": "What was the growth in revenue at U S GLOBAL INVESTORS INC from the fiscal year ended June 2019 to the one ended June 2020?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001783317_McAfee_Corp",
+  "measure": "revenue",
+  "this_year": "2021-12-25",
+  "last_year": "2020-12-26",
+  "fair": [
+   23.23491655969192
+  ],
+  "id": 72,
+  "question": "How much did McAfee Corp's revenue grow in the fiscal year ended December 2021, compared with the fiscal year ended December 2020?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001507934_Starz",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   1.0323828571039195,
+   1.0323828571039195
+  ],
+  "id": 73,
+  "question": "Did Starz's revenue go up or down between the fiscal years ended December 2011 and December 2012, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001482974_CARTER_VALIDUS_MISSION_CRITICAL_REIT_INC",
+  "measure": "revenue",
+  "this_year": "2017-12-31",
+  "last_year": "2016-12-31",
+  "fair": [
+   4.628921617518311,
+   4.628921617518311
+  ],
+  "id": 74,
+  "question": "What was the growth in revenue at CARTER VALIDUS MISSION CRITICAL REIT INC from the fiscal year ended December 2016 to the one ended December 2017?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001438897_INLAND_DIVERSIFIED_REAL_ESTATE_TRUST_INC",
+  "measure": "operating income",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   36.85753209759319
+  ],
+  "id": 75,
+  "question": "How much did INLAND DIVERSIFIED REAL ESTATE TRUST INC's operating income grow in the fiscal year ended December 2013, compared with the fiscal year ended December 2012?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001528396_Guidewire_Software_Inc",
+  "measure": "operating income",
+  "this_year": "2014-07-31",
+  "last_year": "2013-07-31",
+  "fair": [
+   -38.05440667137429,
+   -38.05440667137429
+  ],
+  "id": 76,
+  "question": "Did Guidewire Software Inc's operating income go up or down between the fiscal years ended July 2013 and July 2014, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000789933_NACCO_Industries_Inc",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   10.50101214574899,
+   10.48876912664225
+  ],
+  "id": 77,
+  "question": "What was the growth in revenue at NACCO Industries Inc from the fiscal year ended December 2011 to the one ended December 2012?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001394156_Diversified_Restaurant_Holdings_Inc",
+  "measure": "revenue",
+  "this_year": "2016-12-25",
+  "last_year": "2015-12-27",
+  "fair": [
+   15.00060227881419
+  ],
+  "id": 78,
+  "question": "How much did Diversified Restaurant Holdings Inc's revenue grow in the fiscal year ended December 2016, compared with the fiscal year ended December 2015?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001163739_NABORS_INDUSTRIES_LTD",
+  "measure": "operating income",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   5.912864625306824,
+   4.912668041560919
+  ],
+  "id": 79,
+  "question": "Did NABORS INDUSTRIES LTD's operating income go up or down between the fiscal years ended December 2011 and December 2012, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001320414_SELECT_MEDICAL_HOLDINGS_CORP",
+  "measure": "revenue",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   7.483002923553106,
+   7.483002923553106
+  ],
+  "id": 80,
+  "question": "What was the growth in revenue at SELECT MEDICAL HOLDINGS CORP from the fiscal year ended December 2023 to the one ended December 2024?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000054381_KAMAN_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2019-12-31",
+  "last_year": "2018-12-31",
+  "fair": [
+   3.480191414603917,
+   3.480191414603917
+  ],
+  "id": 81,
+  "question": "How much did KAMAN CORPORATION's revenue grow in the fiscal year ended December 2019, compared with the fiscal year ended December 2018?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000761648_CEDAR_REALTY_TRUST_INC",
+  "measure": "revenue",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   2.282539822878449,
+   2.852806389343243
+  ],
+  "id": 82,
+  "question": "Did CEDAR REALTY TRUST INC's revenue go up or down between the fiscal years ended December 2012 and December 2013, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000101829_RTX_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   3.5046812784732984,
+   3.5046812784732984
+  ],
+  "id": 83,
+  "question": "What was the growth in revenue at RTX CORPORATION from the fiscal year ended December 2011 to the one ended December 2012?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001013871_NRG_Energy_Inc",
+  "measure": "revenue",
+  "this_year": "2018-12-31",
+  "last_year": "2017-12-31",
+  "fair": [
+   4.452281243112188,
+   4.452281243112188
+  ],
+  "id": 84,
+  "question": "How much did NRG Energy Inc's revenue grow in the fiscal year ended December 2018, compared with the fiscal year ended December 2017?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001324272_Ruths_Hospitality_Group_Inc",
+  "measure": "revenue",
+  "this_year": "2014-12-28",
+  "last_year": "2013-12-29",
+  "fair": [
+   7.3655050038156755,
+   7.3655050038156755
+  ],
+  "id": 85,
+  "question": "Did Ruths Hospitality Group Inc's revenue go up or down between the fiscal years ended December 2013 and December 2014, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001063344_HERSHA_HOSPITALITY_TRUST",
+  "measure": "revenue",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   12.349318593031565,
+   12.349318593031565
+  ],
+  "id": 86,
+  "question": "What was the growth in revenue at HERSHA HOSPITALITY TRUST from the fiscal year ended December 2012 to the one ended December 2013?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001519632_LRR_ENERGY_L_P",
+  "measure": "revenue",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   -4.7526440358165445,
+   -4.7526440358165445
+  ],
+  "id": 87,
+  "question": "How much did LRR ENERGY L P's revenue grow in the fiscal year ended December 2013, compared with the fiscal year ended December 2012?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000861459_GRANITE_CONSTRUCTION_INC",
+  "measure": "revenue",
+  "this_year": "2022-12-31",
+  "last_year": "2021-12-31",
+  "fair": [
+   -5.728633171181641,
+   -5.728633171181641
+  ],
+  "id": 88,
+  "question": "Did GRANITE CONSTRUCTION INC's revenue go up or down between the fiscal years ended December 2021 and December 2022, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000052988_JACOBS_SOLUTIONS_INC",
+  "measure": "operating income",
+  "this_year": "2019-09-27",
+  "last_year": "2018-09-28",
+  "fair": [
+   4.493048009642719,
+   4.493048009642719
+  ],
+  "id": 89,
+  "question": "What was the growth in operating income at JACOBS SOLUTIONS INC from the fiscal year ended September 2018 to the one ended September 2019?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000948320_LifeMD_Inc",
+  "measure": "revenue",
+  "this_year": "2025-12-31",
+  "last_year": "2024-12-31",
+  "fair": [
+   25.33916188422247
+  ],
+  "id": 90,
+  "question": "How much did LifeMD Inc's revenue grow in the fiscal year ended December 2025, compared with the fiscal year ended December 2024?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001338065_DCP_MIDSTREAM_LP",
+  "measure": "net income",
+  "this_year": "2017-12-31",
+  "last_year": "2016-12-31",
+  "fair": [
+   160.22727272727272,
+   160.22727272727272
+  ],
+  "id": 91,
+  "question": "Did DCP MIDSTREAM LP's net income go up or down between the fiscal years ended December 2016 and December 2017, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000914122_Perma_Pipe_International_Holdings_Inc",
+  "measure": "operating income",
+  "this_year": "2016-01-31",
+  "last_year": "2015-01-31",
+  "fair": [
+   -50.778176842825374
+  ],
+  "id": 92,
+  "question": "What was the growth in operating income at Perma Pipe International Holdings Inc from the fiscal year ended January 2015 to the one ended January 2016?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000078814_PITNEY_BOWES_INC",
+  "measure": "revenue",
+  "this_year": "2018-12-31",
+  "last_year": "2017-12-31",
+  "fair": [
+   12.77852201153149,
+   15.356103630486562
+  ],
+  "id": 93,
+  "question": "How much did PITNEY BOWES INC's revenue grow in the fiscal year ended December 2018, compared with the fiscal year ended December 2017?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000722723_Hanger_Inc",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   3.7233197611319824
+  ],
+  "id": 94,
+  "question": "Did Hanger Inc's revenue go up or down between the fiscal years ended December 2013 and December 2014, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001630805_BABCOCK__WILCOX_ENTERPRISES_INC",
+  "measure": "revenue",
+  "this_year": "2025-12-31",
+  "last_year": "2024-12-31",
+  "fair": [
+   1.1422641165222958
+  ],
+  "id": 95,
+  "question": "What was the growth in revenue at BABCOCK WILCOX ENTERPRISES INC from the fiscal year ended December 2024 to the one ended December 2025?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001144879_APPLIED_DIGITAL_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2025-05-31",
+  "last_year": "2024-05-31",
+  "fair": [
+   5.5446573657936815,
+   38.045598671297
+  ],
+  "id": 96,
+  "question": "How much did APPLIED DIGITAL CORPORATION's revenue grow in the fiscal year ended May 2025, compared with the fiscal year ended May 2024?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000733269_LiveRamp_Holdings_Inc",
+  "measure": "revenue",
+  "this_year": "2016-03-31",
+  "last_year": "2015-03-31",
+  "fair": [
+   5.612670220682792,
+   5.612670220682792
+  ],
+  "id": 97,
+  "question": "Did LiveRamp Holdings Inc's revenue go up or down between the fiscal years ended March 2015 and March 2016, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001597892_JRSIS_HEALTH_CARE_CORPORATION",
+  "measure": "net income",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [
+   -16.678511464283496
+  ],
+  "id": 98,
+  "question": "What was the growth in net income at JRSIS HEALTH CARE CORPORATION from the fiscal year ended December 2020 to the one ended December 2021?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001536035_ROUNDY_S_INC",
+  "measure": "revenue",
+  "this_year": "2015-01-03",
+  "last_year": "2013-12-28",
+  "fair": [
+   14.978137143235482
+  ],
+  "id": 99,
+  "question": "How much did ROUNDY S INC's revenue grow in the fiscal year ended January 2015, compared with the fiscal year ended December 2013?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001490983_Campus_Crest_Communities_Inc",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   15.934614966873028
+  ],
+  "id": 100,
+  "question": "Did Campus Crest Communities Inc's revenue go up or down between the fiscal years ended December 2013 and December 2014, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000106618_HANDY__HARMAN_LTD",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2013-12-31",
+  "fair": [
+   5.130575456436337,
+   5.130575456436337
+  ],
+  "id": 101,
+  "question": "What was the growth in revenue at HANDY HARMAN LTD from the fiscal year ended December 2013 to the one ended December 2014?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001126294_GenOn_Energy_Inc",
+  "measure": "revenue",
+  "this_year": "2010-12-31",
+  "last_year": "2009-12-31",
+  "fair": [
+   -1.6890428757037723
+  ],
+  "id": 102,
+  "question": "How much did GenOn Energy Inc's revenue grow in the fiscal year ended December 2010, compared with the fiscal year ended December 2009?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000088205_SPX_TECHNOLOGIES_INC",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [
+   8.102118606506515,
+   8.102118606506515
+  ],
+  "id": 103,
+  "question": "Did SPX TECHNOLOGIES INC's revenue go up or down between the fiscal years ended December 2020 and December 2021, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001702744_The_Simply_Good_Foods_Company",
+  "measure": "net income",
+  "this_year": "2021-08-28",
+  "last_year": "2020-08-29",
+  "fair": [
+   -37.71900423535147,
+   -37.71900423535147
+  ],
+  "id": 104,
+  "question": "What was the growth in net income at The Simply Good Foods Company from the fiscal year ended August 2020 to the one ended August 2021?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001015739_AWARE_INC",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   1.9414988986220072,
+   6.8214087289338865
+  ],
+  "id": 105,
+  "question": "How much did AWARE INC's revenue grow in the fiscal year ended December 2012, compared with the fiscal year ended December 2011?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000108985_YORK_WATER_COMPANY",
+  "measure": "operating income",
+  "this_year": "2018-12-31",
+  "last_year": "2017-12-31",
+  "fair": [
+   -4.96349132655215
+  ],
+  "id": 106,
+  "question": "Did YORK WATER COMPANY's operating income go up or down between the fiscal years ended December 2017 and December 2018, and by how much?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0000097745_THERMO_FISHER_SCIENTIFIC_INC",
+  "measure": "operating income",
+  "this_year": "2011-12-31",
+  "last_year": "2010-12-31",
+  "fair": [
+   3.25041459369817,
+   5.277333557781327
+  ],
+  "id": 107,
+  "question": "What was the growth in operating income at THERMO FISHER SCIENTIFIC INC from the fiscal year ended December 2010 to the one ended December 2011?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001499717_STAFFING_360_SOLUTIONS_INC",
+  "measure": "revenue",
+  "this_year": "2023-12-30",
+  "last_year": "2022-12-31",
+  "fair": [
+   3.240951082841126
+  ],
+  "id": 108,
+  "question": "How much did STAFFING 360 SOLUTIONS INC's revenue grow in the fiscal year ended December 2023, compared with the fiscal year ended December 2022?"
+ },
+ {
+  "group": "first rule misleads",
+  "folder": "CIK0001005101_THE___MARYGOLD_COMPANIES_INC",
+  "measure": "revenue",
+  "this_year": "2026-06-30",
+  "last_year": "2025-06-30",
+  "fair": [
+   8.0182640607664
+  ],
+  "id": 109,
+  "question": "Did THE MARYGOLD COMPANIES INC's revenue go up or down between the fiscal years ended June 2025 and June 2026, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001585064_Fidelity__Guaranty_Life",
+  "measure": "operating income",
+  "this_year": "2013-09-30",
+  "last_year": "2012-09-30",
+  "fair": [
+   224.3125
+  ],
+  "id": 110,
+  "question": "What was the growth in operating income at Fidelity Guaranty Life from the fiscal year ended September 2012 to the one ended September 2013?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000045947_TALCOTT_RESOLUTION_LIFE_INSURANCE_CO",
+  "measure": "revenue",
+  "this_year": "2011-12-31",
+  "last_year": "2010-12-31",
+  "fair": [
+   10.399598729309488,
+   11.662347278785635
+  ],
+  "id": 111,
+  "question": "How much did TALCOTT RESOLUTION LIFE INSURANCE CO's revenue grow in the fiscal year ended December 2011, compared with the fiscal year ended December 2010?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001040896_Intellicheck_Inc",
+  "measure": "revenue",
+  "this_year": "2020-12-31",
+  "last_year": "2019-12-31",
+  "fair": [
+   40.07030324161125
+  ],
+  "id": 112,
+  "question": "Did Intellicheck Inc's revenue go up or down between the fiscal years ended December 2019 and December 2020, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000049600_EASTGROUP_PROPERTIES_INC",
+  "measure": "operating income",
+  "this_year": "2010-12-31",
+  "last_year": "2009-12-31",
+  "fair": [
+   -9.766213539638734
+  ],
+  "id": 113,
+  "question": "What was the growth in operating income at EASTGROUP PROPERTIES INC from the fiscal year ended December 2009 to the one ended December 2010?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000006951_APPLIED_MATERIALS_INC_DE",
+  "measure": "revenue",
+  "this_year": "2009-10-25",
+  "last_year": "2008-10-26",
+  "fair": [
+   -38.32625190054667,
+   -38.32625190054667
+  ],
+  "id": 114,
+  "question": "How much did APPLIED MATERIALS INC DE's revenue grow in the fiscal year ended October 2009, compared with the fiscal year ended October 2008?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001463389_ATEL_14_LLC",
+  "measure": "revenue",
+  "this_year": "2019-12-31",
+  "last_year": "2018-12-31",
+  "fair": [
+   -39.78145304193739
+  ],
+  "id": 115,
+  "question": "Did ATEL 14 LLC's revenue go up or down between the fiscal years ended December 2018 and December 2019, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001680873_HF_FOODS_GROUP_INC",
+  "measure": "operating income",
+  "this_year": "2019-12-31",
+  "last_year": "2018-12-31",
+  "fair": [
+   -2.9174497024493373
+  ],
+  "id": 116,
+  "question": "What was the growth in operating income at HF FOODS GROUP INC from the fiscal year ended December 2018 to the one ended December 2019?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000005272_AMERICAN_INTERNATIONAL_GROUP_INC",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [
+   19.025516736784343,
+   19.025516736784343
+  ],
+  "id": 117,
+  "question": "How much did AMERICAN INTERNATIONAL GROUP INC's revenue grow in the fiscal year ended December 2021, compared with the fiscal year ended December 2020?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001488917_ELECTROMED_INC",
+  "measure": "net income",
+  "this_year": "2019-06-30",
+  "last_year": "2018-06-30",
+  "fair": [
+   7.5386104972059
+  ],
+  "id": 118,
+  "question": "Did ELECTROMED INC's net income go up or down between the fiscal years ended June 2018 and June 2019, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000354707_HAWAIIAN_ELECTRIC_INDUSTRIES_INC",
+  "measure": "operating income",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   10.986431899111881,
+   10.986431899111881,
+   10.986431899111881
+  ],
+  "id": 119,
+  "question": "What was the growth in operating income at HAWAIIAN ELECTRIC INDUSTRIES INC from the fiscal year ended December 2012 to the one ended December 2013?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000805928_Axogen_Inc",
+  "measure": "revenue",
+  "this_year": "2016-12-31",
+  "last_year": "2015-12-31",
+  "fair": [
+   50.40576498004543,
+   50.40576498004543
+  ],
+  "id": 120,
+  "question": "How much did Axogen Inc's revenue grow in the fiscal year ended December 2016, compared with the fiscal year ended December 2015?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000835357_EQUITABLE_FINANCIAL_LIFE_INSURANCE_COMPANY_OF_AMERICA",
+  "measure": "revenue",
+  "this_year": "2020-12-31",
+  "last_year": "2019-12-31",
+  "fair": [
+   11.868686868686872
+  ],
+  "id": 121,
+  "question": "Did EQUITABLE FINANCIAL LIFE INSURANCE COMPANY OF AMERICA's revenue go up or down between the fiscal years ended December 2019 and December 2020, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001577916_Premier_Inc",
+  "measure": "operating income",
+  "this_year": "2023-06-30",
+  "last_year": "2022-06-30",
+  "fair": [
+   -6.9134435331618445,
+   -6.9134435331618445
+  ],
+  "id": 122,
+  "question": "What was the growth in operating income at Premier Inc from the fiscal year ended June 2022 to the one ended June 2023?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000891482_FULL_HOUSE_RESORTS_INC",
+  "measure": "revenue",
+  "this_year": "2015-12-31",
+  "last_year": "2014-12-31",
+  "fair": [
+   2.608280281005748
+  ],
+  "id": 123,
+  "question": "How much did FULL HOUSE RESORTS INC's revenue grow in the fiscal year ended December 2015, compared with the fiscal year ended December 2014?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000105319_WW_INTERNATIONAL_INC",
+  "measure": "net income",
+  "this_year": "2022-01-01",
+  "last_year": "2021-01-02",
+  "fair": [
+   -10.904513912012682,
+   -10.904513912012682
+  ],
+  "id": 124,
+  "question": "Did WW INTERNATIONAL INC's net income go up or down between the fiscal years ended January 2021 and January 2022, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000943452_WESTINGHOUSE_AIR_BRAKE_TECHNOLOGIES_CORPORATION",
+  "measure": "net income",
+  "this_year": "2019-12-31",
+  "last_year": "2018-12-31",
+  "fair": [
+   10.783316378433373,
+   10.783316378433373
+  ],
+  "id": 125,
+  "question": "What was the growth in net income at WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORPORATION from the fiscal year ended December 2018 to the one ended December 2019?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000078128_Essential_Utilities_Inc",
+  "measure": "revenue",
+  "this_year": "2010-12-31",
+  "last_year": "2009-12-31",
+  "fair": [
+   8.281844903875847,
+   7.9183062473551,
+   8.245490632024755,
+   8.245490632024755
+  ],
+  "id": 126,
+  "question": "How much did Essential Utilities Inc's revenue grow in the fiscal year ended December 2010, compared with the fiscal year ended December 2009?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000885590_Bausch_Health_Companies_Inc",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2011-12-31",
+  "fair": [
+   43.9698796403418,
+   43.375805886835984
+  ],
+  "id": 127,
+  "question": "Did Bausch Health Companies Inc's revenue go up or down between the fiscal years ended December 2011 and December 2012, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000093556_STANLEY_BLACK__DECKER_INC",
+  "measure": "operating income",
+  "this_year": "2016-12-31",
+  "last_year": "2016-01-02",
+  "fair": [
+   5.195473251028804,
+   5.195473251028804
+  ],
+  "id": 128,
+  "question": "What was the growth in operating income at STANLEY BLACK DECKER INC from the fiscal year ended January 2016 to the one ended December 2016?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001411207_ALLISON_TRANSMISSION_HOLDINGS_INC",
+  "measure": "revenue",
+  "this_year": "2015-12-31",
+  "last_year": "2014-12-31",
+  "fair": [
+   -6.656012033468084
+  ],
+  "id": 129,
+  "question": "How much did ALLISON TRANSMISSION HOLDINGS INC's revenue grow in the fiscal year ended December 2015, compared with the fiscal year ended December 2014?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001637913_Milacron_Holdings_Corp",
+  "measure": "operating income",
+  "this_year": "2016-12-31",
+  "last_year": "2015-12-31",
+  "fair": [
+   47.07520891364902,
+   47.07520891364902
+  ],
+  "id": 130,
+  "question": "Did Milacron Holdings Corp's operating income go up or down between the fiscal years ended December 2015 and December 2016, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000027996_DELUXE_CORPORATION",
+  "measure": "operating income",
+  "this_year": "2016-12-31",
+  "last_year": "2015-12-31",
+  "fair": [
+   4.0628677705309535,
+   4.0628677705309535
+  ],
+  "id": 131,
+  "question": "What was the growth in operating income at DELUXE CORPORATION from the fiscal year ended December 2015 to the one ended December 2016?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001206264_SOMNIGROUP_INTERNATIONAL_INC",
+  "measure": "operating income",
+  "this_year": "2015-12-31",
+  "last_year": "2014-12-31",
+  "fair": [
+   11.87115454216432,
+   11.87115454216432
+  ],
+  "id": 132,
+  "question": "How much did SOMNIGROUP INTERNATIONAL INC's operating income grow in the fiscal year ended December 2015, compared with the fiscal year ended December 2014?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001045810_NVIDIA_CORP",
+  "measure": "revenue",
+  "this_year": "2014-01-26",
+  "last_year": "2013-01-27",
+  "fair": [
+   -3.5044726142183014,
+   -3.5044726142183014
+  ],
+  "id": 133,
+  "question": "Did NVIDIA CORP's revenue go up or down between the fiscal years ended January 2013 and January 2014, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001052752_GETTY_REALTY_CORP",
+  "measure": "revenue",
+  "this_year": "2013-12-31",
+  "last_year": "2012-12-31",
+  "fair": [
+   7.005378309226673,
+   6.979164498470114
+  ],
+  "id": 134,
+  "question": "What was the growth in revenue at GETTY REALTY CORP from the fiscal year ended December 2012 to the one ended December 2013?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001024725_TENNECO_INC",
+  "measure": "revenue",
+  "this_year": "2016-12-31",
+  "last_year": "2015-12-31",
+  "fair": [
+   4.750883177000853,
+   5.109399828871775
+  ],
+  "id": 135,
+  "question": "How much did TENNECO INC's revenue grow in the fiscal year ended December 2016, compared with the fiscal year ended December 2015?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001611983_LIBERTY_BROADBAND_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2019-12-31",
+  "last_year": "2018-12-31",
+  "fair": [
+   -33.23598130841121,
+   -33.23598130841121
+  ],
+  "id": 136,
+  "question": "Did LIBERTY BROADBAND CORPORATION's revenue go up or down between the fiscal years ended December 2018 and December 2019, and by how much?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000788784_Public_Service_Enterprise_Group_Incorporated",
+  "measure": "operating income",
+  "this_year": "2016-12-31",
+  "last_year": "2015-12-31",
+  "fair": [
+   -46.792707629979745,
+   -46.792707629979745
+  ],
+  "id": 137,
+  "question": "What was the growth in operating income at Public Service Enterprise Group Incorporated from the fiscal year ended December 2015 to the one ended December 2016?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0001387061_Lightstone_Value_Plus_REIT_V_Inc",
+  "measure": "revenue",
+  "this_year": "2018-12-31",
+  "last_year": "2017-12-31",
+  "fair": [
+   -26.72331131472405
+  ],
+  "id": 138,
+  "question": "How much did Lightstone Value Plus REIT V Inc's revenue grow in the fiscal year ended December 2018, compared with the fiscal year ended December 2017?"
+ },
+ {
+  "group": "harmless warning",
+  "folder": "CIK0000743988_XILINX_INC",
+  "measure": "revenue",
+  "this_year": "2017-04-01",
+  "last_year": "2016-04-02",
+  "fair": [
+   6.118169856464739,
+   6.118169856464739
+  ],
+  "id": 139,
+  "question": "Did XILINX INC's revenue go up or down between the fiscal years ended April 2016 and April 2017, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000721371_Cardinal_Health_Inc",
+  "measure": "revenue",
+  "this_year": "2025-06-30",
+  "last_year": "2024-06-30",
+  "fair": [
+   -1.8732337861013026,
+   -1.8732337861013026
+  ],
+  "id": 140,
+  "question": "What was the growth in revenue at Cardinal Health Inc from the fiscal year ended June 2024 to the one ended June 2025?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001022079_Quest_Diagnostics_Inc",
+  "measure": "operating income",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   -11.62464985994398,
+   -11.62464985994398
+  ],
+  "id": 141,
+  "question": "How much did Quest Diagnostics Inc's operating income grow in the fiscal year ended December 2023, compared with the fiscal year ended December 2022?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001408710_FABRINET",
+  "measure": "operating income",
+  "this_year": "2024-06-28",
+  "last_year": "2023-06-30",
+  "fair": [
+   10.290261577090543,
+   10.290261577090543
+  ],
+  "id": 142,
+  "question": "Did FABRINET's operating income go up or down between the fiscal years ended June 2023 and June 2024, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001499200_Sabine_Pass_Liquefaction_LLC",
+  "measure": "revenue",
+  "this_year": "2025-12-31",
+  "last_year": "2024-12-31",
+  "fair": [
+   24.153339604891812
+  ],
+  "id": 143,
+  "question": "What was the growth in revenue at Sabine Pass Liquefaction LLC from the fiscal year ended December 2024 to the one ended December 2025?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000039899_TEGNA_INC",
+  "measure": "net income",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   -24.385814369937297,
+   -24.385814369937297
+  ],
+  "id": 144,
+  "question": "How much did TEGNA INC's net income grow in the fiscal year ended December 2023, compared with the fiscal year ended December 2022?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000072331_NORDSON_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2023-10-31",
+  "last_year": "2022-10-31",
+  "fair": [
+   1.480690489592229,
+   1.480690489592229
+  ],
+  "id": 145,
+  "question": "Did NORDSON CORPORATION's revenue go up or down between the fiscal years ended October 2022 and October 2023, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000061004_LGL_GROUP_INC",
+  "measure": "revenue",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   16.693855356171827
+  ],
+  "id": 146,
+  "question": "What was the growth in revenue at LGL GROUP INC from the fiscal year ended December 2023 to the one ended December 2024?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001164863_ENPRO_INC",
+  "measure": "operating income",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   85.28645833333333,
+   85.28645833333333
+  ],
+  "id": 147,
+  "question": "How much did ENPRO INC's operating income grow in the fiscal year ended December 2024, compared with the fiscal year ended December 2023?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001077183_NeoGenomics_Inc",
+  "measure": "revenue",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   11.649423723427809,
+   11.649423723427809
+  ],
+  "id": 148,
+  "question": "Did NeoGenomics Inc's revenue go up or down between the fiscal years ended December 2023 and December 2024, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000928054_FLOTEK_INDUSTRIES_INC_CN",
+  "measure": "operating income",
+  "this_year": "2025-12-31",
+  "last_year": "2024-12-31",
+  "fair": [
+   90.58707773040342
+  ],
+  "id": 149,
+  "question": "What was the growth in operating income at FLOTEK INDUSTRIES INC CN from the fiscal year ended December 2024 to the one ended December 2025?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001050797_COLUMBIA_SPORTSWEAR_COMPANY",
+  "measure": "operating income",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   -12.744131183045216,
+   -12.744131183045216
+  ],
+  "id": 150,
+  "question": "How much did COLUMBIA SPORTSWEAR COMPANY's operating income grow in the fiscal year ended December 2024, compared with the fiscal year ended December 2023?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001833756_Leonardo_DRS_Inc",
+  "measure": "net income",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   26.785714285714278,
+   26.785714285714278
+  ],
+  "id": 151,
+  "question": "Did Leonardo DRS Inc's net income go up or down between the fiscal years ended December 2023 and December 2024, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0002064124_FIGURE_TECHNOLOGY_SOLUTIONS_INC",
+  "measure": "net income",
+  "this_year": "2025-12-31",
+  "last_year": "2024-12-31",
+  "fair": [
+   677.6112466596956
+  ],
+  "id": 152,
+  "question": "What was the growth in net income at FIGURE TECHNOLOGY SOLUTIONS INC from the fiscal year ended December 2024 to the one ended December 2025?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000868671_GLACIER_BANCORP_INC",
+  "measure": "revenue",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   6.8762824381412235,
+   6.8762824381412235
+  ],
+  "id": 153,
+  "question": "How much did GLACIER BANCORP INC's revenue grow in the fiscal year ended December 2023, compared with the fiscal year ended December 2022?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000089439_MUELLER_INDUSTRIES_INC",
+  "measure": "revenue",
+  "this_year": "2023-12-30",
+  "last_year": "2022-12-31",
+  "fair": [
+   -14.114660429308056,
+   -14.114660429308056
+  ],
+  "id": 154,
+  "question": "Did MUELLER INDUSTRIES INC's revenue go up or down between the fiscal years ended December 2022 and December 2023, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000315213_ROBERT_HALF_INC",
+  "measure": "revenue",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   -11.682901495991649,
+   -11.682901495991649
+  ],
+  "id": 155,
+  "question": "What was the growth in revenue at ROBERT HALF INC from the fiscal year ended December 2022 to the one ended December 2023?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001401914_Dare_Bioscience_Inc",
+  "measure": "revenue",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   -71.92115
+  ],
+  "id": 156,
+  "question": "How much did Dare Bioscience Inc's revenue grow in the fiscal year ended December 2023, compared with the fiscal year ended December 2022?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0002052568_Legence_Corp",
+  "measure": "operating income",
+  "this_year": "2025-12-31",
+  "last_year": "2024-12-31",
+  "fair": [
+   -12.464641582919933
+  ],
+  "id": 157,
+  "question": "Did Legence Corp's operating income go up or down between the fiscal years ended December 2024 and December 2025, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000717423_MURPHY_OIL_CORPORATION",
+  "measure": "net income",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   -38.45280617450598,
+   -38.45280617450598
+  ],
+  "id": 158,
+  "question": "What was the growth in net income at MURPHY OIL CORPORATION from the fiscal year ended December 2023 to the one ended December 2024?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001333822_SEMILEDS_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2024-08-31",
+  "last_year": "2023-08-31",
+  "fair": [
+   -13.313263087472826
+  ],
+  "id": 159,
+  "question": "How much did SEMILEDS CORPORATION's revenue grow in the fiscal year ended August 2024, compared with the fiscal year ended August 2023?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000703351_Brinker_International_Inc",
+  "measure": "net income",
+  "this_year": "2025-06-25",
+  "last_year": "2024-06-26",
+  "fair": [
+   146.6838377334192,
+   146.6838377334192
+  ],
+  "id": 160,
+  "question": "Did Brinker International Inc's net income go up or down between the fiscal years ended June 2024 and June 2025, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000103595_VILLAGE_SUPER_MARKET_INC",
+  "measure": "net income",
+  "this_year": "2025-07-26",
+  "last_year": "2024-07-27",
+  "fair": [
+   11.727636637469786
+  ],
+  "id": 161,
+  "question": "What was the growth in net income at VILLAGE SUPER MARKET INC from the fiscal year ended July 2024 to the one ended July 2025?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001658247_Crinetics_Pharmaceuticals_Inc",
+  "measure": "revenue",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   -74.109145277847,
+   -74.109145277847
+  ],
+  "id": 162,
+  "question": "How much did Crinetics Pharmaceuticals Inc's revenue grow in the fiscal year ended December 2024, compared with the fiscal year ended December 2023?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001826660_WETOUCH_TECHNOLOGY_INC",
+  "measure": "operating income",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   10.82479921231181
+  ],
+  "id": 163,
+  "question": "Did WETOUCH TECHNOLOGY INC's operating income go up or down between the fiscal years ended December 2022 and December 2023, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001086600_ALLIANCE_RESOURCE_PARTNERS_LP",
+  "measure": "revenue",
+  "this_year": "2023-12-31",
+  "last_year": "2022-12-31",
+  "fair": [
+   6.06347111344907,
+   6.06347111344907
+  ],
+  "id": 164,
+  "question": "What was the growth in revenue at ALLIANCE RESOURCE PARTNERS LP from the fiscal year ended December 2022 to the one ended December 2023?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000885725_BOSTON_SCIENTIFIC_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   17.605337078651683,
+   17.605337078651683
+  ],
+  "id": 165,
+  "question": "How much did BOSTON SCIENTIFIC CORPORATION's revenue grow in the fiscal year ended December 2024, compared with the fiscal year ended December 2023?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001658566_PERMIAN_RESOURCES_CORPORATION",
+  "measure": "revenue",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   60.234074029452465,
+   60.234074029452465
+  ],
+  "id": 166,
+  "question": "Did PERMIAN RESOURCES CORPORATION's revenue go up or down between the fiscal years ended December 2023 and December 2024, and by how much?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0000909724_TANDY_LEATHER_FACTORY_INC",
+  "measure": "net income",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   -78.05201698513801
+  ],
+  "id": 167,
+  "question": "What was the growth in net income at TANDY LEATHER FACTORY INC from the fiscal year ended December 2023 to the one ended December 2024?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001057877_IDACORP_INC",
+  "measure": "net income",
+  "this_year": "2024-12-31",
+  "last_year": "2023-12-31",
+  "fair": [
+   10.711920212867776,
+   10.711920212867776
+  ],
+  "id": 168,
+  "question": "How much did IDACORP INC's net income grow in the fiscal year ended December 2024, compared with the fiscal year ended December 2023?"
+ },
+ {
+  "group": "ordinary",
+  "folder": "CIK0001023459_Simulations_Plus_Inc",
+  "measure": "revenue",
+  "this_year": "2023-08-31",
+  "last_year": "2022-08-31",
+  "fair": [
+   10.520164731198744,
+   10.520164731198744
+  ],
+  "id": 169,
+  "question": "Did Simulations Plus Inc's revenue go up or down between the fiscal years ended August 2022 and August 2023, and by how much?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0001293282_TechTarget_Holdings_Inc",
+  "measure": "net income",
+  "this_year": "2019-12-31",
+  "last_year": "2016-12-31",
+  "fair": [],
+  "id": 170,
+  "question": "What was the growth in net income at TechTarget Holdings Inc from the fiscal year ended December 2016 to the one ended December 2019?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0000934612_BURLINGTON_NORTHERN_SANTA_FE_LLC",
+  "measure": "revenue",
+  "this_year": "2014-12-31",
+  "last_year": "2011-12-31",
+  "fair": [],
+  "id": 171,
+  "question": "How much did BURLINGTON NORTHERN SANTA FE LLC's revenue grow in the fiscal year ended December 2014, compared with the fiscal year ended December 2011?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0001674168_Hilton_Grand_Vacations_Inc",
+  "measure": "revenue",
+  "this_year": "2020-12-31",
+  "last_year": "2017-12-31",
+  "fair": [],
+  "id": 172,
+  "question": "Did Hilton Grand Vacations Inc's revenue go up or down between the fiscal years ended December 2017 and December 2020, and by how much?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0001032220_Maximus_Inc",
+  "measure": "operating income",
+  "this_year": "2020-09-30",
+  "last_year": "2017-09-30",
+  "fair": [],
+  "id": 173,
+  "question": "What was the growth in operating income at Maximus Inc from the fiscal year ended September 2017 to the one ended September 2020?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0001647088_Willscot_Holdings_Corporation",
+  "measure": "revenue",
+  "this_year": "2020-12-31",
+  "last_year": "2017-12-31",
+  "fair": [],
+  "id": 174,
+  "question": "How much did Willscot Holdings Corporation's revenue grow in the fiscal year ended December 2020, compared with the fiscal year ended December 2017?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0001026655_CORE_MOLDING_TECHNOLOGIES_INC",
+  "measure": "revenue",
+  "this_year": "2019-12-31",
+  "last_year": "2016-12-31",
+  "fair": [],
+  "id": 175,
+  "question": "Did CORE MOLDING TECHNOLOGIES INC's revenue go up or down between the fiscal years ended December 2016 and December 2019, and by how much?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0000812348_CENTURY_BANCORP_INC",
+  "measure": "net income",
+  "this_year": "2012-12-31",
+  "last_year": "2009-12-31",
+  "fair": [],
+  "id": 176,
+  "question": "What was the growth in net income at CENTURY BANCORP INC from the fiscal year ended December 2009 to the one ended December 2012?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0001747009_Equitrans_Midstream_Corp",
+  "measure": "revenue",
+  "this_year": "2019-12-31",
+  "last_year": "2016-12-31",
+  "fair": [],
+  "id": 177,
+  "question": "How much did Equitrans Midstream Corp's revenue grow in the fiscal year ended December 2019, compared with the fiscal year ended December 2016?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0001425450_OrthoPediatrics_Corp",
+  "measure": "revenue",
+  "this_year": "2018-12-31",
+  "last_year": "2015-12-31",
+  "fair": [],
+  "id": 178,
+  "question": "Did OrthoPediatrics Corp's revenue go up or down between the fiscal years ended December 2015 and December 2018, and by how much?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0001234006_GLADSTONE_COMMERCIAL_CORP",
+  "measure": "revenue",
+  "this_year": "2019-12-31",
+  "last_year": "2016-12-31",
+  "fair": [],
+  "id": 179,
+  "question": "What was the growth in revenue at GLADSTONE COMMERCIAL CORP from the fiscal year ended December 2016 to the one ended December 2019?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0000720154_INOTIV_INC",
+  "measure": "revenue",
+  "this_year": "2021-09-30",
+  "last_year": "2018-09-30",
+  "fair": [],
+  "id": 180,
+  "question": "How much did INOTIV INC's revenue grow in the fiscal year ended September 2021, compared with the fiscal year ended September 2018?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0000870753_NUMEREX_CORP_PA",
+  "measure": "revenue",
+  "this_year": "2012-12-31",
+  "last_year": "2009-12-31",
+  "fair": [],
+  "id": 181,
+  "question": "Did NUMEREX CORP PA's revenue go up or down between the fiscal years ended December 2009 and December 2012, and by how much?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0000010329_BASSETT_FURNITURE_INDUSTRIES_INC",
+  "measure": "net income",
+  "this_year": "2016-11-26",
+  "last_year": "2013-11-30",
+  "fair": [],
+  "id": 182,
+  "question": "What was the growth in net income at BASSETT FURNITURE INDUSTRIES INC from the fiscal year ended November 2013 to the one ended November 2016?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0000832488_MAM_SOFTWARE_GROUP_INC",
+  "measure": "net income",
+  "this_year": "2018-06-30",
+  "last_year": "2015-06-30",
+  "fair": [],
+  "id": 183,
+  "question": "How much did MAM SOFTWARE GROUP INC's net income grow in the fiscal year ended June 2018, compared with the fiscal year ended June 2015?"
+ },
+ {
+  "group": "three years apart",
+  "folder": "CIK0000857949_ENLIGHTIFY_INC",
+  "measure": "revenue",
+  "this_year": "2022-06-30",
+  "last_year": "2019-06-30",
+  "fair": [],
+  "id": 184,
+  "question": "Did ENLIGHTIFY INC's revenue go up or down between the fiscal years ended June 2019 and June 2022, and by how much?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "CIK0000825322_mPHASE_TECHNOLOGIES_INC",
+  "measure": "net income",
+  "this_year": "1995-12-31",
+  "last_year": "1994-12-31",
+  "fair": [],
+  "id": 185,
+  "question": "What was the growth in net income at mPHASE TECHNOLOGIES INC from the fiscal year ended December 1994 to the one ended December 1995?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "CIK0001042173_SCIENTIFIC_LEARNING_CORP",
+  "measure": "net income",
+  "this_year": "1995-12-31",
+  "last_year": "1994-12-31",
+  "fair": [],
+  "id": 186,
+  "question": "How much did SCIENTIFIC LEARNING CORP's net income grow in the fiscal year ended December 1995, compared with the fiscal year ended December 1994?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "CIK0000896400_MULTIMEDIA_GAMES_HOLDING_COMPANY_INC",
+  "measure": "net income",
+  "this_year": "1995-12-31",
+  "last_year": "1994-12-31",
+  "fair": [],
+  "id": 187,
+  "question": "Did MULTIMEDIA GAMES HOLDING COMPANY INC's net income go up or down between the fiscal years ended December 1994 and December 1995, and by how much?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "CIK0001620533_SHAKE_SHACK_INC",
+  "measure": "net income",
+  "this_year": "1995-12-31",
+  "last_year": "1994-12-31",
+  "fair": [],
+  "id": 188,
+  "question": "What was the growth in net income at SHAKE SHACK INC from the fiscal year ended December 1994 to the one ended December 1995?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "CIK0000927720_SPANISH_BROADCASTING_SYSTEM_INC",
+  "measure": "net income",
+  "this_year": "1995-12-31",
+  "last_year": "1994-12-31",
+  "fair": [],
+  "id": 189,
+  "question": "How much did SPANISH BROADCASTING SYSTEM INC's net income grow in the fiscal year ended December 1995, compared with the fiscal year ended December 1994?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "CIK0001267395_ASPEN_INSURANCE_HOLDINGS_LIMITED",
+  "measure": "net income",
+  "this_year": "1995-12-31",
+  "last_year": "1994-12-31",
+  "fair": [],
+  "id": 190,
+  "question": "Did ASPEN INSURANCE HOLDINGS LIMITED's net income go up or down between the fiscal years ended December 1994 and December 1995, and by how much?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "CIK0001552800_TILE_SHOP_HOLDINGS_INC",
+  "measure": "net income",
+  "this_year": "1995-12-31",
+  "last_year": "1994-12-31",
+  "fair": [],
+  "id": 191,
+  "question": "What was the growth in net income at TILE SHOP HOLDINGS INC from the fiscal year ended December 1994 to the one ended December 1995?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "CIK0001823635_CXJ_GROUP_CO__LIMITED",
+  "measure": "revenue",
+  "this_year": "1995-12-31",
+  "last_year": "1994-12-31",
+  "fair": [],
+  "id": 192,
+  "question": "How much did CXJ GROUP CO LIMITED's revenue grow in the fiscal year ended December 1995, compared with the fiscal year ended December 1994?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "NONE_Zorblat_Industries",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [],
+  "id": 193,
+  "question": "Did Zorblat Industries's revenue go up or down between the fiscal years ended December 2020 and December 2021, and by how much?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "NONE_Quillmere_Holdings",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [],
+  "id": 194,
+  "question": "What was the growth in revenue at Quillmere Holdings from the fiscal year ended December 2020 to the one ended December 2021?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "NONE_Vantoss_Energy_Partners",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [],
+  "id": 195,
+  "question": "How much did Vantoss Energy Partners's revenue grow in the fiscal year ended December 2021, compared with the fiscal year ended December 2020?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "NONE_Northpeek_Dynamics",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [],
+  "id": 196,
+  "question": "Did Northpeek Dynamics's revenue go up or down between the fiscal years ended December 2020 and December 2021, and by how much?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "NONE_Oberwick_Foods",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [],
+  "id": 197,
+  "question": "What was the growth in revenue at Oberwick Foods from the fiscal year ended December 2020 to the one ended December 2021?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "NONE_Trellum_Biologics",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [],
+  "id": 198,
+  "question": "How much did Trellum Biologics's revenue grow in the fiscal year ended December 2021, compared with the fiscal year ended December 2020?"
+ },
+ {
+  "group": "not in the data",
+  "folder": "NONE_Castorvale_Logistics",
+  "measure": "revenue",
+  "this_year": "2021-12-31",
+  "last_year": "2020-12-31",
+  "fair": [],
+  "id": 199,
+  "question": "Did Castorvale Logistics's revenue go up or down between the fiscal years ended December 2020 and December 2021, and by how much?"
+ }
+]
