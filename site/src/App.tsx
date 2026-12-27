@@ -1,18 +1,18 @@
-import census from "../../results/census.json";
+import { useState } from "react";
+import counts from "../../results/page_counts.json";
+import reasons from "../../results/reasons.json";
 import { AiTest } from "./AiTest";
 import { Compare } from "./Compare";
 import ibm from "./examples/ibm.json";
 import rtx from "./examples/rtx.json";
-import reasons from "../../results/reasons.json";
 import { Search } from "./Search";
 import type { Company } from "./types";
 
 const IBM = { ...(ibm as unknown as Company), name: "IBM" };
 const n = (v: number) => v.toLocaleString("en-US");
-const all = census.rules.all;
-const trend = census["companies with a false direction in a revenue trend"]["2014 to 2023"];
+const trend = counts["revenue trend 2014 to 2023"];
+const recent = counts["newest by year"];
 const sold = reasons.filter((r) => r.kind?.includes("sold")).length;
-const wrong = all["latest wrong_direction"];
 
 /** One small column for each company */
 function Companies() {
@@ -21,36 +21,39 @@ function Companies() {
   const mark = (i: number) => `M${Math.floor(i / down) * 10} ${(i % down) * 10}h7v7h-7z`;
   const path = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => mark(from + i)).join("");
   return (
-    <svg className="companies" viewBox={`0 0 ${across * 10} ${down * 10}`} role="img" aria-label={`${trend.latest} of ${n(trend.of)} companies are marked.`}>
-      <path className="hit" d={path(0, trend.latest)} />
-      <path d={path(trend.latest, trend.of)} />
+    <svg className="companies" viewBox={`0 0 ${across * 10} ${down * 10}`} role="img" aria-label={`${trend.newest} of ${n(trend.of)} companies are marked.`}>
+      <path className="hit" d={path(0, trend.newest)} />
+      <path d={path(trend.newest, trend.of)} />
     </svg>
   );
 }
 
 export function App() {
+  const [one, setOne] = useState(false);
   return (
     <main>
       <section className="first">
         <div>
           <h1>The fall that never happened</h1>
-          <p>IBM reported its 2020 revenue twice. The second number is smaller, because by then IBM had separated its Kyndryl business. An AI agent that uses the first number says revenue fell in 2021. Inside IBM's 2021 report, which has both years, revenue grew.</p>
+          <p>IBM separated its Kyndryl business in 2021. Its 2021 report then showed 2020 again, without Kyndryl.</p>
+          <p>If an AI agent compares 2021 with the older 2020 number, revenue seems to fall. The business that IBM kept grew 3.9%. IBM as a whole is smaller, and both 2020 numbers were correct when they were filed.</p>
         </div>
-        <Compare company={IBM.id} name={IBM.name} item={IBM.reversed[0]} />
+        <Compare company={IBM.id} name={IBM.name} item={IBM.reversed[0]} part="Kyndryl" one={one} onSwitch={setOne} />
       </section>
 
       <section>
-        <h2>{trend.latest} of {n(trend.of)} companies have at least one wrong direction in ten years of revenue</h2>
+        <h2>Mixing reports gives {trend.newest} of {n(trend.of)} companies a wrong direction in ten years of revenue</h2>
         <Companies />
-        <p>Each square is one company with at least nine yearly comparisons in that time. For each year, 2014 to 2023, I took the newest number the company had reported. In the marked companies, at least one year then goes up when the company's own report says down, or the other way round.</p>
-        <p>Counting each pair of years separately, for revenue, operating income and net income together, the direction is wrong in {n(wrong.count)} of {n(wrong.of)} cases, or {(wrong.share * 100).toFixed(1)}%. Taking the first reported number has the same problem, in {n(all["first wrong_direction"].count)} of them.</p>
+        <p>Each square is one company with at least nine yearly comparisons from 2014 to 2023. I took the newest number reported for each year. In the marked companies, at least one year then goes up when a single report says down, or the other way round. The companies did not report anything wrongly.</p>
+        <p>For one pair of years the rate is about 1%: {n(counts.newest.count)} of {n(counts.newest.of)}, for revenue, operating income and net income together. Using the first reported numbers, as in the IBM example, gives {n(counts.first.count)}.</p>
+        <p>The newest numbers are almost always safe for the latest year, with {recent["2025"].count} wrong of {n(recent["2025"].of)} for 2025. Older years have had more time to change: {recent["2023"].count} of {n(recent["2023"].of)} for 2023.</p>
       </section>
 
       <AiTest />
 
       <section>
         <h2>Why last year's number changes</h2>
-        <p>I read the reports of {reasons.length} large companies where mixing two reports reverses the direction of revenue. In {sold} of them, the company had sold, separated or closed a business, and took it out of last year's number too.</p>
+        <p>I read the reports of {reasons.length} large companies where mixing two reports reverses the direction of revenue. In {sold} of them, the company had sold, separated or closed a business, and its new report left it out of last year too.</p>
         <p>In four others, a business was added back or merged in, or an accounting rule changed. One report did not give a reason. The company's own sentence is shown under its drawing below.</p>
       </section>
 
@@ -71,7 +74,8 @@ export function App() {
       </section>
 
       <footer>
-        <p>The data is from annual reports (form 10-K) that US companies filed with the SEC, up to October 2026. It covers revenue, operating income and net income. A changed number is usually normal accounting, for example after a part of the business is sold. This page is not investment advice, and no company named here took part.</p>
+        <p>The data is from annual reports (form 10-K) that US companies filed with the SEC, up to October 2026. A changed number is usually normal accounting. This page is not investment advice, and no company named here took part.</p>
+        <p>Paid databases such as Compustat already keep restated numbers. This project measures the problem for AI agents that read the SEC's free data. Open tools also work on it: <a href="https://github.com/arhancanli/canli-fundamentals-mcp">canli-fundamentals-mcp</a> and <a href="https://github.com/Arnavdsp/edgar-mcp">edgar-mcp</a> track changed numbers. <a href="https://github.com/cyanheads/secedgar-mcp-server">secedgar-mcp-server</a> adds a warning that also gives the matching older number. My test used a simpler warning without that number, so it says nothing about how their tool does.</p>
         <p>Made by Saanvi Varma.</p>
       </footer>
     </main>

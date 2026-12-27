@@ -1,0 +1,54 @@
+{
+ "repeats left out": 153,
+ "sign mistakes left out": 59,
+ "companies": 11100,
+ "newest": {
+  "count": 1519,
+  "of": 149359,
+  "share": 0.01017,
+  "low": 0.00954,
+  "high": 0.01077
+ },
+ "first": {
+  "count": 1328,
+  "of": 149359,
+  "share": 0.00889,
+  "low": 0.00832,
+  "high": 0.00946
+ },
+ "newest by year": {
+  "2020": {
+   "count": 62,
+   "of": 8862
+  },
+  "2021": {
+   "count": 73,
+   "of": 8543
+  },
+  "2022": {
+   "count": 104,
+   "of": 9324
+  },
+  "2023": {
+   "count": 95,
+   "of": 8959
+  },
+  "2024": {
+   "count": 14,
+   "of": 8543
+  },
+  "2025": {
+   "count": 2,
+   "of": 8153
+  },
+  "2026": {
+   "count": 0,
+   "of": 1183
+  }
+ },
+ "revenue trend 2014 to 2023": {
+  "of": 2139,
+  "newest": 293,
+  "first": 275
+ }
+}

@@ -1,6 +1,6 @@
 """Small files for the page: every company, and each comparison whose direction reverses when reports are mixed.
 Run after census.py: .venv/Scripts/python src/site_data.py
-Out: site/public/companies.json, site/src/examples/ibm.json and rtx.json, the two companies the page opens with"""
+Out: site/public/companies.json, site/src/examples/ibm.json, rtx.json and pfizer.json, the examples on the page"""
 import json
 import re
 
@@ -8,23 +8,28 @@ import duckdb
 import pandas as pd
 
 from census import MEASURES, ROOT, SQL
+from census_unique import one_report_once, sign_mistake
 from store import company_name
 
 UPPER = {"IBM", "USA", "US", "UPS", "AES", "AMC", "AON", "II", "III", "IV", "LLC", "LP", "PLC", "NV", "SA", "AG", "ADT", "HCA", "AIG", "EOG", "ITT", "IAC"}
 
 # the data copy drops "&", and gives one report the name of a smaller company that signed it too
-NAMES = {70858: "Bank of America Corp", 732717: "AT&T Inc", 200406: "Johnson & Johnson", 19617: "JPMorgan Chase & Co", 80424: "Procter & Gamble Co"}
+NAMES = {70858: "Bank of America Corp", 732717: "AT&T Inc", 200406: "Johnson & Johnson", 19617: "JPMorgan Chase & Co", 80424: "Procter & Gamble Co", 21344: "Coca-Cola Co", 1283699: "T-Mobile US Inc"}
 
 
 def tidy(name: str) -> str:
-    """APPLE HOSPITALITY REIT INC -> Apple Hospitality Reit Inc. Names already in mixed case stay as filed."""
-    if name != name.upper():
-        return name
+    """APPLE HOSPITALITY REIT INC -> Apple Hospitality Reit Inc, McDONALD S CORPORATION -> McDonald's Corporation."""
+    shout = name == name.upper()
     def word(w: str) -> str:
         bare = re.sub(r"[^A-Z]", "", w)
+        if re.fullmatch("Mc[A-Z]+", w):
+            return "Mc" + w[2:].capitalize()
+        if not shout:  # long words in capitals are not short brand names such as WESCO
+            return w.capitalize() if re.fullmatch("[A-Z]{7,}", w) else w
         keep = bare in UPPER or "&" in w or (not re.search("[AEIOUY]", bare) and bare not in ("CORP", "LTD", "MR", "ST"))
         return w if keep else w.capitalize()
-    return " ".join(word(w) for w in name.split())
+    joined = " ".join(word(w) for w in name.split())
+    return re.sub(r"(?<=[A-Za-z]{2}) S\b(?! A\b)", "'s", joined)  # the data copy turns the apostrophe into a space
 
 
 def reversals(row) -> dict | None:
@@ -60,8 +65,8 @@ def main() -> None:
         JOIN f a ON a.accn = p.first_accn JOIN f b ON b.accn = n.first_accn
         JOIN f c ON c.accn = p.latest_accn JOIN f d ON d.accn = n.latest_accn JOIN f e ON e.accn = s.fair_accn
         ORDER BY s.company, s.year_end DESC, s.measure""").df()
-    # one report can be filed for two company ids, such as a parent and its lending unit. It is kept once
-    rows = rows.drop_duplicates(["fair_accn", "measure", "year_end", "fair_now", "fair_prior"])
+    rows = one_report_once(rows)
+    rows = rows[~sign_mistake(rows)]
     companies: dict[str, dict] = {}
     for row in rows.itertuples():  # newest year first within each company
         c = companies.setdefault(row.company, {"id": int(row.company[3:13]), "name": NAMES.get(int(row.company[3:13])) or tidy(company_name(row.company)), "size": 0.0, "checked": 0, "reversed": []})
@@ -75,7 +80,7 @@ def main() -> None:
     public.mkdir(parents=True, exist_ok=True)
     (public / "companies.json").write_text(json.dumps(out, separators=(",", ":")))
     (ROOT / "site/src/examples").mkdir(parents=True, exist_ok=True)
-    for file, number in (("ibm", 51143), ("rtx", 101829)):
+    for file, number in (("ibm", 51143), ("rtx", 101829), ("pfizer", 78003)):
         one = next(c for c in out if c["id"] == number)
         (ROOT / f"site/src/examples/{file}.json").write_text(json.dumps(one, indent=1))
     print(len(rows), "comparisons,", len(out), "companies,", sum(len(c["reversed"]) for c in out), "reversed by at least one rule")

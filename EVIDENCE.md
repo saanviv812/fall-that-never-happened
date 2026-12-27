@@ -25,9 +25,9 @@ Every number shown anywhere, with the script and output behind it. Ranges are 95
 |---|---|---|
 | IBM and RTX values, growth, filing months | `src/site_data.py` | `site/src/examples/ibm.json`, `rtx.json` |
 | $18.44 billion | 73.62 less 55.18 billion, calculated in `Compare.tsx` | `site/src/examples/ibm.json` |
-| 293 of 2,143; 1,555 of 149,571; 1,329 | `src/census.py` | `results/census.json`, read directly by the page |
+| 293 of 2,139; 1,519 of 149,359; 1,328; 2 of 8,153 for 2025; 95 of 8,959 for 2023 | `src/census_unique.py` | `results/page_counts.json`, read directly by the page. This is `census.json` without 153 repeats and 59 sign mistakes |
 | 608,188 reported values | `src/store.py load` | rows in the `value_version` table |
-| Company search, 11,111 companies | `src/site_data.py` | `site/public/companies.json` |
+| Company search, 11,100 companies | `src/site_data.py` | `site/public/companies.json` |
 | 20 reports read, 15 with a business sold, separated or closed | `src/reasons.py`, `src/reasons_check.py` | `results/reasons.json` |
 
 ## Main AI test, 27 December 2026
@@ -41,3 +41,6 @@ Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questio
 | Reader warned in 70 of 70 | same, labels by AI models | same |
 | Labellers agreed on 118 of 118 | same | same |
 | Two "cannot compare" answers read, none states a false direction | `src/direction_sheet.py score` | `results/direction.json` |
+| 116 warnings, all answered, all copied into the caution | saved answers, `src/main_test.py` | `results/main.json`, by group: 70, 30, 15 and 1 of the 40 |
+| 22 of 70 sentences say up or down, 48 give two amounts, labellers agreed on 70 of 70. Labelled after the score | `src/sentence_sheet.py score` | `results/sentences.json` |
+| Pfizer 2018: down 22.3% and up 2.1% | `src/site_data.py` | `site/src/examples/pfizer.json` |

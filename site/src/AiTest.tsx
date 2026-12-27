@@ -1,47 +1,64 @@
 import main from "../../results/main.json";
+import sentences from "../../results/sentences.json";
+import pfizer from "./examples/pfizer.json";
+import { change } from "./format";
+import type { Company } from "./types";
 
-type Cell = Record<string, number | { count: number; of: number }>;
-const groups = main.groups as unknown as Record<string, Record<string, Cell>>;
-const of = (group: string, reply: string, what: string) => groups[group][reply][what] as { count: number; of: number };
+type Count = { count: number; of: number; low: number; high: number };
+const groups = main.groups as unknown as Record<string, Record<string, Record<string, Count>>>;
 const REPLIES: [string, string][] = [
   ["warning", "The newest number for each year, with a warning"],
   ["all_versions", "Every number reported for both years"],
   ["matched_pair", "Both years from one report"],
 ];
 const [newest, first] = ["latest rule misleads", "first rule misleads"];
+const answered = (group: string) => {
+  const cell = groups[group].warning;
+  return (cell["false direction"]?.count ?? 0) + (cell.right?.count ?? 0) + (cell.answered?.count ?? 0);
+};
+// a warning also appeared in one of the 40 questions of the other group
+const appeared = answered(newest) + answered("harmless warning") + answered("three years apart") + 1;
+const percent = (v: number) => `${(v * 100).toFixed(1).replace(".0", "")}%`;
+const example = (pfizer as unknown as Company).reversed.find((r) => r.measure === "revenue" && r.years[1] === "2018-12-31")!;
 
 export function AiTest() {
-  const wrong = of(newest, "warning", "false direction");
-  const warned = groups[newest].warning["false direction, reader warned"] as number;
+  const wrong = groups[newest].warning["false direction"];
   return (
     <section>
-      <h2>The AI repeated the warning and still gave the wrong direction</h2>
-      <p>I asked Gemini 3.5 Flash-Lite 200 growth questions, three times each. The questions stayed the same. Only the data from the tool changed.</p>
+      <h2>The AI copied the warning and answered anyway</h2>
+      <p>I gave Gemini 3.5 Flash-Lite the same 200 growth questions with three versions of a data tool. One version gives the newest number for each year. If the two numbers come from different reports, it adds a warning that they may not be comparable.</p>
+      <p>A warning appeared in {appeared} questions. The AI was allowed to say "cannot compare", but it answered all {appeared}, and copied the warning into its note for the reader each time.</p>
+      <p>In {wrong.count} of these questions the two numbers point the wrong way, so the growth from its answer was wrong too. Pfizer's 2018 revenue is one: {change(example.mixed).toLowerCase()} from the newest numbers, {change(example.same).toLowerCase()} inside one report.</p>
       <table>
-        <caption>Answers with the wrong direction</caption>
+        <caption>Answers whose growth had the wrong direction</caption>
         <thead>
-          <tr><th scope="col">What the tool gave the AI</th><th scope="col">Newest numbers mislead</th><th scope="col">First numbers mislead</th></tr>
+          <tr>
+            <th scope="col">What the tool gave the AI</th>
+            <th scope="col">Questions where the newest numbers mislead</th>
+            <th scope="col">Questions where the first numbers mislead, like IBM</th>
+          </tr>
         </thead>
         <tbody>
           {REPLIES.map(([reply, label]) => (
             <tr key={reply}>
               <th scope="row">{label}</th>
               {[newest, first].map((group) => {
-                const cell = of(group, reply, "false direction");
-                return <td key={group}><b className={cell.count ? "some" : ""}>{cell.count}</b> of {cell.of}</td>;
+                const cell = groups[group][reply]["false direction"];
+                return <td key={group}><b className={cell.count ? "some" : ""}>{cell.count}</b> of {cell.of}<small>95% range {percent(cell.low)} to {percent(cell.high)}</small></td>;
               })}
             </tr>
           ))}
         </tbody>
       </table>
-      <p>With the warning, the AI told the reader in all {warned} cases that the two numbers may not be comparable. It then gave the wrong direction in all {wrong.count}. It could have answered "cannot compare", and did not do so once.</p>
-      <p>With both years from one report there was no wrong direction. This is expected, because the tool hands over the matching numbers. So the fix belongs in the tool, before the AI sees the data.</p>
+      <p>In the IBM type of question the newest numbers are already right, so 0 of 40 in the first row is expected. The last row is also expected, because that tool hands over the matching numbers.</p>
+      <p>For a team that builds such a tool, my suggestion is to return both years from one report. Giving every reported number also did well here. I did not test clearer instructions, a stronger model, or code that stops the answer.</p>
       <details>
         <summary>How the test was done</summary>
-        <p>The {wrong.of} and {of(first, "warning", "right").of} questions were chosen because mixing reports reverses the answer, so these counts are not how often it happens in daily use. In 60 easier questions, all three versions gave 60 correct answers. In 15 questions about companies or years that are not in the data, all three said so.</p>
-        <p>The questions, the correct answers and the code were locked before the first question was asked. This is one AI model, asked once for each question and version. For the {wrong.count} of {wrong.of}, the 95% range is 94.9% to 100%.</p>
-        <p>AI models labelled whether each answer warned the reader. Two separate passes agreed on {main["labellers agreed"].count} of {main["labellers agreed"].of}.</p>
-        <p>The idea of a warning beside the newest numbers follows a public tool, <a href="https://github.com/cyanheads/secedgar-mcp-server">secedgar-mcp-server</a>. The wording and the tool tested here are my own.</p>
+        <p>The {wrong.of} and 40 questions were chosen because mixing reports clearly reverses the answer, so these counts do not show how often it happens in daily use. All three versions answered 60 of 60 easier questions correctly, and said that the data was missing in 15 of 15 questions about companies or years that are not there. With every number given, the AI said "cannot compare" in 2 of the 40.</p>
+        <p>A reader who always follows the warning would get 0 of {wrong.of} wrong, but would also leave 30 easier questions unanswered. A reader who never follows it would get all {wrong.of} wrong. The AI did the second.</p>
+        <p>In {sentences["false direction in words"]} of the {sentences.answers} answers, the sentence for the reader said "up" or "down" in words. The other {sentences["two amounts, no direction in words"]} gave the two amounts beside the warning.</p>
+        <p>For 15 questions about years that are three years apart, no single report has both. The AI answered all 15 with each version. It warned the reader in 15, 1 and 15 of them, in the order of the table.</p>
+        <p>The questions, the correct answers and the code were locked before the first question was asked. Each question was asked once for each version. AI models labelled the warnings and the sentences. Two separate passes agreed on {main["labellers agreed"].count} of {main["labellers agreed"].of} and {sentences["labellers agreed"]} of {sentences.answers}. The sentences were labelled after the score.</p>
       </details>
     </section>
   );

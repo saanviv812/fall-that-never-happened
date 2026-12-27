@@ -24,4 +24,5 @@ def test_leaves_out_what_is_not_a_clear_reversal():
 
 
 def test_names():
+    assert tidy("McDONALD S CORPORATION") == "McDonald's Corporation" and tidy("Logitech International S A") == "Logitech International S A"
     assert tidy("GENERAL ELECTRIC CO") == "General Electric Co" and tidy("RTX Corporation") == "RTX Corporation"
