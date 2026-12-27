@@ -29,3 +29,15 @@ Every number shown anywhere, with the script and output behind it. Ranges are 95
 | 608,188 reported values | `src/store.py load` | rows in the `value_version` table |
 | Company search, 11,111 companies | `src/site_data.py` | `site/public/companies.json` |
 | 20 reports read, 15 with a business sold, separated or closed | `src/reasons.py`, `src/reasons_check.py` | `results/reasons.json` |
+
+## Main AI test, 27 December 2026
+Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questions misread. Model gemini-3.5-flash-lite.
+
+| Number | Script | File |
+|---|---|---|
+| Wrong direction, newest numbers mislead: 70, 1 and 0 of 70 | `src/main_test.py score` | `results/main.json` |
+| Wrong direction, first numbers mislead: 0, 2 and 0 of 40 | same | same |
+| 60 of 60 correct on easier questions, 15 of 15 refused, for each version | same | same |
+| Reader warned in 70 of 70 | same, labels by AI models | same |
+| Labellers agreed on 118 of 118 | same | same |
+| Two "cannot compare" answers read, none states a false direction | `src/direction_sheet.py score` | `results/direction.json` |

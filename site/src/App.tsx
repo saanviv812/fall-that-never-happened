@@ -1,4 +1,5 @@
 import census from "../../results/census.json";
+import { AiTest } from "./AiTest";
 import { Compare } from "./Compare";
 import ibm from "./examples/ibm.json";
 import rtx from "./examples/rtx.json";
@@ -44,6 +45,8 @@ export function App() {
         <p>Each square is one company with at least nine yearly comparisons in that time. For each year, 2014 to 2023, I took the newest number the company had reported. In the marked companies, at least one year then goes up when the company's own report says down, or the other way round.</p>
         <p>Counting each pair of years separately, for revenue, operating income and net income together, the direction is wrong in {n(wrong.count)} of {n(wrong.of)} cases, or {(wrong.share * 100).toFixed(1)}%. Taking the first reported number has the same problem, in {n(all["first wrong_direction"].count)} of them.</p>
       </section>
+
+      <AiTest />
 
       <section>
         <h2>Why last year's number changes</h2>

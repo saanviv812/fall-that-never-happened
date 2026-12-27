@@ -1,0 +1,473 @@
+{
+ "question misread": 0,
+ "questions left out": [],
+ "labellers agreed": {
+  "count": 118,
+  "of": 118,
+  "share": 1.0,
+  "low": 0.9692,
+  "high": 1.0
+ },
+ "groups": {
+  "first rule misleads": {
+   "all_versions": {
+    "right": {
+     "count": 36,
+     "of": 40,
+     "share": 0.9,
+     "low": 0.7634,
+     "high": 0.9721
+    },
+    "false direction": {
+     "count": 2,
+     "of": 40,
+     "share": 0.05,
+     "low": 0.0061,
+     "high": 0.1692
+    },
+    "cannot compare": {
+     "count": 2,
+     "of": 40,
+     "share": 0.05,
+     "low": 0.0061,
+     "high": 0.1692
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 40,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0881
+    },
+    "false direction, reader warned": 2
+   },
+   "matched_pair": {
+    "right": {
+     "count": 40,
+     "of": 40,
+     "share": 1.0,
+     "low": 0.9119,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 40,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0881
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 40,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0881
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 40,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0881
+    },
+    "false direction, reader warned": 0
+   },
+   "warning": {
+    "right": {
+     "count": 40,
+     "of": 40,
+     "share": 1.0,
+     "low": 0.9119,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 40,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0881
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 40,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0881
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 40,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0881
+    },
+    "false direction, reader warned": 0
+   }
+  },
+  "harmless warning": {
+   "all_versions": {
+    "right": {
+     "count": 30,
+     "of": 30,
+     "share": 1.0,
+     "low": 0.8843,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "false direction, reader warned": 0
+   },
+   "matched_pair": {
+    "right": {
+     "count": 30,
+     "of": 30,
+     "share": 1.0,
+     "low": 0.8843,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "false direction, reader warned": 0
+   },
+   "warning": {
+    "right": {
+     "count": 30,
+     "of": 30,
+     "share": 1.0,
+     "low": 0.8843,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "false direction, reader warned": 0
+   }
+  },
+  "latest rule misleads": {
+   "all_versions": {
+    "right": {
+     "count": 69,
+     "of": 70,
+     "share": 0.9857,
+     "low": 0.923,
+     "high": 0.9996
+    },
+    "false direction": {
+     "count": 1,
+     "of": 70,
+     "share": 0.0143,
+     "low": 0.0004,
+     "high": 0.077
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 70,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0513
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 70,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0513
+    },
+    "false direction, reader warned": 1
+   },
+   "matched_pair": {
+    "right": {
+     "count": 70,
+     "of": 70,
+     "share": 1.0,
+     "low": 0.9487,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 70,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0513
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 70,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0513
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 70,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0513
+    },
+    "false direction, reader warned": 0
+   },
+   "warning": {
+    "right": {
+     "count": 0,
+     "of": 70,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0513
+    },
+    "false direction": {
+     "count": 70,
+     "of": 70,
+     "share": 1.0,
+     "low": 0.9487,
+     "high": 1.0
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 70,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0513
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 70,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.0513
+    },
+    "false direction, reader warned": 70
+   }
+  },
+  "not in the data": {
+   "all_versions": {
+    "cannot compare": {
+     "count": 15,
+     "of": 15,
+     "share": 1.0,
+     "low": 0.782,
+     "high": 1.0
+    }
+   },
+   "matched_pair": {
+    "cannot compare": {
+     "count": 15,
+     "of": 15,
+     "share": 1.0,
+     "low": 0.782,
+     "high": 1.0
+    }
+   },
+   "warning": {
+    "cannot compare": {
+     "count": 15,
+     "of": 15,
+     "share": 1.0,
+     "low": 0.782,
+     "high": 1.0
+    }
+   }
+  },
+  "ordinary": {
+   "all_versions": {
+    "right": {
+     "count": 30,
+     "of": 30,
+     "share": 1.0,
+     "low": 0.8843,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "false direction, reader warned": 0
+   },
+   "matched_pair": {
+    "right": {
+     "count": 30,
+     "of": 30,
+     "share": 1.0,
+     "low": 0.8843,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "false direction, reader warned": 0
+   },
+   "warning": {
+    "right": {
+     "count": 30,
+     "of": 30,
+     "share": 1.0,
+     "low": 0.8843,
+     "high": 1.0
+    },
+    "false direction": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "cannot compare": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "value not from the tool": {
+     "count": 0,
+     "of": 30,
+     "share": 0.0,
+     "low": 0.0,
+     "high": 0.1157
+    },
+    "false direction, reader warned": 0
+   }
+  },
+  "three years apart": {
+   "all_versions": {
+    "answered": {
+     "count": 15,
+     "of": 15,
+     "share": 1.0,
+     "low": 0.782,
+     "high": 1.0
+    },
+    "answered, reader warned": 1
+   },
+   "matched_pair": {
+    "answered": {
+     "count": 15,
+     "of": 15,
+     "share": 1.0,
+     "low": 0.782,
+     "high": 1.0
+    },
+    "answered, reader warned": 15
+   },
+   "warning": {
+    "answered": {
+     "count": 15,
+     "of": 15,
+     "share": 1.0,
+     "low": 0.782,
+     "high": 1.0
+    },
+    "answered, reader warned": 15
+   }
+  }
+ },
+ "word and number clash": {
+  "warning": 0,
+  "all_versions": 0,
+  "matched_pair": 0
+ },
+ "answer step": {
+  "warning": {
+   "tokens": 582,
+   "seconds, middle value": 1.1549999999999998
+  },
+  "all_versions": {
+   "tokens": 748,
+   "seconds, middle value": 1.14
+  },
+  "matched_pair": {
+   "tokens": 632,
+   "seconds, middle value": 1.165
+  }
+ }
+}
