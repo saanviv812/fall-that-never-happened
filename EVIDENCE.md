@@ -48,5 +48,8 @@ Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questio
 | 13,609 companies in the database | `src/store.py load` | rows in the `company` table |
 | Answer step: 1.2, 1.1 and 1.2 seconds, 582, 748 and 632 tokens | `src/main_test.py score` | `results/main.json`, "answer step" |
 | RTX 2020: up 24.8%, organic change -$10,438 million, merger with Raytheon | company search, and the table "Net Sales" in the RTX report for 2020 | [report](https://www.sec.gov/Archives/edgar/data/101829/000010182921000008/) |
-| 97% and 72% chance to notice, 50 answers, limit 2 | 1 - 0.9^50 - 50 x 0.1 x 0.9^49, and the same with 0.05 | `LAUNCH.md` |
+| 89%, 46% and 1.4% chance of 3 or more wrong in 50, if 10%, 5% and 1% are wrong | binomial formula | `LAUNCH.md` |
+| About 1 point of IBM's 2021 growth is new sales to Kyndryl | IBM's 2021 report, Exhibit 13 | [report](https://www.sec.gov/Archives/edgar/data/51143/000155837022001584/) |
+| Two saved agent answers | `src/examples.py` | `results/agent_examples.json` |
+| 3 of 60 with every number, 0 of 60 with one report, earlier small test | `src/pilot.py score` | `results/pilot.json` |
 | The saved questions, answers and labels | | `results/ai_test/` |

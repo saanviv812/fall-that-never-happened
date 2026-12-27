@@ -14,7 +14,7 @@ const REPLIES: [string, string][] = [
 ];
 const [newest, first] = ["latest rule misleads", "first rule misleads"];
 const appeared = warnings.answered;
-const percent = (v: number) => `${(v * 100).toFixed(1).replace(".0", "")}%`;
+const percent = (v: number) => v > 0 && v < 0.0005 ? "under 0.1%" : `${(v * 100).toFixed(1).replace(".0", "")}%`;
 const example = (pfizer as unknown as Company).reversed.find((r) => r.measure === "revenue" && r.years[1] === "2018-12-31")!;
 
 export function AiTest() {
@@ -47,13 +47,13 @@ export function AiTest() {
         </tbody>
       </table>
       <p>In the IBM type of question the newest numbers are already right, so 0 of 40 in the first row is expected. The last row is also expected, because that tool hands over the matching numbers.</p>
-      <p>For a team that builds such a tool, my suggestion is to return both years from one report. Giving every reported number also did well here: this model was wrong in 3 of 110, so it rarely mixes reports when it can see all of them. I did not test clearer instructions, a stronger model, or code that stops the answer.</p>
+      <p>For a team that builds such a tool, my suggestion is to return both years from one report. Giving every reported number also did well here: this model was wrong in 3 of 110, so it rarely mixes reports when it can see all of them. I did not test clearer instructions or a stronger model. The agent above also has a check in code that was added after this test, so it is not part of the result.</p>
       <details>
         <summary>How the test was done</summary>
         <p>The {wrong.of} and 40 questions were chosen because mixing reports clearly reverses the answer, so these counts do not show how often it happens in daily use. All three versions answered 60 of 60 easier questions correctly, and said that the data was missing in 15 of 15 questions about companies or years that are not there. With every number given, the AI said "cannot compare" in 2 of the 40.</p>
         <p>A reader who always follows the warning would get 0 of {wrong.of} wrong, but would also leave 30 easier questions unanswered. A reader who never follows it would get all {wrong.of} wrong. The AI did the second.</p>
         <p>In {sentences["false direction in words"]} of the {sentences.answers} answers, the sentence for the reader said "up" or "down" in words. The other {sentences["two amounts, no direction in words"]} gave the two amounts beside the warning.</p>
-        <p>In an earlier test with 30 other questions, each asked twice, the same model saw one report at a time and gave no wrong direction in 60 answers.</p>
+        <p>In an earlier test with 30 other questions, each asked twice, the same model saw one report at a time and gave no wrong direction in 60 answers. When it saw every number, 3 of 60 were wrong.</p>
         <p>For 15 questions about years that are three years apart, no single report has both. The AI answered all 15 with each version. It warned the reader in 15, 1 and 15 of them, in the order of the table.</p>
         <p>The questions, the correct answers and the code were locked before the first question was asked. Each question was asked once for each version. AI models labelled the warnings and the sentences. Two separate passes agreed on {main["labellers agreed"].count} of {main["labellers agreed"].of} and {sentences["labellers agreed"]} of {sentences.answers}. The sentences were labelled after the score.</p>
       </details>

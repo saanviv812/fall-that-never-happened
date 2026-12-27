@@ -2,6 +2,9 @@ import reasons from "../../results/reasons.json";
 import { change, money, month, report, year } from "./format";
 import type { Reversal } from "./types";
 
+/** One report does not remove the effect of a business that was bought */
+const BOUGHT: Record<string, string> = { "101829 2020-12-31 revenue": "Most of the rise inside one report is the merger with Raytheon. Without such changes, sales fell by $10.4 billion." };
+
 type Props = { company: number; name: string; item: Reversal; part?: string; one: boolean; onSwitch: (one: boolean) => void };
 
 /** Two columns. The part that differs between the two reports is marked, then breaks away or fills in. */
@@ -17,6 +20,8 @@ export function Compare({ company, name, item, part, one, onSwitch }: Props) {
   const line = (v: [number, number]) => ({ x1: 0, y1: 100 - pct(v[0]), x2: 100, y2: 100 - pct(v[1]) });
   const why = reasons.find((r) => r.quote && r.id === company && item.measure === "revenue" && r.years[1] === item.years[1]);
   const changed = [0, 1].filter((i) => item.mixed[i] !== item.same[i]).map((i) => `${year(item.years[i])} as ${money(item.same[i])}, not ${money(item.mixed[i])}`);
+
+  const bought = BOUGHT[`${company} ${item.years[1]} ${item.measure}`];
 
   return (
     <figure className="compare" data-one={one}>
@@ -61,6 +66,7 @@ export function Compare({ company, name, item, part, one, onSwitch }: Props) {
       </div>
       <figcaption>
         {one ? `The report filed in ${month(item.sameFiled)} has both years.` : `The report with both years, filed in ${month(item.sameFiled)}, shows ${changed.join(", and ")}.`}
+        {bought && <b className="bought">{bought}</b>}
       </figcaption>
       {one && why?.quote && (
         <blockquote cite={why.url ?? undefined}>

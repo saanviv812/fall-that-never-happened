@@ -29,7 +29,8 @@ def tidy(name: str) -> str:
         keep = bare in UPPER or "&" in w or (not re.search("[AEIOUY]", bare) and bare not in ("CORP", "LTD", "MR", "ST"))
         return w if keep else w.capitalize()
     joined = " ".join(word(w) for w in name.split())
-    return re.sub(r"(?<=[A-Za-z]{2}) S\b(?! A\b)", "'s", joined)  # the data copy turns the apostrophe into a space
+    joined = re.sub(r"(?<=[A-Za-z]{2}) [Ss]\b(?! A\b)", "'s", joined)  # the data copy turns the apostrophe into a space
+    return re.sub(r" [Cc]om (?=Inc|LLC|Group|Holdings)", ".com ", joined)
 
 
 def reversals(row) -> dict | None:

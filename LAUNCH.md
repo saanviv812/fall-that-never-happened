@@ -17,24 +17,25 @@ In the test, a warning beside the wrong numbers did not stop the model: it answe
 | Case | Answer |
 |---|---|
 | One report has both years | Growth, both numbers, and a link to that report |
-| Another report has a different number | The same, plus a line with the other number and its report |
+| Another report has a clearly different number | The same, plus a line with the other number and the date of its report |
 | No single report has both years | Both numbers and their reports. No growth figure and no "up" or "down" |
 | Company or year not found | "Not in the data", with nothing guessed |
 
 The third row is stricter than the version tested here. In 15 questions about years three years apart, the model answered every time. So code holds back the growth figure in this case (`src/ask.py`). It was added after the test and needs its own test before launch.
 
 ## Stages
+Only about 1% of ordinary questions are affected, so waiting for them to come up would need about 5,000 questions to see 50. The count above already lists 1,436 cases where the newest numbers reverse the direction. A **fixed set** taken from that list is used instead. For each case, an analyst writes down the right company, measure, years and direction before launch.
 
 | Stage | What happens | Move on when |
 |---|---|---|
-| 1. Compare quietly | The new tool runs beside the old one. Users see the old answer. Every difference in direction is saved | 100 differences are read by an analyst, and the one-report answer is right in at least 95 |
-| 2. Some users | One team gets the new answers, with the link to the report | 200 risky answers are read and none has a wrong direction, and at most 5% of questions about neighbouring years end without a figure |
-| 3. Everyone | All growth questions use the new tool | The limits below hold |
+| 1. Fixed set | The new tool answers 200 cases from the list. Users see nothing | At most 4 of 200 have a wrong direction |
+| 2. One team | The team gets the new answers with the link to the report. An analyst reads 50 ordinary answers each week for the right company, measure and years | Four weeks with no wrong company, and at most 5% of questions about neighbouring years end without a figure |
+| 3. Everyone | All growth questions use the new tool | The limit below holds |
 
 ## The number that switches it off
-A random sample would miss the problem, because only about 1% of ordinary questions are affected. So the check looks only at **risky answers**: those where the newest numbers and the one-report numbers point in different directions. The old method is wrong in all of them.
+Every week, and after every change of model or tool, 50 cases from the fixed set are asked again. **If 3 or more have the wrong direction, growth answers go back to showing the two numbers and their reports, without a growth figure.**
 
-Every week, 50 risky answers are compared with the report they link to. If 2 or more have the wrong direction, growth answers go back to showing the two numbers and their reports, without a growth figure. If 10% of risky answers were wrong, one weekly check would catch it 97% of the time. At 5%, it would catch it 72% of the time.
+If 10% of such answers were wrong, one weekly check would notice it 89% of the time. At 5%, it would notice 46% of the time, so a small problem can take a few weeks to show. If only 1% were wrong, it would switch off by mistake in 1.4% of weeks.
 
 ## What to watch
 

@@ -10,6 +10,7 @@ import sys
 
 import server
 from names import find
+from store import connect
 
 server.find_company = find  # server.py is locked with the test, so the better name search is put in from here
 
@@ -28,33 +29,61 @@ def report_with(data: dict, now: float, before: float) -> dict | None:
     return next((p for p in pairs if p and abs(p["this_year"] - now) <= 0.5 and abs(p["last_year"] - before) <= 0.5), None)
 
 
-def final(state: dict) -> str:
+def link(company_id: str, filing: str) -> str:
+    return f"https://www.sec.gov/Archives/edgar/data/{int(company_id[3:])}/{filing.replace('-', '')}/{filing}-index.htm"
+
+
+def others(data: dict, used: dict[str, float]) -> list[str]:
+    """One line for each year that another report shows with a clearly different number."""
+    lines = []
+    for end, value in used.items():
+        far = [v for v in data.get("other_values", []) if v["year_end"] == end and abs(v["value"] - value) > 0.01 * abs(value)]
+        if far:
+            lines.append(f"Another report, filed {far[0]['filed']}, gives {money(far[0]['value'])} for the year ended {end}. The two reports may not cover the same business.")
+    return lines
+
+
+def final(state: dict, company_id: str) -> str:
     """What the reader sees. Code decides if a growth figure is shown."""
     data, answer, result = state["data"], state["answer"] or {}, state["result"]
     if not data.get("found"):
-        return " ".join([data["message"], *([", ".join(data["names"]) + "."] if data.get("names") else [])])
+        return "\n".join([data["message"], *data.get("names", [])])
+    this_end, last_end = data["this_year_end"], data["last_year_end"]
+    if this_end <= last_end:
+        return "The two years were read in the wrong order, so no growth figure is given."
     now, before = answer.get("this_year_value"), answer.get("last_year_value")
     report = report_with(data, now, before) if None not in (now, before) else None
-    if report and result["growth_pct"] is not None:
-        way = {"up": "Up", "down": "Down", "same": "No change,"}[result["direction"]]
-        return "\n".join([f"{data['company']}, {data['measure']}, year ended {data['this_year_end']}: {way} {abs(result['growth_pct']):.1f}%",
-                          f"{money(before)} to {money(now)}, both from the report filed {report['filed']} ({report['filing']})"])
+    title = f"{data['company']}, {data['measure']}, year ended {this_end}: "
+    if report:
+        if result["growth_pct"] is None:
+            title += "no percentage, because the year before was a loss or zero"
+        else:
+            title += {"up": "Up", "down": "Down", "same": "No change,"}[result["direction"]] + f" {abs(result['growth_pct']):.1f}%"
+        return "\n".join([title, f"{money(before)} to {money(now)}, both from the report filed {report['filed']}", link(company_id, report["filing"]),
+                          *others(data, {this_end: now, last_end: before})])
     if data.get("same_report"):
         return "The AI did not use two numbers from one report, so no growth figure is given."
-    lines = [f"{data[f'{y}_end']}: {money(data[y]['value'])}, report filed {data[y]['filed']} ({data[y]['filing']})" for y in ("last_year", "this_year")]
-    return "\n".join(["No single report has both years, so no growth figure is given.", *lines])
+    lines = [f"Year ended {data[f'{y}_end']}: {money(data[y]['value'])}, report filed {data[y]['filed']}, {link(company_id, data[y]['filing'])}" for y in ("last_year", "this_year")]
+    return "\n".join([f"{data['company']}, {data['measure']}: no single report has both years, so no growth figure is given.", *lines])
 
 
 async def ask(question: str) -> str:
     from agent import ServiceDown, build_agent
     try:
-        return final(await build_agent(MODEL, "matched_pair").ainvoke({"question": question}))
+        state = await build_agent(MODEL, "matched_pair").ainvoke({"question": question})
     except ServiceDown as problem:
         return f"No answer: {problem}"
+    if not state["data"].get("found"):
+        return final(state, "")
+    with connect() as db:
+        return final(state, find(db, state["call"]["company"])[0]["id"])
 
 
 if __name__ == "__main__":
     logging.getLogger("httpx").setLevel(logging.WARNING)
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    server.build("matched_pair").run() if sys.argv[1] == "--server" else print(asyncio.run(ask(sys.argv[1])))
+    try:
+        server.build("matched_pair").run() if sys.argv[1] == "--server" else print(asyncio.run(ask(sys.argv[1])))
+    except (FileNotFoundError, KeyError):
+        sys.exit("A key or password is missing. Copy .env.example to .env and fill it in.")

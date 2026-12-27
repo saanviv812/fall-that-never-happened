@@ -1,0 +1,21 @@
+[
+ {
+  "question": "How much did IBM's revenue grow in 2021?",
+  "answer": [
+   "International Business Machines Corp, revenue, year ended 2021-12-31: Up 3.9%",
+   "$55.18 billion to $57.35 billion, both from the report filed 2022-02-22",
+   "https://www.sec.gov/Archives/edgar/data/51143/000155837022001584/0001558370-22-001584-index.htm",
+   "Another report, filed 2021-02-23, gives $73.62 billion for the year ended 2020-12-31. The two reports may not cover the same business."
+  ],
+  "asked": "2026-12-27"
+ },
+ {
+  "question": "How much did IBM's revenue grow from 2015 to 2021?",
+  "answer": [
+   "International Business Machines Corp, revenue: no single report has both years, so no growth figure is given.",
+   "Year ended 2015-12-31: $81.74 billion, report filed 2018-02-27, https://www.sec.gov/Archives/edgar/data/51143/000104746918001117/0001047469-18-001117-index.htm",
+   "Year ended 2021-12-31: $57.35 billion, report filed 2024-02-26, https://www.sec.gov/Archives/edgar/data/51143/000005114324000012/0000051143-24-000012-index.htm"
+  ],
+  "asked": "2026-12-27"
+ }
+]

@@ -55,8 +55,23 @@ figcaption { margin-top: var(--s2); min-height: 3.1em; max-width: 54ch; }
 blockquote { margin: var(--s2) 0 0; padding-top: var(--s2); border-top: 1px solid var(--line); }
 blockquote p + p { margin-top: var(--s1); font-size: 0.94rem; color: var(--ink-2); }
 
-.companies { display: block; width: 100%; margin: var(--s4) 0; fill: #c3c8cf; }
-.companies .hit { fill: var(--mixed); }
+.companies { display: block; width: 100%; margin: var(--s4) 0 var(--s2); fill: #dfe2e6; overflow: visible; }
+.companies .hit { fill: var(--mixed); stroke: var(--ink); stroke-width: 1.4; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); max-width: none; margin-bottom: var(--s3); font-weight: 600; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -1px; background: #dfe2e6; }
+.legend .hit::before { background: var(--mixed); outline: 2px solid var(--ink); outline-offset: -2px; }
+
+.chats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.asked { font-weight: 600; border: 2px solid var(--ink); padding: 12px var(--s2); }
+.answer { padding: var(--s2); background: var(--floor); }
+.answer p + p { margin-top: var(--s1); }
+.answer p:first-child { font-weight: 600; }
+.answer a { padding: 8px 0; }
+.note { margin: var(--s1) 0 var(--s4); color: var(--ink-2); font-size: 0.94rem; }
+.steps { list-style: none; padding: 0; margin-bottom: var(--s3); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+.steps li { border-top: 2px solid var(--ink); padding-top: var(--s1); }
+.steps b { display: block; }
+.bought { display: block; margin-top: var(--s1); font-weight: 600; }
 
 .search { display: grid; align-items: start; grid-template-columns: 5fr 7fr; gap: var(--s5); }
 .finder label { font-weight: 600; }
@@ -68,10 +83,8 @@ blockquote p + p { margin-top: var(--s1); font-size: 0.94rem; color: var(--ink-2
 .results button span:last-child { color: var(--ink-2); white-space: nowrap; }
 .results button:hover, .years button:hover { background: var(--floor); }
 .years button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
-.years { max-height: 340px; overflow-y: auto; }
+.years { max-height: 368px; overflow-y: auto; }
 
-.how ol { padding: 0; list-style: none; margin-bottom: var(--s3); }
-.how li { padding: var(--s2) 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 200px 1fr; gap: var(--s2); }
 footer { border-top: 2px solid var(--ink); padding: var(--s4) 0 var(--s5); color: var(--ink-2); }
 
 @media (max-width: 860px) {
@@ -79,7 +92,7 @@ footer { border-top: 2px solid var(--ink); padding: var(--s4) 0 var(--s5); color
   .first { grid-template-rows: none; }
   .first .compare { grid-column: 1; grid-row: auto; }
   section { padding: var(--s4) 0; }
-  .how li { grid-template-columns: 1fr; gap: 0; }
+  .chats, .steps { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   main { padding: 0 var(--s2); }

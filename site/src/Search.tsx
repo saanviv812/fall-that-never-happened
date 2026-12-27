@@ -10,7 +10,10 @@ const key = (s: string) => words(s).join("");
 /** "International Business Machines Corp" is also found by "ibm" */
 const initials = (s: string) => words(s).map((w) => w[0]).join("");
 /** Everyday names and tickers, the same list that the agent uses */
-const KNOWN = new Map(Object.entries(names).map(([name, id]) => [key(name), id]));
+const KNOWN = new Map(Object.entries(names).map(([name, id]) => [key(name), [id].flat()]));
+const EXTRA = new Set("inc corp corporation company co ltd plc the revenue sales income net operating growth".split(" "));
+/** "IBM Corp" and "IBM revenue 2021" are both read as "ibm" */
+const bare = (s: string) => words(s).filter((w) => !EXTRA.has(w) && !/^(19|20)\d\d$/.test(w)).join("") || key(s);
 const EXAMPLES = [["IBM", 51143], ["General Electric", 40545], ["Pfizer", 78003], ["Dollar Tree", 935703], ["AIG", 5272], ["RTX", 101829]] as const;
 
 export function Search({ start }: { start: Company }) {
@@ -35,10 +38,10 @@ export function Search({ start }: { start: Company }) {
   }
 
   const found = useMemo(() => {
-    const typed = key(text);
+    const typed = bare(text);
     if (typed.length < 2 || !Array.isArray(all)) return [];
     const starts = all.filter((c) => key(c.name).startsWith(typed) || initials(c.name).startsWith(typed));
-    const known = all.filter((c) => c.id === KNOWN.get(typed));
+    const known = all.filter((c) => KNOWN.get(typed)?.includes(c.id));
     return [...new Set([...known, ...starts, ...all.filter((c) => !starts.includes(c) && key(c.name).includes(typed))])].slice(0, 6);
   }, [text, all]);
 
@@ -70,7 +73,7 @@ export function Search({ start }: { start: Company }) {
         <div role="status">
           {all === "failed" && <p>The company list did not load. <button className="again" onClick={load}>Load it again</button></p>}
           {all === null && text.length > 1 && <p>Loading the company list.</p>}
-          {Array.isArray(all) && key(text).length > 1 && !found.length && <p>No company with this name in the data. It may have reported under another name.</p>}
+          {Array.isArray(all) && text.trim().length > 1 && !found.length && <p>No match for this name. A part of the name also works, such as "micro" for Microsoft.</p>}
         </div>
         {found.length > 0 && (
           <ul className="results" ref={list} onKeyDown={(e) => {
@@ -107,7 +110,7 @@ export function Search({ start }: { start: Company }) {
           </>
         )}
       </div>
-      <div ref={drawing}>{item && <Compare key={`${company.id}-${at}`} company={company.id} name={company.name} item={item} one={one} onSwitch={setOne} />}</div>
+      <div ref={drawing}>{item && <Compare company={company.id} name={company.name} item={item} one={one} onSwitch={setOne} />}</div>
     </div>
   );
 }
