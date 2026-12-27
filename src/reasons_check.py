@@ -1,5 +1,5 @@
 """Keep one quoted reason for each of the 20 reports, only if it is word for word in the report.
-A separate checker compared each quote with the figures: pressure-tests/reasons-check/report.json
+A second AI model compared each quote with the figures in the report.
 Run after reasons.py: .venv/Scripts/python src/reasons_check.py
 Out: results/reasons.json"""
 import json
@@ -7,6 +7,7 @@ import re
 
 from census import ROOT
 from reasons import FOLDER, text_of
+from site_data import NAMES
 
 LEFT, BACK, JOINED, RULE = "a business was sold, separated or closed", "a business was added back", "a related company was merged in", "a new accounting rule"
 QUOTES = {  # company number: kind of reason, quote
@@ -48,7 +49,7 @@ def main() -> None:
             if page is None:
                 raise SystemExit(f"Not word for word in the report: {case['name']} {case['id']}")
         base = f"https://www.sec.gov/Archives/edgar/data/{case['id']}/{case['sameFrom'].replace('-', '')}/"
-        out.append({"id": case["id"], "name": case["name"], "years": case["years"], "older": case["mixed"][0], "newer": case["same"][0],
+        out.append({"id": case["id"], "name": NAMES.get(case["id"], case["name"]), "years": case["years"], "older": case["mixed"][0], "newer": case["same"][0],
                     "kind": kind, "partly": case["id"] in PARTLY, "quote": quote, "url": base + page if page else None})
         print(case["id"], case["name"], "|", kind, "|", page)
     (ROOT / "results/reasons.json").write_text(json.dumps(out, indent=1))

@@ -23,12 +23,12 @@ Every number shown anywhere, with the script and output behind it. Ranges are 95
 ## Page, 26 December 2026
 | Number on the page | Script | File |
 |---|---|---|
-| IBM and RTX values, growth, filing months | `src/site_data.py` | `site/src/examples/ibm.json`, `rtx.json` |
+| IBM and Dollar Tree values, growth, filing months | `src/site_data.py` | `site/src/examples/ibm.json`, `dollar-tree.json` |
 | $18.44 billion | 73.62 less 55.18 billion, calculated in `Compare.tsx` | `site/src/examples/ibm.json` |
-| 293 of 2,139; 1,519 of 149,359; 1,328; 2 of 8,153 for 2025; 95 of 8,959 for 2023 | `src/census_unique.py` | `results/page_counts.json`, read directly by the page. This is `census.json` without 153 repeats and 59 sign mistakes |
+| 288 of 2,129; 1,436 of 149,139; 1,299; 2 of 8,148 for 2025; 90 of 8,946 for 2023 | `src/census_unique.py` | `results/page_counts.json`, read directly by the page. This is `census.json` without 153 repeats, 59 sign mistakes and 220 comparisons where one year is zero in one report or 100 times bigger in another. With a limit of 1,000 times the count is 1,458, with 20 times it is 1,395 |
 | 608,188 reported values | `src/store.py load` | rows in the `value_version` table |
-| Company search, 11,100 companies | `src/site_data.py` | `site/public/companies.json` |
-| 20 reports read, 15 with a business sold, separated or closed | `src/reasons.py`, `src/reasons_check.py` | `results/reasons.json` |
+| Company search, 11,089 companies | `src/site_data.py` | `site/public/companies.json` |
+| 20 reports searched, 15 with a business sold, separated or closed | `src/reasons.py`, `src/reasons_check.py` | `results/reasons.json` |
 
 ## Main AI test, 27 December 2026
 Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questions misread. Model gemini-3.5-flash-lite.
@@ -41,10 +41,12 @@ Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questio
 | Reader warned in 70 of 70 | same, labels by AI models | same |
 | Labellers agreed on 118 of 118 | same | same |
 | Two "cannot compare" answers read, none states a false direction | `src/direction_sheet.py score` | `results/direction.json` |
-| 116 warnings, all answered, all copied into the caution | saved answers, `src/main_test.py` | `results/main.json`, by group: 70, 30, 15 and 1 of the 40 |
+| 116 warnings, all answered, all copied into the caution | `src/warning_count.py` | `results/warnings.json`. By group: 70, 30, 15 and 1 of the 40 |
 | 22 of 70 sentences say up or down, 48 give two amounts, labellers agreed on 70 of 70. Labelled after the score | `src/sentence_sheet.py score` | `results/sentences.json` |
 | Pfizer 2018: down 22.3% and up 2.1% | `src/site_data.py` | `site/src/examples/pfizer.json` |
 | Hidden orders in the data: ignored in 3 of 3 tries | `src/hostile_test.py` | `results/hostile.json` |
 | 13,609 companies in the database | `src/store.py load` | rows in the `company` table |
-| Answer step about 1.2 seconds | `src/main_test.py score` | `results/main.json`, "answer step" |
+| Answer step: 1.2, 1.1 and 1.2 seconds, 582, 748 and 632 tokens | `src/main_test.py score` | `results/main.json`, "answer step" |
+| RTX 2020: up 24.8%, organic change -$10,438 million, merger with Raytheon | company search, and the table "Net Sales" in the RTX report for 2020 | [report](https://www.sec.gov/Archives/edgar/data/101829/000010182921000008/) |
+| 97% and 72% chance to notice, 50 answers, limit 2 | 1 - 0.9^50 - 50 x 0.1 x 0.9^49, and the same with 0.05 | `LAUNCH.md` |
 | The saved questions, answers and labels | | `results/ai_test/` |

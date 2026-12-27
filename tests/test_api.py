@@ -18,7 +18,7 @@ ASK = {"company": "IBM", "measure": "revenue", "this_year_end": "2021-12", "last
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setattr(api, "connect", lambda: nullcontext(None))
-    monkeypatch.setattr(api, "find_company", lambda db, name: {"IBM": [{"id": "1", "name": "IBM"}], "GE": [{"id": "2", "name": "GE A"}, {"id": "3", "name": "GE B"}]}.get(name, []))
+    monkeypatch.setattr(api, "find", lambda db, name: {"IBM": [{"id": "1", "name": "IBM"}], "GE": [{"id": "2", "name": "GE A"}, {"id": "3", "name": "GE B"}]}.get(name, []))
     monkeypatch.setattr(api, "year_end_in", lambda db, i, m, month: {"2021-12": "2021-12-31", "2020-12": "2020-12-31"}.get(month))
     monkeypatch.setattr(api, "read_rows", lambda *a: ROWS)
     return TestClient(api.app)

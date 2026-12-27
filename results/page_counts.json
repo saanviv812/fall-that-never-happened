@@ -1,45 +1,46 @@
 {
  "repeats left out": 153,
  "sign mistakes left out": 59,
- "companies": 11100,
+ "over 100 times apart left out": 220,
+ "companies": 11089,
  "newest": {
-  "count": 1519,
-  "of": 149359,
-  "share": 0.01017,
-  "low": 0.00954,
-  "high": 0.01077
+  "count": 1436,
+  "of": 149139,
+  "share": 0.00963,
+  "low": 0.00904,
+  "high": 0.01022
  },
  "first": {
-  "count": 1328,
-  "of": 149359,
-  "share": 0.00889,
-  "low": 0.00832,
-  "high": 0.00946
+  "count": 1299,
+  "of": 149139,
+  "share": 0.00871,
+  "low": 0.00815,
+  "high": 0.00929
  },
  "newest by year": {
   "2020": {
-   "count": 62,
-   "of": 8862
+   "count": 57,
+   "of": 8850
   },
   "2021": {
-   "count": 73,
-   "of": 8543
+   "count": 67,
+   "of": 8529
   },
   "2022": {
-   "count": 104,
-   "of": 9324
+   "count": 97,
+   "of": 9309
   },
   "2023": {
-   "count": 95,
-   "of": 8959
+   "count": 90,
+   "of": 8946
   },
   "2024": {
-   "count": 14,
-   "of": 8543
+   "count": 10,
+   "of": 8531
   },
   "2025": {
    "count": 2,
-   "of": 8153
+   "of": 8148
   },
   "2026": {
    "count": 0,
@@ -47,8 +48,8 @@
   }
  },
  "revenue trend 2014 to 2023": {
-  "of": 2139,
-  "newest": 293,
-  "first": 275
+  "of": 2129,
+  "newest": 288,
+  "first": 270
  }
 }

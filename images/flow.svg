@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="t">
-  <title id="t">A person asks how much revenue grew. The AI model finds the company and the two years. The tool looks for one annual report with both years. If it is found, code calculates the growth and the AI writes the answer. If not, the reply has the newest numbers and a warning.</title>
+  <title id="t">A person asks how much revenue grew. The AI model finds the company and the two years. The tool looks for one annual report with both years. If it is found, the AI model picks the two numbers and code calculates the growth. If not, the reader gets two numbers and no growth figure.</title>
   <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#16181c"/></marker></defs>
   <rect width="640" height="560" fill="#ffffff"/>
   <g fill="none" stroke="#16181c" stroke-width="2" marker-end="url(#arrow)"><path d="M320 84V116"/><path d="M320 178V210"/><path d="M175 272V348"/><path d="M485 272V348"/><path d="M175 410V462"/></g>
@@ -12,7 +12,7 @@
     <g font-size="20" font-weight="600" text-anchor="middle">
       <text x="320" y="61">"How much did IBM's revenue grow?"</text><text x="320" y="155">AI model finds company and years</text>
       <text x="320" y="249" fill="#ffffff">Tool looks for one report with both</text>
-      <text x="175" y="387">Code calculates growth</text><text x="485" y="387">Numbers with a warning</text><text x="175" y="501">AI writes the answer</text>
+      <text x="175" y="387">AI model picks the numbers</text><text x="485" y="387">Two numbers, no growth</text><text x="175" y="501">Code calculates growth</text>
     </g>
     <g font-size="18" fill="#4b515a"><text x="187" y="318">found</text><text x="497" y="318">not found</text></g>
   </g>

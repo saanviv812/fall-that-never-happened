@@ -18,7 +18,7 @@ CHANGE = re.compile(r"all periods|prior period|prior year|previously reported|pe
 
 
 def cases() -> list[dict]:
-    """The rule is in DECISIONS.md: largest companies whose revenue direction reverses, one year each."""
+    """The largest companies whose revenue direction reverses, one year each."""
     out = []
     for c in json.loads((ROOT / "site/public/companies.json").read_text()):
         # only pairs where last year's older number was reported before the report that shows both years

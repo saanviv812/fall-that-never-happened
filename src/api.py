@@ -8,7 +8,8 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from replies import REPLIES, growth, reply
-from store import connect, find_company, read_rows, year_end_in
+from names import find
+from store import connect, read_rows, year_end_in
 
 app = FastAPI(title="Growth from company filings", version="1.0")
 Month = Annotated[str, Query(pattern=r"^(19|20)\d\d-(0[1-9]|1[0-2])$", description="Month in which the fiscal year ended, as 2021-12")]
@@ -34,7 +35,7 @@ def read_growth(company: Annotated[str, Query(min_length=2, max_length=200)], me
     if this_year_end <= last_year_end:
         raise HTTPException(422, "this_year_end must be later than last_year_end.")
     with connect() as db:
-        found = find_company(db, company)
+        found = find(db, company)
         if not found:
             raise HTTPException(404, "No company with this name in the data.")
         if len(found) > 1:

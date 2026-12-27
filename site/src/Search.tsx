@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { Compare } from "./Compare";
+import names from "../../src/names.json";
 import { change, year } from "./format";
 import type { Company } from "./types";
 
@@ -8,8 +9,9 @@ const words = (s: string) => s.toLowerCase().replace(/&/g, " ").replace(/['’.]
 const key = (s: string) => words(s).join("");
 /** "International Business Machines Corp" is also found by "ibm" */
 const initials = (s: string) => words(s).map((w) => w[0]).join("");
-const FORMER: Record<string, string> = { facebook: "meta", google: "alphabet", raytheon: "rtx", dupont: "eidp" };
-const EXAMPLES = [["IBM", 51143], ["General Electric", 40545], ["Pfizer", 78003], ["Dollar Tree", 935703], ["AIG", 5272]] as const;
+/** Everyday names and tickers, the same list that the agent uses */
+const KNOWN = new Map(Object.entries(names).map(([name, id]) => [key(name), id]));
+const EXAMPLES = [["IBM", 51143], ["General Electric", 40545], ["Pfizer", 78003], ["Dollar Tree", 935703], ["AIG", 5272], ["RTX", 101829]] as const;
 
 export function Search({ start }: { start: Company }) {
   const [all, setAll] = useState<Company[] | "failed" | null>(null);
@@ -20,6 +22,8 @@ export function Search({ start }: { start: Company }) {
   const asked = useRef<Promise<Company[]> | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const drawing = useRef<HTMLDivElement>(null);
 
   function load(): Promise<Company[]> {
     if (!asked.current) {
@@ -33,16 +37,23 @@ export function Search({ start }: { start: Company }) {
   const found = useMemo(() => {
     const typed = key(text);
     if (typed.length < 2 || !Array.isArray(all)) return [];
-    const starts = all.filter((c) => key(c.name).startsWith(typed) || initials(c.name).startsWith(typed) || (FORMER[typed] && key(c.name).startsWith(FORMER[typed])));
-    return [...starts, ...all.filter((c) => !starts.includes(c) && key(c.name).includes(typed))].slice(0, 6);
+    const starts = all.filter((c) => key(c.name).startsWith(typed) || initials(c.name).startsWith(typed));
+    const known = all.filter((c) => c.id === KNOWN.get(typed));
+    return [...new Set([...known, ...starts, ...all.filter((c) => !starts.includes(c) && key(c.name).includes(typed))])].slice(0, 6);
   }, [text, all]);
 
   function choose(c: Company) {
     setCompany(c); setAt(0); setText("");
     title.current?.focus();
+    title.current?.scrollIntoView({ block: "nearest" });
   }
   const example = (id: number) => load().then((every) => { const c = every.find((x) => x.id === id); if (c) choose(c); }, () => undefined);
   const move = (from: Element | null, step: 1 | -1) => ((step === 1 ? from?.nextElementSibling : from?.previousElementSibling)?.querySelector("button"))?.focus();
+  function pick(i: number) {
+    setAt(i);
+    // on a phone the drawing is below the list, so it is brought into view
+    if (window.matchMedia("(max-width: 860px)").matches) requestAnimationFrame(() => drawing.current?.scrollIntoView({ block: "start" }));
+  }
   const item = company.reversed[at];
   const times = company.checked === 1 ? "yearly comparison" : "yearly comparisons";
 
@@ -50,8 +61,9 @@ export function Search({ start }: { start: Company }) {
     <div className="search">
       <div className="finder">
         <label htmlFor="company">Company name</label>
-        <input id="company" type="search" autoComplete="off" value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value); }}
+        <input id="company" ref={input} type="search" autoComplete="off" value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value); }}
           onKeyDown={(e) => {
+            if (e.key === "Escape") setText("");
             if (e.key === "Enter" && found[0]) choose(found[0]);
             if (e.key === "ArrowDown") { e.preventDefault(); list.current?.querySelector("button")?.focus(); }
           }} />
@@ -62,8 +74,12 @@ export function Search({ start }: { start: Company }) {
         </div>
         {found.length > 0 && (
           <ul className="results" ref={list} onKeyDown={(e) => {
+            if (e.key === "Escape") { setText(""); input.current?.focus(); }
             if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-            e.preventDefault(); move((e.target as Element).closest("li"), e.key === "ArrowDown" ? 1 : -1);
+            e.preventDefault();
+            const row = (e.target as Element).closest("li");
+            if (e.key === "ArrowUp" && !row?.previousElementSibling) input.current?.focus();
+            else move(row, e.key === "ArrowDown" ? 1 : -1);
           }}>
             {found.map((c) => (
               <li key={c.id}><button onClick={() => choose(c)}>
@@ -85,13 +101,13 @@ export function Search({ start }: { start: Company }) {
             <p className="head"><span>Year and measure</span><span>Inside one report</span></p>
             <ul className="years">
               {company.reversed.map((r, i) => (
-                <li key={i}><button aria-pressed={i === at} onClick={() => setAt(i)}><span>{year(r.years[1])}, {r.measure}</span><span>{change(r.same)}</span></button></li>
+                <li key={i}><button aria-pressed={i === at} onClick={() => pick(i)}><span>{year(r.years[1])}, {r.measure}</span><span>{change(r.same)}</span></button></li>
               ))}
             </ul>
           </>
         )}
       </div>
-      {item && <Compare key={`${company.id}-${at}`} company={company.id} name={company.name} item={item} one={one} onSwitch={setOne} />}
+      <div ref={drawing}>{item && <Compare key={`${company.id}-${at}`} company={company.id} name={company.name} item={item} one={one} onSwitch={setOne} />}</div>
     </div>
   );
 }

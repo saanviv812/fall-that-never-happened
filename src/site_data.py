@@ -1,6 +1,6 @@
 """Small files for the page: every company, and each comparison whose direction reverses when reports are mixed.
 Run after census.py: .venv/Scripts/python src/site_data.py
-Out: site/public/companies.json, site/src/examples/ibm.json, rtx.json and pfizer.json, the examples on the page"""
+Out: site/public/companies.json, site/src/examples/ibm.json, dollar-tree.json and pfizer.json, the examples on the page"""
 import json
 import re
 
@@ -8,7 +8,7 @@ import duckdb
 import pandas as pd
 
 from census import MEASURES, ROOT, SQL
-from census_unique import one_report_once, sign_mistake
+from census_unique import far_apart, one_report_once, sign_mistake
 from store import company_name
 
 UPPER = {"IBM", "USA", "US", "UPS", "AES", "AMC", "AON", "II", "III", "IV", "LLC", "LP", "PLC", "NV", "SA", "AG", "ADT", "HCA", "AIG", "EOG", "ITT", "IAC"}
@@ -66,7 +66,7 @@ def main() -> None:
         JOIN f c ON c.accn = p.latest_accn JOIN f d ON d.accn = n.latest_accn JOIN f e ON e.accn = s.fair_accn
         ORDER BY s.company, s.year_end DESC, s.measure""").df()
     rows = one_report_once(rows)
-    rows = rows[~sign_mistake(rows)]
+    rows = rows[~sign_mistake(rows) & ~far_apart(rows)]
     companies: dict[str, dict] = {}
     for row in rows.itertuples():  # newest year first within each company
         c = companies.setdefault(row.company, {"id": int(row.company[3:13]), "name": NAMES.get(int(row.company[3:13])) or tidy(company_name(row.company)), "size": 0.0, "checked": 0, "reversed": []})
@@ -80,7 +80,7 @@ def main() -> None:
     public.mkdir(parents=True, exist_ok=True)
     (public / "companies.json").write_text(json.dumps(out, separators=(",", ":")))
     (ROOT / "site/src/examples").mkdir(parents=True, exist_ok=True)
-    for file, number in (("ibm", 51143), ("rtx", 101829), ("pfizer", 78003)):
+    for file, number in (("ibm", 51143), ("dollar-tree", 935703), ("pfizer", 78003)):
         one = next(c for c in out if c["id"] == number)
         (ROOT / f"site/src/examples/{file}.json").write_text(json.dumps(one, indent=1))
     print(len(rows), "comparisons,", len(out), "companies,", sum(len(c["reversed"]) for c in out), "reversed by at least one rule")

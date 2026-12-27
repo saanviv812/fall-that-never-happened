@@ -4,7 +4,7 @@ import reasons from "../../results/reasons.json";
 import { AiTest } from "./AiTest";
 import { Compare } from "./Compare";
 import ibm from "./examples/ibm.json";
-import rtx from "./examples/rtx.json";
+import dollarTree from "./examples/dollar-tree.json";
 import { Search } from "./Search";
 import type { Company } from "./types";
 
@@ -33,33 +33,38 @@ export function App() {
   return (
     <main>
       <section className="first">
-        <div>
+        <div className="intro">
           <h1>The fall that never happened</h1>
-          <p>IBM separated its Kyndryl business in 2021. Its 2021 report then showed 2020 again, without Kyndryl.</p>
-          <p>If an AI agent compares 2021 with the older 2020 number, revenue seems to fall. The business that IBM kept grew 3.9%. IBM as a whole is smaller, and both 2020 numbers were correct when they were filed.</p>
+          <p>IBM separated its Kyndryl business in 2021. If two of its reports are mixed, growth becomes a fall.</p>
         </div>
         <Compare company={IBM.id} name={IBM.name} item={IBM.reversed[0]} part="Kyndryl" one={one} onSwitch={setOne} />
+        <div className="more">
+          <p>The 2021 report showed 2020 again, without Kyndryl. The business that IBM kept grew 3.9%. IBM as a whole is smaller, and both 2020 numbers were correct when they were filed.</p>
+          <p>I built an AI agent that takes both years from one report. I also counted how often mixing goes wrong, and tested if a warning stops an AI model.</p>
+        </div>
       </section>
 
       <section>
         <h2>Mixing reports gives {trend.newest} of {n(trend.of)} companies a wrong direction in ten years of revenue</h2>
         <Companies />
-        <p>Each square is one company with at least nine yearly comparisons from 2014 to 2023. I took the newest number reported for each year. In the marked companies, at least one year then goes up when a single report says down, or the other way round. The companies did not report anything wrongly.</p>
+        <p>Each square is one company with at least nine yearly comparisons from 2014 to 2023. I took the newest number reported for each year. In the marked companies, at least one year then goes up when a single report says down, or the other way round. A changed number is usually normal accounting, not a mistake.</p>
         <p>For one pair of years the rate is about 1%: {n(counts.newest.count)} of {n(counts.newest.of)}, for revenue, operating income and net income together. Using the first reported numbers, as in the IBM example, gives {n(counts.first.count)}.</p>
         <p>The newest numbers are almost always safe for the latest year, with {recent["2025"].count} wrong of {n(recent["2025"].of)} for 2025. Older years have had more time to change: {recent["2023"].count} of {n(recent["2023"].of)} for 2023.</p>
+        <p>This happens when a new report shows only some of the old years again. Pfizer separated its Upjohn business in 2020. The new report left Upjohn out of 2018, but 2017 was too old to be in it. So the newest 2018 number has no Upjohn, and the newest 2017 number still has it.</p>
       </section>
 
       <AiTest />
 
       <section>
         <h2>Why last year's number changes</h2>
-        <p>I read the reports of {reasons.length} large companies where mixing two reports reverses the direction of revenue. In {sold} of them, the company had sold, separated or closed a business, and its new report left it out of last year too.</p>
-        <p>In four others, a business was added back or merged in, or an accounting rule changed. One report did not give a reason. The company's own sentence is shown under its drawing below.</p>
+        <p>I looked for the reason in the reports of {reasons.length} large companies where mixing two reports reverses the direction of revenue. A script found the possible sentences, one AI model chose the sentence, and another checked it against the numbers. In {sold} of them, the company had sold, separated or closed a business, and its new report left it out of last year too.</p>
+        <p>In four others, a business was added back or merged in, or an accounting rule changed. One report did not give a reason. For these companies, "Both years from one report" below also shows the company's own sentence.</p>
+        <p>One report removes a business that was sold, but not the effect of one that was bought. RTX is up 24.8% for 2020 inside one report, because it merged with Raytheon. The same report says that without such changes, sales fell by $10.4 billion.</p>
       </section>
 
       <section>
         <h2>Check a company</h2>
-        <Search start={rtx as unknown as Company} />
+        <Search start={dollarTree as unknown as Company} />
       </section>
 
       <section className="how">
@@ -67,9 +72,10 @@ export function App() {
         <ol>
           <li><b>The AI model</b> reads the question and finds the company, the measure and the two years.</li>
           <li><b>The tool</b> looks in a database of 608,188 reported values for one annual report that has both years.</li>
-          <li><b>Code</b> calculates the growth. The AI model never does the arithmetic.</li>
-          <li><b>The answer</b> names the report. If no single report has both years, the tool says that the two numbers may not be comparable.</li>
+          <li><b>The AI model</b> picks the two numbers. It does not calculate.</li>
+          <li><b>Code</b> checks that both numbers are in one report, calculates the growth and names the report. If no report has both years, the reader gets the two numbers and no growth figure.</li>
         </ol>
+        <p>The check for one report was added after the AI test above, so it is not part of that result.</p>
         <p>Built with Python, Postgres, Docker, LangGraph, an MCP tool server, FastAPI, Gemini, React and TypeScript.</p>
       </section>
 

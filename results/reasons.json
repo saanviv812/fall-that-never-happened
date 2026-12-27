@@ -15,7 +15,7 @@
  },
  {
   "id": 200406,
-  "name": "Johnson Johnson",
+  "name": "Johnson & Johnson",
   "years": [
    "2023-01-01",
    "2023-12-31"
@@ -29,7 +29,7 @@
  },
  {
   "id": 70858,
-  "name": "BofA Finance LLC",
+  "name": "Bank of America Corp",
   "years": [
    "2018-12-31",
    "2019-12-31"
@@ -43,7 +43,7 @@
  },
  {
   "id": 80424,
-  "name": "The Procter Gamble Company",
+  "name": "Procter & Gamble Co",
   "years": [
    "2013-06-30",
    "2014-06-30"

@@ -7,7 +7,10 @@ export function money(value: number): string {
 
 /** Up 3.9% / Down 22.1% */
 export function change([last, now]: [number, number]): string {
+  if (last > 0 && now < 0) return "From profit to loss";
   const growth = (now / last - 1) * 100;
+  if (growth === 0) return "No change";
+  if (Math.abs(growth) < 0.05) return `${growth < 0 ? "Down" : "Up"} less than 0.1%`;
   return `${growth < 0 ? "Down" : "Up"} ${Math.abs(growth).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
 }
 
