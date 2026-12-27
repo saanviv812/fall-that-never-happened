@@ -1,0 +1,282 @@
+[
+ {
+  "id": 1618921,
+  "name": "Walgreens Boots Alliance Inc",
+  "years": [
+   "2020-08-31",
+   "2021-08-31"
+  ],
+  "older": 139537000000.0,
+  "newer": 121982000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "In fiscal 2021, the Company completed the Alliance Healthcare Sale, pursuant to which the Disposal Group is reported as discontinued operations for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1618921/000161892121000085/wba-20210831.htm"
+ },
+ {
+  "id": 200406,
+  "name": "Johnson Johnson",
+  "years": [
+   "2023-01-01",
+   "2023-12-31"
+  ],
+  "older": 94943000000.0,
+  "newer": 79990000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "The historical results of the Consumer Health business (which previously represented the Consumer Health business segment) are reflected as discontinued operations in the Company\u2019s Consolidated Financial Statements through the date of the exchange offer",
+  "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040624000013/jnj-20231231.htm"
+ },
+ {
+  "id": 70858,
+  "name": "BofA Finance LLC",
+  "years": [
+   "2018-12-31",
+   "2019-12-31"
+  ],
+  "older": 91247000000.0,
+  "newer": 91020000000.0,
+  "kind": null,
+  "partly": false,
+  "quote": null,
+  "url": null
+ },
+ {
+  "id": 80424,
+  "name": "The Procter Gamble Company",
+  "years": [
+   "2013-06-30",
+   "2014-06-30"
+  ],
+  "older": 84167000000.0,
+  "newer": 82581000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "the results of our Pet Care business are presented as discontinued operations and, as such, have been excluded from continuing operations and from segment results for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/80424/000008042414000057/fy201410kannualreport.htm"
+ },
+ {
+  "id": 101829,
+  "name": "RTX Corporation",
+  "years": [
+   "2019-12-31",
+   "2020-12-31"
+  ],
+  "older": 77046000000.0,
+  "newer": 45349000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "The historical results of Carrier and Otis are presented as discontinued operations and, as such, have been excluded from both continuing operations and segment results for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/101829/000010182921000008/rtx-20201231.htm"
+ },
+ {
+  "id": 51143,
+  "name": "International Business Machines Corp",
+  "years": [
+   "2020-12-31",
+   "2021-12-31"
+  ],
+  "older": 73620000000.0,
+  "newer": 55179000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "Accordingly, the historical results of Kyndryl are presented as discontinued operations and, as such, have been excluded from continuing operations and segment results for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/51143/000155837022001584/ibm-20211231xex13.htm"
+ },
+ {
+  "id": 40545,
+  "name": "General Electric Co",
+  "years": [
+   "2023-12-31",
+   "2024-12-31"
+  ],
+  "older": 67954000000.0,
+  "newer": 35348000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "In connection with the GE Vernova separation, the historical results of GE Vernova and certain assets and liabilities included in the separation are reported in GE Aerospace consolidated financial statements as discontinued operations.",
+  "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm"
+ },
+ {
+  "id": 5272,
+  "name": "American International Group Inc",
+  "years": [
+   "2012-12-31",
+   "2013-12-31"
+  ],
+  "older": 65656000000.0,
+  "newer": 71021000000.0,
+  "kind": "a business was added back",
+  "partly": true,
+  "quote": "ILFC operating results, which were previously presented as discontinued operations, have been reclassified as continuing operations in all periods.",
+  "url": "https://www.sec.gov/Archives/edgar/data/5272/000104746914001096/a2218248z10-k.htm"
+ },
+ {
+  "id": 1099219,
+  "name": "MetLife Inc",
+  "years": [
+   "2016-12-31",
+   "2017-12-31"
+  ],
+  "older": 63476000000.0,
+  "newer": 60787000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "The results of Brighthouse are reflected in the Company\u2019s consolidated financial statements as discontinued operations",
+  "url": "https://www.sec.gov/Archives/edgar/data/1099219/000093783418000005/met-20171231x10k.htm"
+ },
+ {
+  "id": 78003,
+  "name": "Pfizer Inc",
+  "years": [
+   "2019-12-31",
+   "2020-12-31"
+  ],
+  "older": 51750000000.0,
+  "newer": 41172000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "Beginning in the fourth quarter of 2020, the financial results of the Upjohn Business and the Mylan-Japan collaboration are reflected as discontinued operations for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800321000038/pfe-20201231.htm"
+ },
+ {
+  "id": 40554,
+  "name": "General Electric Capital Corp",
+  "years": [
+   "2011-12-31",
+   "2012-12-31"
+  ],
+  "older": 45730000000.0,
+  "newer": 49068000000.0,
+  "kind": "a related company was merged in",
+  "partly": false,
+  "quote": "GECC\u2019s continuing operations now include the run-off insurance operations previously held and managed in our former parent, GECS, and which are reported in corporate items and eliminations.",
+  "url": "https://www.sec.gov/Archives/edgar/data/40554/000004054513000037/gecc10k123112.htm"
+ },
+ {
+  "id": 773840,
+  "name": "Honeywell International Inc",
+  "years": [
+   "2024-12-31",
+   "2025-12-31"
+  ],
+  "older": 38498000000.0,
+  "newer": 34717000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "Results of operations, financial position, and cash flows for the Advanced Materials business are reported as discontinued operations for all periods presented",
+  "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000013/hon-20251231.htm"
+ },
+ {
+  "id": 4447,
+  "name": "Hess Corporation",
+  "years": [
+   "2012-12-31",
+   "2013-12-31"
+  ],
+  "older": 38373000000.0,
+  "newer": 24086000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "As a result of the Corporation\u2019s divestiture of its energy marketing business and terminals network and its cessation of refining at the Port Reading facility, the results of operations for these businesses have been reported as discontinued operations in the Statement of Consolidated Income for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/4447/000119312514077565/d652042d10k.htm"
+ },
+ {
+  "id": 30554,
+  "name": "Eidp Inc",
+  "years": [
+   "2011-12-31",
+   "2012-12-31"
+  ],
+  "older": 37961000000.0,
+  "newer": 33681000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "the results of Performance Coatings are presented as discontinued operations and, as such, have been excluded from continuing operations and segment results for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/30554/000003055413000006/dd-12312012x10k.htm"
+ },
+ {
+  "id": 1109357,
+  "name": "Exelon Corporation",
+  "years": [
+   "2021-12-31",
+   "2022-12-31"
+  ],
+  "older": 36347000000.0,
+  "newer": 17938000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "The separation of Constellation Energy Corporation, including Generation and its subsidiaries, meets the criteria for discontinued operations and as such, Generation's results of operations are presented as discontinued operations and have been excluded from Exelon's continuing operations for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1109357/000110935723000018/exc-20221231.htm"
+ },
+ {
+  "id": 1308161,
+  "name": "Twenty First Century Fox Inc",
+  "years": [
+   "2012-06-30",
+   "2013-06-30"
+  ],
+  "older": 33706000000.0,
+  "newer": 25051000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "News Corp has been classified as discontinued operations for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1308161/000119312513338522/d578800d10k.htm"
+ },
+ {
+  "id": 40533,
+  "name": "General Dynamics Corporation",
+  "years": [
+   "2016-12-31",
+   "2017-12-31"
+  ],
+  "older": 31353000000.0,
+  "newer": 30561000000.0,
+  "kind": "a new accounting rule",
+  "partly": false,
+  "quote": "We adopted ASC Topic 606 on January 1, 2017, using the retrospective method.",
+  "url": "https://www.sec.gov/Archives/edgar/data/40533/000004053318000008/gd-2017123110k.htm"
+ },
+ {
+  "id": 935703,
+  "name": "Dollar Tree Inc",
+  "years": [
+   "2024-02-03",
+   "2025-02-01"
+  ],
+  "older": 30581600000.0,
+  "newer": 16770300000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "Accordingly, the results of operations of the Family Dollar business are reported as discontinued operations in the accompanying Consolidated Statements of Operations for all periods presented",
+  "url": "https://www.sec.gov/Archives/edgar/data/935703/000093570325000015/dltr-20250201.htm"
+ },
+ {
+  "id": 1019849,
+  "name": "Penske Automotive Group Inc",
+  "years": [
+   "2024-12-31",
+   "2025-12-31"
+  ],
+  "older": 30455200000.0,
+  "newer": 31864800000.0,
+  "kind": "a related company was merged in",
+  "partly": false,
+  "quote": "Accordingly, our consolidated financial statements and related notes have been retrospectively recast for all historical comparative periods presented to include the operations of PMG as if the entities had been combined since the beginning of the earliest period presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1019849/000162828026012830/pag-20251231.htm"
+ },
+ {
+  "id": 1105705,
+  "name": "Time Warner Inc",
+  "years": [
+   "2013-12-31",
+   "2014-12-31"
+  ],
+  "older": 29795000000.0,
+  "newer": 26461000000.0,
+  "kind": "a business was sold, separated or closed",
+  "partly": false,
+  "quote": "This recast reflects the financial position and results of operations of the Company\u2019s former Time Inc. segment as discontinued operations for all periods presented.",
+  "url": "https://www.sec.gov/Archives/edgar/data/1105705/000119312515064862/d862821d10k.htm"
+ }
+]

@@ -2,6 +2,7 @@ import census from "../../results/census.json";
 import { Compare } from "./Compare";
 import ibm from "./examples/ibm.json";
 import rtx from "./examples/rtx.json";
+import reasons from "../../results/reasons.json";
 import { Search } from "./Search";
 import type { Company } from "./types";
 
@@ -9,6 +10,7 @@ const IBM = { ...(ibm as unknown as Company), name: "IBM" };
 const n = (v: number) => v.toLocaleString("en-US");
 const all = census.rules.all;
 const trend = census["companies with a false direction in a revenue trend"]["2014 to 2023"];
+const sold = reasons.filter((r) => r.kind?.includes("sold")).length;
 const wrong = all["latest wrong_direction"];
 
 /** One small column for each company */
@@ -31,7 +33,7 @@ export function App() {
       <section className="first">
         <div>
           <h1>The fall that never happened</h1>
-          <p>IBM reported its 2020 revenue twice, and the second number is smaller. An AI agent that uses the first one says revenue fell in 2021. Inside IBM's 2021 report, which has both years, revenue grew.</p>
+          <p>IBM reported its 2020 revenue twice. The second number is smaller, because by then IBM had separated its Kyndryl business. An AI agent that uses the first number says revenue fell in 2021. Inside IBM's 2021 report, which has both years, revenue grew.</p>
         </div>
         <Compare company={IBM.id} name={IBM.name} item={IBM.reversed[0]} />
       </section>
@@ -41,6 +43,12 @@ export function App() {
         <Companies />
         <p>Each square is one company with at least nine yearly comparisons in that time. For each year, 2014 to 2023, I took the newest number the company had reported. In the marked companies, at least one year then goes up when the company's own report says down, or the other way round.</p>
         <p>Counting each pair of years separately, for revenue, operating income and net income together, the direction is wrong in {n(wrong.count)} of {n(wrong.of)} cases, or {(wrong.share * 100).toFixed(1)}%. Taking the first reported number has the same problem, in {n(all["first wrong_direction"].count)} of them.</p>
+      </section>
+
+      <section>
+        <h2>Why last year's number changes</h2>
+        <p>I read the reports of {reasons.length} large companies where mixing two reports reverses the direction of revenue. In {sold} of them, the company had sold, separated or closed a business, and took it out of last year's number too.</p>
+        <p>In four others, a business was added back or merged in, or an accounting rule changed. One report did not give a reason. The company's own sentence is shown under its drawing below.</p>
       </section>
 
       <section>

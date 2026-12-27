@@ -28,3 +28,4 @@ Every number shown anywhere, with the script and output behind it. Ranges are 95
 | 293 of 2,143; 1,555 of 149,571; 1,329 | `src/census.py` | `results/census.json`, read directly by the page |
 | 608,188 reported values | `src/store.py load` | rows in the `value_version` table |
 | Company search, 11,111 companies | `src/site_data.py` | `site/public/companies.json` |
+| 20 reports read, 15 with a business sold, separated or closed | `src/reasons.py`, `src/reasons_check.py` | `results/reasons.json` |

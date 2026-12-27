@@ -1,4 +1,5 @@
 import { useState } from "react";
+import reasons from "../../results/reasons.json";
 import { change, money, month, report, year } from "./format";
 import type { Reversal } from "./types";
 
@@ -14,6 +15,7 @@ export function Compare({ company, name, item }: { company: number; name: string
   const pct = (v: number) => ((v - low) / (top - low)) * 100;
   const box = (a: number, b: number) => ({ bottom: `${pct(Math.min(a, b))}%`, height: `${pct(Math.max(a, b)) - pct(Math.min(a, b))}%` });
   const line = (v: [number, number]) => ({ x1: 0, y1: 100 - pct(v[0]), x2: 100, y2: 100 - pct(v[1]) });
+  const why = reasons.find((r) => r.quote && r.id === company && item.measure === "revenue" && r.years[1] === item.years[1]);
   const gap = item.same[0] - item.mixed[0];
 
   return (
@@ -58,6 +60,12 @@ export function Compare({ company, name, item }: { company: number; name: string
           ? `The report filed in ${month(item.sameFiled)} has both years${gap ? `, and shows ${year(item.years[0])} as ${money(item.same[0])}` : ""}.`
           : "The two numbers come from different reports."}
       </figcaption>
+      {one && why?.quote && (
+        <blockquote cite={why.url}>
+          <p>“{why.quote}”</p>
+          <p><a href={why.url}>{why.partly ? "The main reason" : "The reason"} {year(item.years[0])} changed, from this report</a></p>
+        </blockquote>
+      )}
     </figure>
   );
 }

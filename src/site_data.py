@@ -12,6 +12,9 @@ from store import company_name
 
 UPPER = {"IBM", "USA", "US", "UPS", "AES", "AMC", "AON", "II", "III", "IV", "LLC", "LP", "PLC", "NV", "SA", "AG", "ADT", "HCA", "AIG", "EOG", "ITT", "IAC"}
 
+# the data copy drops "&", and gives one report the name of a smaller company that signed it too
+NAMES = {70858: "Bank of America Corp", 732717: "AT&T Inc", 200406: "Johnson & Johnson", 19617: "JPMorgan Chase & Co", 80424: "Procter & Gamble Co"}
+
 
 def tidy(name: str) -> str:
     """APPLE HOSPITALITY REIT INC -> Apple Hospitality Reit Inc. Names already in mixed case stay as filed."""
@@ -61,7 +64,7 @@ def main() -> None:
     rows = rows.drop_duplicates(["fair_accn", "measure", "year_end", "fair_now", "fair_prior"])
     companies: dict[str, dict] = {}
     for row in rows.itertuples():  # newest year first within each company
-        c = companies.setdefault(row.company, {"id": int(row.company[3:13]), "name": tidy(company_name(row.company)), "size": 0.0, "checked": 0, "reversed": []})
+        c = companies.setdefault(row.company, {"id": int(row.company[3:13]), "name": NAMES.get(int(row.company[3:13])) or tidy(company_name(row.company)), "size": 0.0, "checked": 0, "reversed": []})
         if row.measure == "revenue" and not c["size"]:
             c["size"] = row.fair_now
         c["checked"] += not row.fair_disagree

@@ -13,7 +13,7 @@ a { color: inherit; text-underline-offset: 3px; }
 button, input { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-.first { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: center; padding: var(--s4) 0 var(--s5); min-height: min(100vh, 860px); }
+.first { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s5); align-items: start; padding: var(--s5) 0; min-height: min(100vh, 860px); }
 .first h1 + p { margin-top: var(--s3); color: var(--ink-2); font-size: 1.12rem; }
 
 /* the two columns */
@@ -43,6 +43,9 @@ button, input { font: inherit; color: inherit; }
 .labels b { font-size: 1.35rem; line-height: 1.25; }
 .labels a { font-size: 0.94rem; color: var(--ink-2); padding: 4px 0; }
 figcaption { margin-top: var(--s2); min-height: 3.1em; max-width: 54ch; }
+
+blockquote { margin: var(--s2) 0 0; padding-top: var(--s2); border-top: 1px solid var(--line); }
+blockquote p + p { margin-top: var(--s1); font-size: 0.94rem; color: var(--ink-2); }
 
 .companies { display: block; width: 100%; margin: var(--s4) 0; fill: #c3c8cf; }
 .companies .hit { fill: var(--mixed); }
