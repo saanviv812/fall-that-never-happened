@@ -13,16 +13,27 @@ const inside = (name: string, amounts: (string | undefined)[], color: string) =>
   return <text x={x} fill={color} fontSize={narrow ? 14 : 16}><tspan x={x} y={middle - 5} fontWeight={600}>{name}</tspan><tspan x={x} y={middle + 17}>{amount}</tspan></text>;
 };
 
-/** What is inside each year's number. The two IBM parts can be compared, the two full bars cannot. */
-export function Parts({ item }: { item: Reversal }) {
+/** The year and its total, written above the bar */
+const above = (totals: string[]) => (p: LabelProps) => {
+  const i = p.index ?? 0;
+  return <text x={Number(p.x)} y={Number(p.y) - 12} fill="var(--ink)" fontSize={17}><tspan fontWeight={600}>{["2020", "2021"][i]}</tspan><tspan dx={10}>{totals[i]}</tspan></text>;
+};
+
+/** What is inside each year's number. When the part that left is taken out, only its outline stays. */
+export function Parts({ item, out }: { item: Reversal; out: boolean }) {
   const [before, now] = item.same, left = item.mixed[0] - before;
   const rows = [{ year: "2020", ibm: before, left }, { year: "2021", ibm: now, left: undefined }];
   return (
-    <BarChart responsive data={rows} layout="vertical" className="chart" style={{ height: 232 }} margin={{ top: 0, right: 0, bottom: 0, left: 0 }} barCategoryGap={12}>
+    <BarChart responsive accessibilityLayer={false} data={rows} layout="vertical" className="chart" style={{ height: 244 }} margin={{ top: 34, right: 1, bottom: 0, left: 0 }} barCategoryGap={0}>
       <XAxis type="number" hide domain={[0, item.mixed[0]]} />
-      <YAxis type="category" dataKey="year" axisLine={false} tickLine={false} width={52} tick={{ fill: "var(--ink)", fontSize: 17, fontWeight: 600 }} />
-      <Bar dataKey="ibm" stackId="a" fill="var(--ibm)" radius={8}><LabelList content={inside("IBM", [short(before), short(now)], "#fff")} /></Bar>
-      <Bar dataKey="left" stackId="a" fill="var(--sold)" radius={[0, 8, 8, 0]}><LabelList content={inside("Kyndryl", [short(left), undefined], "var(--ink)")} /></Bar>
+      <YAxis type="category" dataKey="year" hide />
+      <Bar dataKey="ibm" stackId="a" fill="var(--ibm)" barSize={60} radius={8} isAnimationActive={false}>
+        <LabelList content={inside("IBM", [short(before), short(now)], "#fff")} />
+        <LabelList content={above([money(out ? before : item.mixed[0]), money(now)])} />
+      </Bar>
+      <Bar dataKey="left" stackId="a" barSize={60} radius={8} isAnimationActive={false} fill={out ? "transparent" : "var(--sold)"} stroke={out ? "var(--ink-3)" : "none"} strokeDasharray="5 5">
+        <LabelList content={inside("Kyndryl", [out ? "taken out" : short(left), undefined], "var(--ink)")} />
+      </Bar>
     </BarChart>
   );
 }

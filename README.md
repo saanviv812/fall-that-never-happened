@@ -89,7 +89,16 @@ There is also a small web service for other programs, without any AI. It was slo
 
 ## Run it
 
-You need Python 3.12. The tests need nothing else:
+The easiest way needs only Python 3.12. It reads one company straight from the SEC, so there is no big download, no database and no AI key. The SEC asks for a contact email with each request, so copy `.env.example` to `.env` and put yours in `SEC_CONTACT`.
+
+```
+pip install httpx==0.29.0
+python src/direct.py IBM 2021
+```
+
+It prints the growth, the report that has both years, and the number from another report that should not be mixed with it. For 40 random companies, it gave the same result as my database for all 40. To give this tool to an AI assistant, also install `mcp==2.4.1` and use the command `python src/direct.py --server`. MCP is a common way to connect tools to an AI.
+
+To run the tests:
 
 ```
 pip install -r requirements.lock.txt
@@ -98,7 +107,7 @@ python -m pytest
 
 To see the page on your computer, run `npm ci` and `npm run dev` in the `site` folder. It has four saved answers from the agent, two of them stopped with the reason, and a search for 11,089 companies.
 
-To ask the agent a question, you also need Docker, the data (about 2 GB of free disk space) and a free Gemini key. Copy `.env.example` to `.env`, choose two database passwords and add the key.
+To ask my AI agent a question in your own words, you also need Docker, the data (about 2 GB of free disk space) and a free Gemini key. Copy `.env.example` to `.env`, choose two database passwords and add the key.
 
 ```
 bash src/get_data.sh                  # public copy of the SEC data, 1.5 GB
@@ -127,7 +136,7 @@ python src/sentence_sheet.py score    # which sentences say up or down
 python src/v2/compare.py score        # first version against second
 ```
 
-`python src/ask.py --server` runs the data tool alone, for any assistant that speaks MCP, a common way to connect tools to an AI. `uvicorn api:app --app-dir src` starts the web service, and `python src/load_test.py after` measures it.
+`python src/ask.py --server` runs the data tool alone, over MCP. `uvicorn api:app --app-dir src` starts the web service, and `python src/load_test.py after` measures it.
 
 </details>
 

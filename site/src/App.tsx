@@ -2,7 +2,7 @@ import counts from "../../results/page_counts.json";
 import reasons from "../../results/reasons.json";
 import { Agent } from "./Agent";
 import { AiTest } from "./AiTest";
-import { Near, Parts } from "./Near";
+import { TakeOut } from "./TakeOut";
 import { change } from "./format";
 import ibm from "./examples/ibm.json";
 import dollarTree from "./examples/dollar-tree.json";
@@ -51,12 +51,8 @@ export function App() {
 
         <section className="tile grey" id="why">
           <h2>Why was the first answer wrong?</h2>
-          <p className="lead">In 2021, IBM split off a business called Kyndryl. The first 2020 number, $73.62 billion, includes it. The 2021 number, $57.35 billion, does not.</p>
-          <figure>
-            <Near height={232}><Parts item={item} /></Near>
-            <figcaption className="hidden">2020: IBM $55.18 billion and Kyndryl's part $18.44 billion, $73.62 billion together. 2021: IBM $57.35 billion.</figcaption>
-          </figure>
-          <p className="body">The total got smaller because Kyndryl left. The business that IBM kept did not shrink. It grew from $55.18 billion to $57.35 billion.</p>
+          <p className="lead">In 2021, IBM split off a business called Kyndryl. The first 2020 number still has Kyndryl in it. Take it out and see.</p>
+          <TakeOut item={item} />
         </section>
 
         <section className="tile">

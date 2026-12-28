@@ -73,3 +73,4 @@ Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questio
 | 467 cases where two reports disagree, left out | same | same |
 | 87,367 of 248,638 possible comparisons left out for a loss or zero | `src/census.py` | `results/census.json`, "left out" |
 | 1 good question refused, 1 wrong year, 1 trick question | read from the answers | `results/v2_answers.jsonl`, questions 38, 31 and 66 |
+| Same result as the database for 40 of 40 random companies, revenue, years ended in 2023 | `src/direct_check.py` | `results/direct_check.json`. The small tool in `src/direct.py` read the SEC on 28 December 2026 |

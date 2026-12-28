@@ -24,7 +24,7 @@
 ## Why each picture
 | Data | Picture | Reason |
 |---|---|---|
-| A total with a part that left | Stacked bars, IBM on the left | The kept part starts at the same line in both years, so its growth is visible |
+| A total with a part that left | Stacked bars, IBM on the left | The kept part starts at the same line in both years. The reader takes the other part out with one button, and the answer changes from down 22.1% to up 3.9% |
 | Exact printed numbers | Two reports as paper | The point is where each number is printed |
 | 14 in 100 | 100 squares | A share is easier to see as a count |
 | 70, 1 and 0 wrong of 70 | Bars on a full track | The track shows all 70 questions |

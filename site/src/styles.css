@@ -35,6 +35,14 @@ figure { margin-top: 32px; }
 .recharts-surface:focus { outline: none; }
 .tip { padding: 8px 14px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 14px; }
 
+/* take Kyndryl out */
+.takeout { max-width: 720px !important; margin-top: 40px; text-align: center; }
+.verdict { margin-top: 28px; }
+.verdict b { margin-right: 10px; font-size: 40px; line-height: 1.1; font-weight: 600; letter-spacing: -1.2px; }
+.verdict p { text-wrap: balance; }
+.verdict em { white-space: nowrap; }
+.action { min-height: 48px; margin-top: 20px; padding: 11px 24px; border: 0; border-radius: 9999px; background: var(--action); color: #fff; }
+
 /* the question and two answers */
 .wrong em, p.wrong { color: var(--wrong); }
 .right em, p.right { color: var(--right); }
@@ -158,6 +166,7 @@ footer .by { font-size: 21px; font-weight: 600; color: var(--ink); }
   .nav b { font-size: 15px; }
   .nav .pill { padding: 7px 12px; white-space: nowrap; }
   figure { margin-top: 16px; }
+  .verdict b { font-size: 32px; }
   .answers { gap: 14px; }
   .answers h4 { min-height: 2.9em; font-size: 15px; }
   .talk { margin-top: 28px; }

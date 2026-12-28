@@ -1,0 +1,246 @@
+{
+ "companies": 40,
+ "same": 40,
+ "rows": [
+  {
+   "company": "Ernexa Therapeutics Inc",
+   "database": null,
+   "sec": null,
+   "same": true
+  },
+  {
+   "company": "INNOVATIVE EYEWEAR INC",
+   "database": 74.67413775333895,
+   "sec": 74.67413775333895,
+   "same": true
+  },
+  {
+   "company": "BROOKDALE SENIOR LIVING INC",
+   "database": 6.740688594344335,
+   "sec": 6.740688594344335,
+   "same": true
+  },
+  {
+   "company": "Park Ohio Holdings Corp",
+   "database": 11.172884988947684,
+   "sec": 11.172884988947684,
+   "same": true
+  },
+  {
+   "company": "ADAMS RESOURCES ENERGY INC",
+   "database": -18.462706386881532,
+   "sec": -18.462706386881532,
+   "same": true
+  },
+  {
+   "company": "RAMBUS INC",
+   "database": 1.3905227213259597,
+   "sec": 1.3905227213259597,
+   "same": true
+  },
+  {
+   "company": "Perella Weinberg Partners",
+   "database": 2.7149342762629702,
+   "sec": 2.7149342762629702,
+   "same": true
+  },
+  {
+   "company": "REGEN BIOPHARMA INC",
+   "database": 0.8309631364675774,
+   "sec": 0.8309631364675774,
+   "same": true
+  },
+  {
+   "company": "Everpure Inc",
+   "database": 26.25519981218316,
+   "sec": 26.25519981218316,
+   "same": true
+  },
+  {
+   "company": "BANK OF HAWAII CORPORATION",
+   "database": 2.9806232857865655,
+   "sec": 2.9806232857865655,
+   "same": true
+  },
+  {
+   "company": "THERALINK TECHNOLOGIES INC",
+   "database": 6.848152419858966,
+   "sec": 6.848152419858966,
+   "same": true
+  },
+  {
+   "company": "BBX Capital Inc",
+   "database": 17.311172506541528,
+   "sec": 17.311172506541528,
+   "same": true
+  },
+  {
+   "company": "BERKSHIRE HATHAWAY ENERGY COMPANY",
+   "database": -2.790750654972096,
+   "sec": -2.790750654972096,
+   "same": true
+  },
+  {
+   "company": "GROM SOCIAL ENTERPRISES INC",
+   "database": -25.53175609845092,
+   "sec": -25.53175609845092,
+   "same": true
+  },
+  {
+   "company": "Treasure Global Inc",
+   "database": -12.88556710578751,
+   "sec": -12.88556710578751,
+   "same": true
+  },
+  {
+   "company": "Mobileye Global Inc",
+   "database": 11.23595505617978,
+   "sec": 11.23595505617978,
+   "same": true
+  },
+  {
+   "company": "LAKELAND INDUSTRIES INC",
+   "database": "a year is missing",
+   "sec": "a year is missing",
+   "same": true
+  },
+  {
+   "company": "Bimergen Energy Corp",
+   "database": -98.82429285796084,
+   "sec": -98.82429285796084,
+   "same": true
+  },
+  {
+   "company": "CNBX PHARMACEUTICALS INC",
+   "database": 1269.1334535015687,
+   "sec": 1269.1334535015687,
+   "same": true
+  },
+  {
+   "company": "WEC ENERGY GROUP INC",
+   "database": -7.339487777939857,
+   "sec": -7.339487777939857,
+   "same": true
+  },
+  {
+   "company": "GEX MANAGEMENT INC",
+   "database": -10.4077035321822,
+   "sec": -10.4077035321822,
+   "same": true
+  },
+  {
+   "company": "UBIQUITI INC",
+   "database": 14.708351165578604,
+   "sec": 14.708351165578604,
+   "same": true
+  },
+  {
+   "company": "WATTS WATER TECHNOLOGIES INC",
+   "database": 3.8797676180853724,
+   "sec": 3.8797676180853724,
+   "same": true
+  },
+  {
+   "company": "REALLOYS INC",
+   "database": -37.367256900382706,
+   "sec": -37.367256900382706,
+   "same": true
+  },
+  {
+   "company": "DSwiss Inc",
+   "database": -20.49574726872816,
+   "sec": -20.49574726872816,
+   "same": true
+  },
+  {
+   "company": "Comstock Holding Companies Inc",
+   "database": 13.756263831302618,
+   "sec": 13.756263831302618,
+   "same": true
+  },
+  {
+   "company": "Lazydays Holdings Inc",
+   "database": -18.404007352137707,
+   "sec": -18.404007352137707,
+   "same": true
+  },
+  {
+   "company": "QUANTUM X LABS INC",
+   "database": -17.587445524466116,
+   "sec": -17.587445524466116,
+   "same": true
+  },
+  {
+   "company": "NETSCOUT SYSTEMS INC",
+   "database": 6.890687549308949,
+   "sec": 6.890687549308949,
+   "same": true
+  },
+  {
+   "company": "United States 12 Month Oil Fund LP",
+   "database": -98.60198438378423,
+   "sec": -98.60198438378423,
+   "same": true
+  },
+  {
+   "company": "MITEK SYSTEMS INC",
+   "database": 19.162454075854264,
+   "sec": 19.162454075854264,
+   "same": true
+  },
+  {
+   "company": "Taylor Devices Inc",
+   "database": 30.235845355342562,
+   "sec": 30.235845355342562,
+   "same": true
+  },
+  {
+   "company": "NATURAL GAS SERVICES GROUP INC",
+   "database": 42.84350132625994,
+   "sec": 42.84350132625994,
+   "same": true
+  },
+  {
+   "company": "LIGHTSTONE VALUE PLUS REIT III INC",
+   "database": 2.74451626576242,
+   "sec": 2.74451626576242,
+   "same": true
+  },
+  {
+   "company": "APPLIED UV INC",
+   "database": 102.17722585705582,
+   "sec": 102.17722585705582,
+   "same": true
+  },
+  {
+   "company": "PARK OHIO INDUSTRIES INC OH",
+   "database": 11.172884988947684,
+   "sec": 11.172884988947684,
+   "same": true
+  },
+  {
+   "company": "LanzaTech Global Inc",
+   "database": 67.7181801140776,
+   "sec": 67.7181801140776,
+   "same": true
+  },
+  {
+   "company": "Empery Digital Inc",
+   "database": -28.27769500686874,
+   "sec": -28.27769500686874,
+   "same": true
+  },
+  {
+   "company": "LGL GROUP INC",
+   "database": null,
+   "sec": null,
+   "same": true
+  },
+  {
+   "company": "TON STRATEGY COMPANY",
+   "database": 687.5,
+   "sec": 687.5,
+   "same": true
+  }
+ ]
+}
