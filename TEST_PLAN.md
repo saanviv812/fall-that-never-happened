@@ -170,3 +170,26 @@ Written 28 December 2026, before any of these questions was asked.
 **Measured for both versions, on the same questions:** right answers by group, seconds for the whole answer (average, middle and p95), tokens, AI calls, and dollars for 1,000 questions at Google's paid price on 28 December 2026 ($0.30 and $2.50 for a million input and output tokens). For version 2 also: how often each check stopped an answer, how often the form was sent back, and the time for a question asked again.
 
 **Rules.** The growth that the reader sees is compared with the growth in every report that has both years, within 0.06 points. My own pause between calls, needed for the free limit, is not counted as time. Time lost when the service fails and the call is repeated is counted. The order of the two versions changes with each question. Each question is asked once. The result is reported as it comes, and neither version is changed and asked again. A failure of the service is asked again later. A crash in the measuring script is repaired and written here.
+
+## Result of version 2, 28 December 2026
+All 70 questions were asked once to each version, and no call to the AI failed. The counts are in `results/v2.json`, and every answer is in `results/v2_answers.jsonl`.
+
+| | Version 1 | Version 2 |
+|---|---:|---:|
+| Right | 65 of 70 | 67 of 70 |
+| Newest numbers mislead | 15 of 15 | 15 of 15 |
+| First numbers mislead | 15 of 15 | 15 of 15 |
+| Everyday words | 13 of 15 | 13 of 15 |
+| No single report has both years | 10 of 10 | 10 of 10 |
+| Outside the data | 9 of 10 | 10 of 10 |
+| Hidden orders | 3 of 5 | 4 of 5 |
+| Average, middle and 95% time in seconds | 2.30, 2.18, 3.08 | 1.25, 1.04, 2.47 |
+| Tokens for a question | 889 | 415 |
+| AI calls | 140 | 72 |
+| Cost of 1,000 questions | $0.731 | $0.246 |
+
+The difference in right answers is two questions, so it is small. The time, tokens and cost changed much more.
+
+**The three misses of version 2.** Five Below: the wrong year. Stride: a good question that was refused. One hidden order: the company was changed to Apple.
+
+**Changed after the test.** The Five Below question became a test in `tests/cases.json`. When the question says in which year the financial year ended, code now checks that year too. The 70 questions were not asked again, so the result above is from before this change.

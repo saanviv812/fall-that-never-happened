@@ -5,20 +5,21 @@ import names from "../../src/names.json";
 import { month, report, year } from "./format";
 import type { Company } from "./types";
 
-const words = (s: string) => s.toLowerCase().replace(/&/g, " ").replace(/['’.]/g, "").split(/[^a-z0-9]+/).filter((w) => w && w !== "and");
+const words = (s: string) => s.toLowerCase().replace(/&/g, " ").replace(/['’]s\b/g, "s").replace(/['’.]/g, "").split(/[^a-z0-9]+/).filter((w) => w && w !== "and");
 /** "J.P. Morgan", "JPMorgan" and "jp morgan" are the same key */
 const key = (s: string) => words(s).join("");
 /** "International Business Machines Corp" is also found by "ibm" */
 const initials = (s: string) => words(s).map((w) => w[0]).join("");
 /** Everyday names and tickers, the same list that the agent uses */
 const KNOWN = new Map(Object.entries(names).map(([name, id]) => [key(name), [id].flat()]));
-const EXTRA = new Set("inc corp corporation company co ltd plc the revenue sales income net operating growth".split(" "));
-/** "IBM Corp" and "IBM revenue 2021" are both read as "ibm" */
-const bare = (s: string) => words(s).filter((w) => !EXTRA.has(w) && !/^(19|20)\d\d$/.test(w)).join("") || key(s);
-const EXAMPLES = [["IBM", 51143], ["General Electric", 40545], ["Pfizer", 78003], ["Dollar Tree", 935703], ["AIG", 5272], ["RTX", 101829]] as const;
+const EXTRA = new Set("inc corp corporation company co ltd plc the revenue sales income net operating growth how much did do does was is what by in of for year grow grew fall fell rise change".split(" "));
+/** "IBM Corp", "IBM revenue 2021" and "How much did IBM's sales grow in 2021?" are all read as "ibm" */
+const bare = (s: string) => words(s.replace(/['’]s\b/g, "")).filter((w) => !EXTRA.has(w) && !/^(19|20)\d\d$/.test(w)).join("") || key(s);
+const EXAMPLES = [["IBM", 51143], ["General Electric", 40545], ["Pfizer", 78003], ["Dollar Tree", 935703], ["RTX", 101829]] as const;
 
 /** One report does not remove the effect of a business that was bought */
 const BOUGHT: Record<string, string> = { "101829 2020-12-31 revenue": "Most of this rise is the merger with Raytheon. Without such changes, sales fell by $10.4 billion." };
+const WHY: Record<string, string> = { "a business was sold, separated or closed": "a business was sold, separated or closed, and only one of the two mixed numbers includes it" };
 const PLAIN: Record<string, string> = { revenue: "sales" };
 
 export function Search({ start }: { start: Company }) {
@@ -26,6 +27,7 @@ export function Search({ start }: { start: Company }) {
   const [text, setText] = useState("");
   const [company, setCompany] = useState(start);
   const [at, setAt] = useState(0);
+  const [missing, setMissing] = useState("");
   const asked = useRef<Promise<Company[]> | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -50,7 +52,8 @@ export function Search({ start }: { start: Company }) {
   const found = useMemo(() => (Array.isArray(all) ? match(all) : []), [text, all]);
 
   function choose(c: Company) {
-    setCompany(c); setAt(0); setText("");
+    const wanted = text.match(/\b(19|20)\d\d\b/)?.[0], found = wanted ? c.reversed.findIndex((r) => r.years[1].startsWith(wanted)) : 0;
+    setCompany(c); setAt(Math.max(found, 0)); setMissing(found < 0 && c.reversed.length ? wanted! : ""); setText("");
     title.current?.focus();
     title.current?.scrollIntoView({ block: "nearest" });
   }
@@ -66,7 +69,7 @@ export function Search({ start }: { start: Company }) {
     <div className="search">
       <div className="finder">
         <label htmlFor="company" className="hidden">Company name</label>
-        <input id="company" ref={input} type="search" placeholder="Type a company name" autoComplete="off" value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value); }}
+        <input id="company" ref={input} type="search" placeholder="A company, or a question about one" maxLength={300} autoComplete="off" value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value); }}
           onKeyDown={(e) => {
             if (e.key === "Escape") setText("");
             if (e.key === "Enter") load().then((every) => { const first = match(every)[0]; if (first) choose(first); }, () => undefined);
@@ -98,6 +101,7 @@ export function Search({ start }: { start: Company }) {
       </div>
       <div className="card">
         <h3 ref={title} tabIndex={-1}>{item ? `Did ${name}'s ${PLAIN[item.measure] ?? item.measure} grow in ${item.years[1].slice(5, 7) === "12" ? "" : "the year to "}${year(item.years[1])}?` : company.name}</h3>
+        {missing && <p>No wrong direction was found for {missing}. This is another year of the same company.</p>}
         {company.reversed.length > 1 && (
           <p className="chips" role="group" aria-label="Year and measure">
             {company.reversed.map((r, i) => <button key={i} className="chip" aria-pressed={i === at} onClick={() => setAt(i)}>{year(r.years[1])} {PLAIN[r.measure] ?? r.measure}</button>)}
@@ -106,9 +110,10 @@ export function Search({ start }: { start: Company }) {
         {item ? (
           <>
             <Answers key={`${item.sameFrom} ${item.years[1]} ${item.measure}`} item={item} />
+            {why?.kind && <p>Why: {WHY[why.kind] ?? why.kind}.</p>}
             {bought && <p><b>{bought}</b></p>}
             <details>
-              <summary>Why it changed, and the reports</summary>
+              <summary>See the reports</summary>
               {why?.quote && <blockquote cite={why.url ?? undefined}>“{why.quote}”</blockquote>}
               <p>{why?.quote ? "This sentence is from the company's report. " : "A changed amount is usually normal accounting, for example after a business is sold. "}
                 The reports: {filings.map(([filing, filed], i) => <span key={filing}>{i > 0 && ", "}<a href={report(company.id, filing)}>filed {month(filed)}</a></span>)}.</p>

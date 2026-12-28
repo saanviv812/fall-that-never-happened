@@ -21,7 +21,7 @@ export function Parts({ item }: { item: Reversal }) {
     <BarChart responsive data={rows} layout="vertical" className="chart" style={{ height: 232 }} margin={{ top: 0, right: 0, bottom: 0, left: 0 }} barCategoryGap={12}>
       <XAxis type="number" hide domain={[0, item.mixed[0]]} />
       <YAxis type="category" dataKey="year" axisLine={false} tickLine={false} width={52} tick={{ fill: "var(--ink)", fontSize: 17, fontWeight: 600 }} />
-      <Bar dataKey="ibm" stackId="a" fill="var(--ibm)" radius={[8, 0, 0, 8]}><LabelList content={inside("IBM", [short(before), short(now)], "#fff")} /></Bar>
+      <Bar dataKey="ibm" stackId="a" fill="var(--ibm)" radius={8}><LabelList content={inside("IBM", [short(before), short(now)], "#fff")} /></Bar>
       <Bar dataKey="left" stackId="a" fill="var(--sold)" radius={[0, 8, 8, 0]}><LabelList content={inside("Kyndryl", [short(left), undefined], "var(--ink)")} /></Bar>
     </BarChart>
   );
@@ -41,31 +41,13 @@ export function Pair({ item, values, kind }: { item: Reversal; values: [number, 
   );
 }
 
-/** 100 companies, with the affected ones marked */
-export function Hundred({ hits }: { hits: number }) {
-  return (
-    <svg className="hundred" viewBox="0 0 396 96" role="img" aria-label={`${hits} of 100 companies`}>
-      {Array.from({ length: 100 }, (_, i) => <rect key={i} className={i < hits ? "hit" : ""} x={Math.floor(i / 5) * 20} y={(i % 5) * 20} width="16" height="16" rx="4" />)}
-    </svg>
-  );
-}
-
-export type Result = { name: string; count: number; of: number };
 /** Wrong answers out of all the questions */
-export function WrongAnswers({ rows }: { rows: Result[] }) {
-  const data = rows.map((r) => ({ ...r, right: r.of - r.count, label: `${r.count} of ${r.of} wrong` }));
+export function Track({ row }: { row: { name: string; count: number; of: number } }) {
   return (
-    <div className="bars">
-      {data.map((row) => (
-        <div key={row.name}>
-          <p><span>{row.name}</span><b>{row.label}</b></p>
-          <BarChart responsive accessibilityLayer={false} data={[row]} layout="vertical" className="track" style={{ height: 28 }} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-            <XAxis type="number" hide domain={[0, row.of]} />
-            <YAxis type="category" dataKey="name" hide />
-            <Bar dataKey="count" fill="var(--wrong)" barSize={28} radius={6} />
-          </BarChart>
-        </div>
-      ))}
-    </div>
+    <BarChart responsive accessibilityLayer={false} data={[row]} layout="vertical" className="track" style={{ height: 28 }} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
+      <XAxis type="number" hide domain={[0, row.of]} />
+      <YAxis type="category" dataKey="name" hide />
+      <Bar dataKey="count" fill="var(--wrong)" barSize={28} radius={6} />
+    </BarChart>
   );
 }

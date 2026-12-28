@@ -21,7 +21,7 @@ export function Reports({ company, name, item }: { company: number; name: string
             </tbody>
           </table>
         </div>
-        <p className={p.filing === item.sameFrom ? "right" : "plain"}>{p.filing === item.sameFrom ? "✓ Both years, counted the same way" : "2021 is not in this one"}</p></div>
+        <p className={p.filing === item.sameFrom ? "right" : "plain"}>{p.filing === item.sameFrom ? "✓ Both years match" : "2021 is missing"}</p></div>
       ))}
     </div>
   );

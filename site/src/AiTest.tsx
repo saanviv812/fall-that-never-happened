@@ -2,30 +2,39 @@ import main from "../../results/main.json";
 import sentences from "../../results/sentences.json";
 import warnings from "../../results/warnings.json";
 import pfizer from "./examples/pfizer.json";
-import { WrongAnswers } from "./charts";
+import { Near, Track } from "./Near";
 import { change } from "./format";
 import type { Company } from "./types";
 
 type Count = { count: number; of: number; low: number; high: number };
 const groups = main.groups as unknown as Record<string, Record<string, Record<string, Count>>>;
 const REPLIES: [string, string][] = [
-  ["warning", "Mixed numbers, with a warning"],
-  ["all_versions", "All numbers, each with its report"],
-  ["matched_pair", "Both years from one report"],
+  ["warning", "Numbers from two reports, with a warning"],
+  ["all_versions", "Every number, labelled with its report"],
+  ["matched_pair", "Only the two matching numbers"],
 ];
 const [newest, first] = ["latest rule misleads", "first rule misleads"];
 const appeared = warnings.answered;
 const percent = (v: number) => v > 0 && v < 0.0005 ? "under 0.1%" : `${(v * 100).toFixed(1).replace(".0", "")}%`;
 const example = (pfizer as unknown as Company).reversed.find((r) => r.measure === "revenue" && r.years[1] === "2018-12-31")!;
 
+/** The same words as WARNING in src/replies.py */
+const WARNING = "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth.";
+
 export function AiTest() {
   const wrong = groups[newest].warning["false direction"];
   return (
     <section className="tile" id="test">
       <h2>Can we simply warn the AI?</h2>
-      <p className="lead">I tried. Each time, the AI repeated the warning and still gave the wrong growth.</p>
-      <WrongAnswers rows={REPLIES.map(([reply, name]) => ({ name, count: groups[newest][reply]["false direction"].count, of: groups[newest][reply]["false direction"].of }))} />
-      <p className="note">{wrong.of} questions where mixing reports gives a wrong answer, asked to Gemini 3.5 Flash-Lite, a small AI model by Google. The last way is expected to be 0, because the AI gets the matching numbers.</p>
+      <p className="lead">I tried. The AI repeated the warning to the reader, but it still used the mixed numbers.</p>
+      <blockquote className="warned">“{WARNING}”<cite>The warning I gave to the AI</cite></blockquote>
+      <div className="bars">
+        {REPLIES.map(([reply, name]) => {
+          const { count, of } = groups[newest][reply]["false direction"];
+          return <div key={reply}><p><span>{name}</span><b>{count} of {of} wrong</b></p><Near height={28}><Track row={{ name, count, of }} /></Near></div>;
+        })}
+      </div>
+      <p className="note">{wrong.of} questions where mixing reports gives a wrong answer, asked to Gemini 3.5 Flash-Lite. With the warning, the AI did not have the matching number, so the right reply was "cannot compare". With only the matching numbers, 0 is expected.</p>
       <details>
         <summary>How the test was done</summary>
         <div className="wide"><table>

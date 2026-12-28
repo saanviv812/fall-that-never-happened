@@ -1,3 +1,6 @@
+/* only the Latin letters, so that no other font file is loaded */
+@font-face { font-family: "Inter Variable"; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "Source Serif 4 Variable"; font-display: swap; font-weight: 200 900; src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2") format("woff2-variations"); }
 :root {
   /* sizes, spacing and shapes follow the reference design file, the colours are this project's own */
   --action: #1f55c4; /* everything that can be clicked, and nothing else */

@@ -2,7 +2,7 @@ import counts from "../../results/page_counts.json";
 import reasons from "../../results/reasons.json";
 import { Agent } from "./Agent";
 import { AiTest } from "./AiTest";
-import { Hundred, Parts } from "./charts";
+import { Near, Parts } from "./Near";
 import { change } from "./format";
 import ibm from "./examples/ibm.json";
 import dollarTree from "./examples/dollar-tree.json";
@@ -19,6 +19,15 @@ const sold = reasons.filter((r) => r.kind?.includes("sold")).length;
 const hundred = Math.round((trend.newest / trend.of) * 100);
 const item = IBM.reversed[0];
 
+/** 100 companies, with the affected ones marked */
+function Hundred({ hits }: { hits: number }) {
+  return (
+    <svg className="hundred" viewBox="0 0 396 96" role="img" aria-label={`${hits} of 100 companies`}>
+      {Array.from({ length: 100 }, (_, i) => <rect key={i} className={i < hits ? "hit" : ""} x={Math.floor(i / 5) * 20} y={(i % 5) * 20} width="16" height="16" rx="4" />)}
+    </svg>
+  );
+}
+
 export function App() {
   return (
     <>
@@ -33,26 +42,26 @@ export function App() {
           <div className="talk">
             <p className="asked">Did IBM's sales grow in 2021?</p>
             <div className="replies">
-              <div className="wrong"><h3>AI with two reports mixed</h3><b>{change(item.mixed)}</b><em>✕ Wrong</em></div>
-              <div className="right"><h3>AI agent I built</h3><b>{change(item.same)}</b><em>✓ Right</em></div>
+              <div className="wrong"><p>An AI, given two reports mixed</p><b>{change(item.mixed)}</b><em>✕ Wrong</em></div>
+              <div className="right"><p>The AI agent I built</p><b>{change(item.same)}</b><em>✓ Right</em></div>
             </div>
           </div>
-          <p className="note">From real runs with Gemini 3.5 Flash-Lite, an AI model by Google. The AI gave the two numbers, and code worked out the percentage.</p>
+          <p className="note">Both answers are real, and both use Gemini 3.5 Flash-Lite, an AI model by Google. My agent took both years from one report. Code worked out the two percentages.</p>
         </section>
 
         <section className="tile grey" id="why">
           <h2>Why was the first answer wrong?</h2>
-          <p className="lead">In 2021, IBM split off a business called Kyndryl. The old 2020 number includes it. The 2021 number does not.</p>
+          <p className="lead">In 2021, IBM split off a business called Kyndryl. The first 2020 number, $73.62 billion, includes it. The 2021 number, $57.35 billion, does not.</p>
           <figure>
-            <Parts item={item} />
+            <Near height={232}><Parts item={item} /></Near>
             <figcaption className="hidden">2020: IBM $55.18 billion and Kyndryl's part $18.44 billion, $73.62 billion together. 2021: IBM $57.35 billion.</figcaption>
           </figure>
-          <p className="body">The total got smaller because Kyndryl left. The business that IBM kept grew from $55.18 billion to $57.35 billion.</p>
+          <p className="body">The total got smaller because Kyndryl left. The business that IBM kept did not shrink. It grew from $55.18 billion to $57.35 billion.</p>
         </section>
 
         <section className="tile">
           <h2>What is the right way?</h2>
-          <p className="lead">Take both years from one report. IBM's next report prints 2020 again, without Kyndryl.</p>
+          <p className="lead">Take both years from one report. When a business leaves, the next report also gives the older year again without it.</p>
           <Reports company={IBM.id} name={IBM.name} item={item} />
           <details>
             <summary>More about this example</summary>
@@ -64,9 +73,9 @@ export function App() {
 
         <section className="tile grey">
           <h2>Is it only IBM?</h2>
-          <p className="lead">No. In ten years of sales, about {hundred} in 100 US companies have a year where a rise looks like a fall, or a fall looks like a rise.</p>
+          <p className="lead">No. About {hundred} in 100 US companies have at least one year where mixing reports turns growth into a fall, or a fall into growth.</p>
           <Hundred hits={hundred} />
-          <p className="note">{trend.newest} of {n(trend.of)} companies, 2014 to 2023, if a tool takes the newest number printed for each year.</p>
+          <p className="note">{trend.newest} of the {n(trend.of)} companies with ten years of sales, 2014 to 2023, when a tool takes the newest number for each year. When it takes the first number, as in the IBM example, it is {trend.first}. Both ways can mix two reports.</p>
           <details>
             <summary>What is counted</summary>
             <p>A year is wrong when the mixed amounts go up and a single report says down, or the other way round. These companies have at least nine yearly comparisons of revenue from 2014 to 2023.</p>
@@ -82,16 +91,17 @@ export function App() {
 
         <section className="tile" id="check">
           <h2>Try another company</h2>
-          <p className="lead">I checked {n(counts.companies)} US companies. Pick one to see the wrong and the right answer.</p>
+          <p className="lead">Pick any of {n(counts.companies)} US companies to see if mixing reports gives a wrong answer. Code worked these out earlier, so no AI runs here.</p>
           <Search start={dollarTree as unknown as Company} />
         </section>
       </main>
 
       <footer>
+        <p className="by">Made by Saanvi Varma</p>
         <p>The data is from annual reports (form 10-K) that US companies filed with the SEC, the US stock market regulator, up to October 2026. This page is not investment advice, and no company named here took part.</p>
-        <p>One report leaves out a business that was sold. It does not remove the effect of a business that was bought.</p>
-        <p>Paid databases such as Compustat already keep changed amounts. Open tools also work on this: <a href="https://github.com/arhancanli/canli-fundamentals-mcp">canli-fundamentals-mcp</a> and <a href="https://github.com/Arnavdsp/edgar-mcp">edgar-mcp</a> track them, and <a href="https://github.com/cyanheads/secedgar-mcp-server">secedgar-mcp-server</a> adds a warning that also gives the matching older number. My test used a simpler warning without that number, so it says nothing about how their tool does.</p>
-        <p>Built with Python, Postgres, Docker, LangGraph, an MCP tool server, FastAPI, Gemini, React, TypeScript and Recharts. Made by Saanvi Varma.</p>
+        <p>Taking both years from one report solves the problem when a business is sold. When a company buys a business, its growth still includes what it bought.</p>
+        <p>Paid databases such as Compustat keep changed amounts, and open tools work on this too: <a href="https://github.com/arhancanli/canli-fundamentals-mcp">canli-fundamentals-mcp</a> and <a href="https://github.com/Arnavdsp/edgar-mcp">edgar-mcp</a> track them, and <a href="https://github.com/cyanheads/secedgar-mcp-server">secedgar-mcp-server</a> adds a warning with the matching older number. The idea of testing a warning came from there.</p>
+        <p>Built with Python, Postgres, Docker, LangGraph, an MCP tool server, FastAPI, Gemini, React, TypeScript and Recharts.</p>
       </footer>
     </>
   );
