@@ -64,9 +64,16 @@ def in_question(company: str, question: str) -> bool:
     return bool(((name - PLAIN) or name) & said)
 
 
-def named_year(day: str, asked: set[int]) -> bool:
-    """A year that ends in January to June 2025 is called 2025 by some companies and 2024 by others. The answer always shows the date."""
+def named_year(day: str, asked: set[int], exact: bool = False) -> bool:
+    """A year that ends in January to June 2025 is called 2025 by some companies and 2024 by others. The answer always shows the date.
+    exact: the question says when the year ended, so only that year is accepted. Added after the test of version 2, from its Five Below mistake."""
+    if exact:
+        return int(day[:4]) in asked
     return int(day[:4]) in asked or (int(day[5:7]) <= 6 and int(day[:4]) - 1 in asked)
+
+
+def says_when_it_ended(question: str) -> bool:
+    return bool(re.search(r"\bend(s|ed|ing)?\b", question, re.I))
 
 
 def question_problem(question: str) -> str | None:
@@ -89,9 +96,10 @@ def form_problem(form: dict, question: str) -> str | None:
         return "The company is not in the question. Copy its name exactly as the question writes it."
     if this_end <= last_end:
         return "this_year_end must be later than last_year_end."
-    if not named_year(this_end, asked):
+    exact = says_when_it_ended(question)
+    if not named_year(this_end, asked, exact):
         return "this_year_end is not a year from the question."
-    if not named_year(last_end, asked) and not 11 <= months(this_end) - months(last_end) <= 13:
+    if not named_year(last_end, asked, exact) and not 11 <= months(this_end) - months(last_end) <= 13:
         return "last_year_end must be a year from the question, or the year just before this_year_end."
     return None
 

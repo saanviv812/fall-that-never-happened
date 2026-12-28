@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from "react";
 import { Answers } from "./Answers";
-import { TwoWays } from "./charts";
 import reasons from "../../results/reasons.json";
 import names from "../../src/names.json";
 import { month, report, year } from "./format";
@@ -106,15 +105,14 @@ export function Search({ start }: { start: Company }) {
         )}
         {item ? (
           <>
-            <TwoWays item={item} />
-            <Answers item={item} />
+            <Answers key={`${item.sameFrom} ${item.years[1]} ${item.measure}`} item={item} />
             {bought && <p><b>{bought}</b></p>}
             <details>
               <summary>Why it changed, and the reports</summary>
               {why?.quote && <blockquote cite={why.url ?? undefined}>“{why.quote}”</blockquote>}
               <p>{why?.quote ? "This sentence is from the company's report. " : "A changed amount is usually normal accounting, for example after a business is sold. "}
                 The reports: {filings.map(([filing, filed], i) => <span key={filing}>{i > 0 && ", "}<a href={report(company.id, filing)}>filed {month(filed)}</a></span>)}.</p>
-              <p>I checked {company.checked} yearly comparisons for this company. The chart is for {year(item.years[0])} to {year(item.years[1])}.</p>
+              <p>I checked {company.checked} yearly comparisons for this company. The picture is for {year(item.years[0])} to {year(item.years[1])}.</p>
             </details>
           </>
         ) : <p>Mixing reports does not change the direction in {company.checked === 1 ? "the one yearly comparison" : `any of the ${company.checked} yearly comparisons`} I checked.</p>}

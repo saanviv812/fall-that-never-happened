@@ -135,5 +135,50 @@
   "numbers": {
    "Costco": "CIK0000909832"
   }
+ },
+ {
+  "question": "How much did Five Below Inc's operating income grow in the financial year that ended in 2018?",
+  "right": "could not be read clearly",
+  "forms": [
+   {
+    "company": "Five Below Inc",
+    "measure": "operating income",
+    "this_year_end": "2018-01",
+    "last_year_end": "2017-01"
+   },
+   {
+    "measure": "operating income",
+    "this_year_end": "2019-02",
+    "company": "Five Below Inc",
+    "last_year_end": "2018-02"
+   }
+  ],
+  "replies": {
+   "get_two_years{\"company\": \"Five Below Inc\", \"last_year_end\": \"2017-01\", \"measure\": \"operating income\", \"this_year_end\": \"2018-01\"}": {
+    "found": false,
+    "message": "No annual operating income in the data for the year ended 2018-01."
+   },
+   "list_year_ends{\"company\": \"Five Below Inc\", \"measure\": \"operating income\"}": {
+    "year_ends": [
+     "2011-01",
+     "2012-01",
+     "2013-02",
+     "2014-02",
+     "2015-01",
+     "2016-01",
+     "2017-01",
+     "2018-02",
+     "2019-02",
+     "2020-02",
+     "2021-01",
+     "2022-01",
+     "2023-01",
+     "2024-02",
+     "2025-02",
+     "2026-01"
+    ]
+   }
+  },
+  "numbers": {}
  }
 ]

@@ -27,11 +27,7 @@ button:active, .pill:active { transform: scale(0.95); }
 .body { margin-top: 48px; max-width: 34em !important; text-wrap: pretty; }
 .note { margin: 24px auto 0; max-width: 46em !important; font-size: 14px; line-height: 1.43; letter-spacing: -0.224px; color: var(--ink-3); }
 .grey { background: var(--grey); }
-.dark { background: var(--navy); color: #fff; }
-.dark a, .dark summary { color: var(--action-dark); }
-.dark :focus-visible { outline-color: var(--action-dark); }
 .first { padding-top: 64px; padding-bottom: 64px; }
-.dark .lead { color: var(--on-navy); }
 
 figure { margin-top: 32px; }
 .chart { width: 100%; }
@@ -39,19 +35,29 @@ figure { margin-top: 32px; }
 .recharts-surface:focus { outline: none; }
 .tip { padding: 8px 14px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 14px; }
 
-/* the two answers */
-.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 680px; margin-top: 32px; text-align: center; }
-.answers dt { font-size: 17px; }
-.answers dt::before { content: ""; display: block; width: 56px; margin: 0 auto 10px; border-top: 4px solid var(--c-right); border-radius: 2px; }
-.answers .wrong dt::before { border-top: 5px dotted var(--c-wrong); }
-.answers dd { margin: 0; }
-.answers b { display: block; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -1px; }
-.answers em { font-style: normal; font-weight: 600; color: var(--c-right); }
-.answers .wrong em { color: var(--c-wrong); }
+/* the question and two answers */
+.wrong em, p.wrong { color: var(--wrong); }
+.right em, p.right { color: var(--right); }
+em { font-style: normal; font-weight: 600; }
+.talk { max-width: 700px; margin-top: 48px; }
+.asked { width: fit-content; margin: 0 auto; padding: 14px 24px; border-radius: 24px; background: var(--ink); color: #fff; font-size: 21px; }
+.replies { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+.replies > div { padding: 28px 20px; border-radius: 18px; text-align: center; }
+.replies .wrong { background: var(--wrong-tint); }
+.replies .right { background: var(--right-tint); }
+.replies h3 { font-size: 17px; }
+.replies b { display: block; margin: 10px 0 6px; font-size: 46px; white-space: nowrap; line-height: 1.1; font-weight: 600; letter-spacing: -1.6px; }
+
+.answers { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; text-align: center; }
+.answers h4 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.answers b { display: block; margin-top: 12px; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -0.8px; }
+
+.hundred { display: block; width: 100%; max-width: 640px !important; margin-top: 48px; fill: #d5dce7; }
+.hundred .hit { fill: var(--wrong); }
 
 /* the reports */
 .papers { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 760px; margin-top: 48px; align-items: start; }
-.paper { min-height: 100%; padding: 28px; background: #fff; box-shadow: var(--object-shadow); font-family: var(--print); letter-spacing: 0; }
+.paper { min-height: 268px; padding: 28px; background: #fff; box-shadow: var(--object-shadow); font-family: var(--print); letter-spacing: 0; }
 .cover { display: grid; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
 .cover b { font-size: 21px; }
 .cover a { width: fit-content; padding: 6px 0; font: 14px/1.43 var(--font); }
@@ -65,6 +71,9 @@ figure { margin-top: 32px; }
 .paper td b.used { background: var(--marker); }
 .paper small { font-size: 16px; }
 
+p.right, p.plain { margin-top: 18px; text-align: center; font-weight: 600; }
+p.plain { color: var(--ink-3); font-weight: 400; }
+
 /* the AI test */
 .bars { display: grid; gap: 28px; max-width: 720px; margin-top: 48px; }
 .bars p { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
@@ -76,11 +85,16 @@ figure { margin-top: 32px; }
 .chip { min-height: 44px; padding: 10px 18px; border: 1px solid var(--hairline); border-radius: 9999px; background: #fff; font-size: 14px; letter-spacing: -0.224px; }
 .chip:hover { border-color: var(--action); }
 .chip[aria-pressed="true"] { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
-.chat { display: grid; gap: 16px; max-width: 620px; margin-top: 32px; }
-.asked { justify-self: end; max-width: 85%; padding: 12px 18px; border-radius: 18px; background: var(--action); color: #fff; }
-.answer { justify-self: start; max-width: 92%; padding: 20px 24px; border-radius: 18px; background: var(--grey); }
-.answer p + p { margin-top: 8px; }
-.answer .grown { margin-top: 0; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -1px; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; padding: 0; list-style: none; counter-reset: step; }
+.steps li { padding: 24px; border: 1px solid var(--hairline); border-radius: 18px; background: #fff; counter-increment: step; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 14px; border-radius: 50%; background: var(--ibm); color: #fff; font-weight: 600; }
+.steps b, .steps span { display: block; }
+.steps b { font-weight: 600; margin-bottom: 4px; }
+.steps span { color: var(--ink-3); }
+.scores { margin-top: 48px; }
+.scores th, .scores td { padding: 14px 12px 14px 0; font-size: 17px; }
+.scores td:last-child { color: var(--right); font-weight: 600; white-space: nowrap; }
+.scores b { font-weight: 600; }
 .flow { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
 
 /* the search */
@@ -99,7 +113,7 @@ figure { margin-top: 32px; }
 .card { margin-top: 32px; padding: 32px; border: 1px solid var(--hairline); border-radius: 18px; background: #fff; }
 .card h3, .card > p { text-align: center; }
 .card .chips { max-height: 158px; margin-top: 18px; overflow-y: auto; }
-.card .answers { margin: 20px auto 0; }
+.card .answers { margin: 28px auto 0; }
 .card > p { margin-top: 20px; }
 blockquote { padding: 0; font: 19px/1.45 var(--print); letter-spacing: 0; }
 
@@ -135,12 +149,21 @@ footer p + p { margin-top: 12px; }
   .nav b { font-size: 15px; }
   .nav .pill { padding: 7px 12px; white-space: nowrap; }
   figure { margin-top: 16px; }
-  .answers { gap: 12px; margin-top: 20px; }
+  .answers { gap: 14px; }
+  .answers h4 { min-height: 2.9em; font-size: 15px; }
+  .talk { margin-top: 28px; }
+  .asked { font-size: 18px; }
+  .replies { gap: 10px; }
+  .replies > div { padding: 18px 8px; }
+  .replies h3 { min-height: 2.6em; font-size: 15px; }
+  .replies b { font-size: 26px; letter-spacing: -0.8px; }
+  .steps { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
+  .scores th, .scores td { padding: 10px 8px 10px 0; font-size: 14px; }
+  .scores td:last-child { white-space: normal; }
   figure .note { margin-top: 12px; }
-  .answers dt { font-size: 14px; line-height: 1.35; }
-  .answers b, .answer .grown { font-size: 28px; }
+  .answers b { font-size: 24px; }
   .papers { gap: 20px; margin-top: 32px; }
-  .paper { padding: 14px; }
+  .paper { min-height: 292px; padding: 14px; }
   .paper tr { display: grid; }
   .paper th { padding-bottom: 0; }
   .paper td { padding-top: 0; border: 0 !important; text-align: left; }
@@ -151,11 +174,10 @@ footer p + p { margin-top: 12px; }
 .bars b { display: block; }
   .body { margin-top: 32px; }
   .card { padding: 24px 14px; }
-  .card .answers b { font-size: 24px; }
 }
 @media (max-width: 350px) {
   .nav b { font-size: 13px; }
-  .answers b { font-size: 24px; }
+  .answers b, .replies b { font-size: 22px; }
   .paper { padding: 10px; }
   .paper td b { font-size: 15px; }
 }

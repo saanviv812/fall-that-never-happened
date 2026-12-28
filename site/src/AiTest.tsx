@@ -9,8 +9,8 @@ import type { Company } from "./types";
 type Count = { count: number; of: number; low: number; high: number };
 const groups = main.groups as unknown as Record<string, Record<string, Record<string, Count>>>;
 const REPLIES: [string, string][] = [
-  ["warning", "One number for each year, with a warning"],
-  ["all_versions", "Every number, each with its report"],
+  ["warning", "Mixed numbers, with a warning"],
+  ["all_versions", "All numbers, each with its report"],
   ["matched_pair", "Both years from one report"],
 ];
 const [newest, first] = ["latest rule misleads", "first rule misleads"];
@@ -21,11 +21,11 @@ const example = (pfizer as unknown as Company).reversed.find((r) => r.measure ==
 export function AiTest() {
   const wrong = groups[newest].warning["false direction"];
   return (
-    <section className="tile dark" id="test">
-      <h2>Does it help to warn the AI?</h2>
-      <p className="lead">No. The AI passed the warning on to the reader, and gave the wrong growth anyway.</p>
+    <section className="tile" id="test">
+      <h2>Can we simply warn the AI?</h2>
+      <p className="lead">I tried. Each time, the AI repeated the warning and still gave the wrong growth.</p>
       <WrongAnswers rows={REPLIES.map(([reply, name]) => ({ name, count: groups[newest][reply]["false direction"].count, of: groups[newest][reply]["false direction"].of }))} />
-      <p className="note">{wrong.of} growth questions where mixing reports gives the wrong answer, asked with three versions of a data tool. The AI model is Gemini 3.5 Flash-Lite. The last version is expected to be 0, because it hands over the matching numbers.</p>
+      <p className="note">{wrong.of} questions where mixing reports gives a wrong answer, asked to Gemini 3.5 Flash-Lite, a small AI model by Google. The last way is expected to be 0, because the AI gets the matching numbers.</p>
       <details>
         <summary>How the test was done</summary>
         <div className="wide"><table>

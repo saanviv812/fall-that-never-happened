@@ -1,21 +1,20 @@
 :root {
   /* sizes, spacing and shapes follow the reference design file, the colours are this project's own */
   --action: #1f55c4; /* everything that can be clicked, and nothing else */
-  --action-dark: #8db4ff; /* the same on navy */
-  --ink: #101c30;
-  --ink-3: #54627a;
-  --navy: #0d1e38;
-  --navy-2: #1c3152;
-  --on-navy: #c5d0e2;
+  --ink: #14213a;
+  --ink-3: #55627a;
   --white: #ffffff;
-  --grey: #f3f5f9;
+  --grey: #f4f6f9;
   --hairline: #dde3ec;
-  --marker: #ffdc80; /* the year that was printed twice */
-  --c-wrong: #c8372d;
-  --c-right: #0f7d57;
+  --ibm: #223f6e; /* the business that IBM kept */
+  --sold: #f4bd4f; /* the business that left */
+  --marker: #ffdc80; /* the numbers to use */
+  --wrong: #c8372d;
+  --right: #0f7d57;
+  --wrong-tint: #fdf0ee;
+  --right-tint: #ebf7f2;
   --track: #e3e8f0;
   --font: "Inter Variable", system-ui, -apple-system, sans-serif;
   --print: "Source Serif 4 Variable", Georgia, serif; /* only what is printed in a report */
   --object-shadow: rgba(8, 20, 42, 0.22) 3px 5px 30px; /* only under the reports */
 }
-.dark { --c-wrong: #ff8f7d; --c-right: #63d9a7; --track: #1c3152; --hairline: #1c3152; --ink-3: #c5d0e2; }

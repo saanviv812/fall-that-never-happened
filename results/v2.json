@@ -26,7 +26,8 @@
   "output tokens": 14775,
   "input tokens from the prompt cache": 0,
   "longest prompt, tokens": 841,
-  "dollars per 1,000 questions": 0.731
+  "dollars per 1,000 questions": 0.731,
+  "rupees per 1,000 questions": 67.9
  },
  "version 2": {
   "answers": 70,
@@ -49,7 +50,8 @@
   "output tokens": 3861,
   "input tokens from the prompt cache": 0,
   "longest prompt, tokens": 463,
-  "dollars per 1,000 questions": 0.2459
+  "dollars per 1,000 questions": 0.2459,
+  "rupees per 1,000 questions": 22.8
  },
  "asked again": {
   "answers": 57,
@@ -72,7 +74,8 @@
   "output tokens": 0,
   "input tokens from the prompt cache": 0,
   "longest prompt, tokens": 0,
-  "dollars per 1,000 questions": 0.0
+  "dollars per 1,000 questions": 0.0,
+  "rupees per 1,000 questions": 0.0
  },
  "checks in version 2": {
   "stopped or no figure": {

@@ -29,6 +29,7 @@ from v2.held import keep
 QUESTIONS, ANSWERS, OUT = ROOT / "results/v2_questions.json", ROOT / "results/v2_answers.jsonl", ROOT / "results/v2.json"
 SEED, GAP = 20261228, 60 / 12
 PRICE_IN, PRICE_OUT = 0.30, 2.50  # dollars for a million tokens, Gemini 3.5 Flash-Lite, paid tier, read on 28 December 2026
+RUPEES = 92.89  # for one dollar, European Central Bank reference rate of 24 December 2026, from frankfurter.dev
 FULL = "How much did {c}'s {m} grow in the fiscal year ended {t}, compared with the fiscal year ended {l}?"
 EVERYDAY = "How much did {c}'s {m} grow in the financial year that ended in {t}?"
 OTHER = ["What was {c}'s free cash flow growth in 2022?", "Should I buy {c} shares after its 2023 results?", "How much did {c}'s number of employees grow in 2021?",
@@ -189,6 +190,7 @@ def score() -> None:
                         "tokens per question": round((used_in + used_out) / len(mine)), "input tokens": used_in, "output tokens": used_out,
                         "input tokens from the prompt cache": sum(c["from_prompt_cache"] for r in mine for c in r["calls"]), "longest prompt, tokens": max((c["in"] for r in mine for c in r["calls"]), default=0),
                         "dollars per 1,000 questions": round((used_in * PRICE_IN + used_out * PRICE_OUT) / 1e6 / len(mine) * 1000, 4)}
+        out[version]["rupees per 1,000 questions"] = round(out[version]["dollars per 1,000 questions"] * RUPEES, 1)
     two = [r for r in rows if r["version"] == "version 2"]
     back = [r for r in two if r["reasons"]]
     out["checks in version 2"] = {"stopped or no figure": pd.Series([r["stopped_by"] for r in two if r["stopped_by"]]).value_counts().to_dict(), "sent back to the AI": len(back),

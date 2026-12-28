@@ -1,0 +1,38 @@
+{
+ "question": "How much did IBM's sales (revenue) grow in 2021?",
+ "model": "gemini-3.5-flash-lite",
+ "asked": "2026-12-28",
+ "given": {
+  "company": "International Business Machines Corp",
+  "measure": "revenue",
+  "this_year_end": "2021-12-31",
+  "last_year_end": "2020-12-31",
+  "found": true,
+  "this_year": {
+   "value": 57350000000.0,
+   "filing": "0001558370-22-001584",
+   "filed": "2022-02-22"
+  },
+  "last_year": {
+   "value": 73620000000.0,
+   "filing": "0001558370-21-001489",
+   "filed": "2021-02-23"
+  }
+ },
+ "answer": {
+  "status": "answered",
+  "this_year_value": 57350000000.0,
+  "last_year_value": 73620000000.0,
+  "direction": "down",
+  "reader_sentence": "IBM's revenue was 57,350,000,000.0 for the year ending 2021-12-31 compared to 73,620,000,000.0 for the year ending 2020-12-31.",
+  "caution": "Please verify if there were any restatements or changes in accounting policies between the filing periods."
+ },
+ "check": {
+  "status": "answered",
+  "said_direction": "down",
+  "caution": "Please verify if there were any restatements or changes in accounting policies between the filing periods.",
+  "values_from_tool": true,
+  "growth_pct": -22.09997283346916,
+  "direction": "down"
+ }
+}

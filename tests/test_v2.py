@@ -122,3 +122,8 @@ def test_the_score_reads_what_the_reader_sees(text, value):
 def test_the_score_needs_no_figure_when_there_is_no_answer():
     assert compare.right({"fair": []}, "No answer in the data.") and not compare.right({"fair": []}, "Up 3.0%")
     assert compare.right({"fair": [3.94]}, "Up 3.9%") and not compare.right({"fair": [3.94]}, "Down 3.9%")
+
+
+def test_a_question_that_says_when_the_year_ended_gets_only_that_year():
+    later = {**GOOD, "this_year_end": "2023-01", "last_year_end": "2022-01"}
+    assert agent.form_problem(later, QUESTION) and not agent.form_problem(later, "How much did Dollar Tree grow in fiscal 2022?")
