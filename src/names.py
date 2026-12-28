@@ -2,6 +2,7 @@
 The locked AI test used full names and store.find_company, so that file stays as it was."""
 import json
 import re
+from functools import lru_cache
 
 from census import ROOT
 from site_data import NAMES, tidy
@@ -10,11 +11,13 @@ from site_data import NAMES, tidy
 PLAIN = set("THE AND INC CORP CORPORATION CO COMPANY COMPANIES LTD LIMITED PLC LP LLC NV SA AG SE INCORPORATED COM NEW DE".split())
 
 
-def words_of(name: str) -> list[str]:
+@lru_cache(maxsize=40_000)  # cleaning 13,609 names is most of the work, so each is cleaned once
+def words_of(name: str) -> tuple[str, ...]:
     words = re.sub(r"[^A-Z0-9]+", " ", re.sub("['’]", "", name.upper()))
-    return re.sub(r"(?<=[A-Z]{2}) S\b", "S", words).split()
+    return tuple(re.sub(r"(?<=[A-Z]{2}) S\b", "S", words).split())
 
 
+@lru_cache(maxsize=40_000)
 def core(name: str) -> str:
     """"Coca-Cola Company" and "COCA COLA CO" -> "COCA COLA", "Macy's" and "Macy s Inc" -> "MACYS" """
     words = words_of(name)
@@ -49,5 +52,10 @@ def choose(name: str, every: list[tuple[str, str]]) -> list[dict]:
     return listed if len(listed) > 1 else [*listed, {"id": "", "name": "or another company, by its full name"}]
 
 
+KEPT = {}  # all company names, read once. They change only when the database is filled again
+
+
 def find(db, name: str) -> list[dict]:
-    return choose(name, db.execute("SELECT id, name FROM company ORDER BY name").fetchall())
+    if "names" not in KEPT:  # set in one step, so two requests at the same time cannot fill it twice
+        KEPT["names"] = db.execute("SELECT id, name FROM company ORDER BY name").fetchall()
+    return choose(name, KEPT["names"])

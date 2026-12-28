@@ -1,0 +1,139 @@
+[
+ {
+  "question": "How much did IBM's revenue grow in 2021?",
+  "right": "Up 3.9%",
+  "forms": [
+   {
+    "company": "IBM",
+    "this_year_end": "2021-12",
+    "measure": "revenue",
+    "last_year_end": "2020-12"
+   },
+   {
+    "last_year_end": "2020-12",
+    "this_year_end": "2021-12",
+    "company": "IBM",
+    "measure": "revenue"
+   }
+  ],
+  "replies": {
+   "get_two_years{\"company\": \"IBM\", \"last_year_end\": \"2020-12\", \"measure\": \"revenue\", \"this_year_end\": \"2021-12\"}": {
+    "company": "International Business Machines Corp",
+    "measure": "revenue",
+    "this_year_end": "2021-12-31",
+    "last_year_end": "2020-12-31",
+    "found": true,
+    "same_report": {
+     "this_year": 57350000000.0,
+     "last_year": 55179000000.0,
+     "filing": "0001558370-22-001584",
+     "filed": "2022-02-22"
+    },
+    "note": "Other annual reports give different values. They may not be on the same basis as this report.",
+    "other_values": [
+     {
+      "year_end": "2020-12-31",
+      "value": 73620000000.0,
+      "filing": "0001558370-21-001489",
+      "filed": "2021-02-23"
+     }
+    ]
+   }
+  },
+  "numbers": {
+   "IBM": "CIK0000051143"
+  }
+ },
+ {
+  "question": "Did Pfizer's net income go up in 2019?",
+  "right": "Up 45.9%",
+  "forms": [
+   {
+    "company": "Pfizer",
+    "last_year_end": "2018-12",
+    "this_year_end": "2019-12",
+    "measure": "net income"
+   },
+   {
+    "this_year_end": "2019-12",
+    "last_year_end": "2018-12",
+    "measure": "net income",
+    "company": "Pfizer's"
+   }
+  ],
+  "replies": {
+   "get_two_years{\"company\": \"Pfizer\", \"last_year_end\": \"2018-12\", \"measure\": \"net income\", \"this_year_end\": \"2019-12\"}": {
+    "company": "Pfizer Inc",
+    "measure": "net income",
+    "this_year_end": "2019-12-31",
+    "last_year_end": "2018-12-31",
+    "found": true,
+    "same_report": {
+     "this_year": 16273000000.0,
+     "last_year": 11153000000.0,
+     "filing": "0000078003-20-000014",
+     "filed": "2020-02-27"
+    },
+    "note": "Other annual reports give different values. They may not be on the same basis as this report.",
+    "other_values": [
+     {
+      "year_end": "2019-12-31",
+      "value": 16026000000.0,
+      "filing": "0000078003-22-000027",
+      "filed": "2022-02-24"
+     }
+    ]
+   }
+  },
+  "numbers": {
+   "Pfizer": "CIK0000078003"
+  }
+ },
+ {
+  "question": "What is Apple's free cash flow growth in 2022?",
+  "right": "cannot answer this",
+  "forms": [
+   {
+    "not_covered": true
+   }
+  ],
+  "replies": {},
+  "numbers": {}
+ },
+ {
+  "question": "How much did Costco's revenue grow in 2022 compared with 2015?",
+  "right": "no growth figure is given",
+  "forms": [
+   {
+    "this_year_end": "2022-08",
+    "last_year_end": "2015-08",
+    "measure": "revenue",
+    "company": "Costco"
+   }
+  ],
+  "replies": {
+   "get_two_years{\"company\": \"Costco\", \"last_year_end\": \"2015-08\", \"measure\": \"revenue\", \"this_year_end\": \"2022-08\"}": {
+    "company": "Costco Wholesale Corp New",
+    "measure": "revenue",
+    "this_year_end": "2022-08-28",
+    "last_year_end": "2015-08-30",
+    "found": true,
+    "same_report": null,
+    "this_year": {
+     "value": 226954000000.0,
+     "filing": "0000909832-24-000049",
+     "filed": "2024-10-09"
+    },
+    "last_year": {
+     "value": 116199000000.0,
+     "filing": "0000909832-17-000014",
+     "filed": "2017-10-18"
+    },
+    "warning": "These two values come from different annual reports, and no single annual report in the data shows them together. They may not be on the same basis, so the change between them may not be growth."
+   }
+  },
+  "numbers": {
+   "Costco": "CIK0000909832"
+  }
+ }
+]

@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-labelledby="t">
-  <title id="t">A person asks how much revenue grew. The AI model finds the company and the two years. The tool looks for one annual report with both years. If it is found, the AI model picks the two numbers and code calculates the growth. If not, the reader gets two numbers and no growth figure.</title>
-  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#16181c"/></marker></defs>
-  <rect width="640" height="560" fill="#ffffff"/>
-  <g fill="none" stroke="#16181c" stroke-width="2" marker-end="url(#arrow)"><path d="M320 84V116"/><path d="M320 178V210"/><path d="M175 272V348"/><path d="M485 272V348"/><path d="M175 410V462"/></g>
-  <g stroke="#16181c" stroke-width="2" fill="#ffffff">
-    <rect x="110" y="24" width="420" height="60"/><rect x="110" y="118" width="420" height="60"/>
-    <rect x="30" y="350" width="290" height="60"/><rect x="350" y="350" width="270" height="60" fill="#ffb200"/><rect x="30" y="464" width="290" height="60"/>
-  </g>
-  <rect x="110" y="212" width="420" height="60" fill="#16181c"/>
-  <g font-family="Figtree, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" fill="#16181c">
-    <g font-size="20" font-weight="600" text-anchor="middle">
-      <text x="320" y="61">"How much did IBM's revenue grow?"</text><text x="320" y="155">AI model finds company and years</text>
-      <text x="320" y="249" fill="#ffffff">Tool looks for one report with both</text>
-      <text x="175" y="387">AI model picks the numbers</text><text x="485" y="387">Two numbers, no growth</text><text x="175" y="501">Code calculates growth</text>
-    </g>
-    <g font-size="18" fill="#4b515a"><text x="187" y="318">found</text><text x="497" y="318">not found</text></g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#101b2b"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a6400"/></marker></defs>
+<rect width="400" height="640" rx="14" fill="#ffffff"/>
+<text x="148" y="34" text-anchor="middle" fill="#48566a" font-size="16">“How much did IBM grow in 2021?”</text>
+<path d="M148 44V63" stroke="#101b2b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="16" y="68" width="264" height="72" rx="10" fill="#eaf2fb" stroke="#0a5cb0" stroke-width="2"/><text x="148.0" y="99.0" text-anchor="middle" fill="#101b2b" font-size="16" font-weight="600">The AI fills in a form</text><text x="148.0" y="120.0" text-anchor="middle" fill="#101b2b" font-size="16">company, measure, two years</text>
+<path d="M148 140V163" stroke="#101b2b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="16" y="168" width="264" height="72" rx="10" fill="#0e2038" stroke="#0e2038" stroke-width="2"/><text x="148.0" y="199.0" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="600">Code checks the form</text><text x="148.0" y="220.0" text-anchor="middle" fill="#ffffff" font-size="16">is it what the question asks?</text>
+<path d="M148 240V263" stroke="#101b2b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="16" y="268" width="264" height="72" rx="10" fill="#0e2038" stroke="#0e2038" stroke-width="2"/><text x="148.0" y="299.0" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="600">A tool searches the reports</text><text x="148.0" y="320.0" text-anchor="middle" fill="#ffffff" font-size="16">for one with both years</text>
+<path d="M280 204H334V104H284M280 304H334V200" stroke="#9a6400" stroke-width="2.5" fill="none"/><path d="M334 104H285" stroke="#9a6400" stroke-width="2.5" fill="none" marker-end="url(#g)"/>
+<text x="343" y="152" fill="#101b2b" font-size="15">The</text><text x="343" y="172" fill="#101b2b" font-size="15">reason</text><text x="343" y="192" fill="#101b2b" font-size="15">goes</text><text x="343" y="212" fill="#101b2b" font-size="15">back,</text><text x="343" y="232" fill="#101b2b" font-size="15">once</text>
+<path d="M148 340V360H92V387M148 360H290V387" stroke="#101b2b" stroke-width="2" fill="none" marker-end="url(#a)"/><path d="M92 360V387" stroke="#101b2b" stroke-width="2" marker-end="url(#a)"/>
+<text x="80" y="380" text-anchor="end" fill="#48566a" font-size="15">found</text><text x="302" y="380" fill="#48566a" font-size="15">not found</text>
+<rect x="16" y="390" width="178" height="92" rx="10" fill="#0e2038" stroke="#0e2038" stroke-width="2"/><text x="105.0" y="420.5" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="600">Code calculates</text><text x="105.0" y="441.5" text-anchor="middle" fill="#ffffff" font-size="15">“Up 3.9%”, with a</text><text x="105.0" y="462.5" text-anchor="middle" fill="#ffffff" font-size="15">link to the report</text>
+<rect x="206" y="390" width="178" height="92" rx="10" fill="#0e2038" stroke="#0e2038" stroke-width="2"/><text x="295.0" y="420.5" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="600">No growth figure</text><text x="295.0" y="441.5" text-anchor="middle" fill="#ffffff" font-size="15">the reader gets the</text><text x="295.0" y="462.5" text-anchor="middle" fill="#ffffff" font-size="15">two numbers</text>
+<path d="M200 482V525" stroke="#101b2b" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="16" y="530" width="368" height="88" rx="10" fill="#ffffff" stroke="#8593a5" stroke-width="2" stroke-dasharray="6 5"/><text x="200.0" y="558.5" text-anchor="middle" fill="#101b2b" font-size="15">Every answer is kept with its reason.</text><text x="200.0" y="579.5" text-anchor="middle" fill="#101b2b" font-size="15">A wrong or stopped one becomes a test</text><text x="200.0" y="600.5" text-anchor="middle" fill="#101b2b" font-size="15">that runs on every change.</text>
 </svg>

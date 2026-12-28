@@ -2,8 +2,9 @@
 Run: .venv/Scripts/python src/ask.py "How much did IBM's revenue grow in 2021?"
      .venv/Scripts/python src/ask.py --server      the data tool alone, for any assistant that speaks MCP
 
-It is the tested agent with additions: everyday names, a link to the report, and no growth figure
-unless both numbers are on one line of one report. The additions were made after the AI test and are not part of its result."""
+The question goes to version 2 of the agent, src/v2/agent.py. ask_first() is the version before it: the agent from the
+AI test, with everyday names, a link to the report, and no growth figure unless both numbers are on one line of one report.
+Both were made after the AI test and are not part of its result."""
 import asyncio
 import logging
 import sys
@@ -76,7 +77,7 @@ def final(state: dict, company_id: str) -> str:
     return "\n".join([f"{data['company']}, {data['measure']}: no single report has both years, so no growth figure is given.", *lines])
 
 
-async def ask(question: str) -> str:
+async def ask_first(question: str) -> str:
     from agent import ServiceDown, build_agent
     try:
         state = await build_agent(MODEL, "matched_pair").ainvoke({"question": question})
@@ -86,6 +87,18 @@ async def ask(question: str) -> str:
         return final(state, "")
     with connect() as db:
         return final(state, find(db, state["call"]["company"])[0]["id"])
+
+
+async def ask(question: str) -> str:
+    from agent import ServiceDown
+    from v2.agent import run
+    from v2.held import keep
+    try:
+        state = await run(question)
+    except ServiceDown as problem:
+        return f"No answer: {problem}"
+    keep(state)
+    return state["text"]
 
 
 if __name__ == "__main__":

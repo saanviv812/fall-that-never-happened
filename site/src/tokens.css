@@ -8,12 +8,14 @@
   --ink-2: #48566a;
   --on-navy-2: #c3cedd;
   --line: #d9e0e8;
-  --column: #1c3f6b;
   --action: #0a5cb0; /* every link and button, and nothing else */
   --action-on-navy: #7db8ff;
-  --mixed: #f2b134; /* one meaning: the numbers come from two different reports */
-  --mixed-2: #9a6400;
+  --marker: #ffd873; /* the highlighter: these are the numbers used */
+  --gold: #f2b134; /* a wrong result in a drawing */
+  --wrong: #b3261e;
+  --right: #17694a;
   --display: "Urbanist Variable", sans-serif;
+  --print: "Source Serif 4 Variable", Georgia, serif; /* only for what is printed in a report */
   --text: "Figtree Variable", sans-serif;
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 80px;
   --move: 240ms cubic-bezier(0.2, 0.7, 0.2, 1);

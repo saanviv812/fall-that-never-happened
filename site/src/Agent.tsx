@@ -7,19 +7,21 @@ const day = (d: string) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB"
 function Line({ text }: { text: string }) {
   const url = text.match(LINK)?.[0];
   const words = text.replace(LINK, "").replace(/, $/, "").replace(/\d{4}-\d\d-\d\d/g, day);
+  const [, title, growth] = words.match(/^(.*): ((?:Up|Down|No change).*)$/) ?? [];
+  if (growth) return <><p className="about">{title}</p><p className="grown">{growth}</p></>;
   return <p>{words}{url && <>{words && ". "}<a href={url}>Open the report</a></>}</p>;
 }
 
 export function Agent() {
   return (
-    <section className="band navy" id="agent">
+    <section className="band" id="agent">
       <h2>I built an AI agent that avoids this mistake</h2>
       <p className="lead">It shows growth only when one report has both years.</p>
       <div className="chats">
         {examples.map((e) => (
           <div key={e.question} className="chat">
             <p className="asked">{e.question}</p>
-            <div className="answer">{e.answer.map((line) => <Line key={line} text={line} />)}</div>
+            <div className={`answer ${/: (Up|Down|No change)/.test(e.answer[0]) ? "" : "none"}`}>{e.answer.map((line) => <Line key={line} text={line} />)}</div>
           </div>
         ))}
       </div>

@@ -15,17 +15,20 @@ const trend = counts["revenue trend 2014 to 2023"];
 const recent = counts["newest by year"];
 const sold = reasons.filter((r) => r.kind?.includes("sold")).length;
 
-/** One small column for each company */
-function Companies() {
-  const down = 22;
-  const across = Math.ceil(trend.of / down);
-  const mark = (i: number) => `M${Math.floor(i / down) * 10} ${(i % down) * 10}h7v7h-7z`;
-  const path = (from: number, to: number) => Array.from({ length: to - from }, (_, i) => mark(from + i)).join("");
+const perHundred = (c: { count: number; of: number }) => Math.round((c.count / c.of) * 100);
+const YEARLY = { count: counts.newest.count, of: counts.newest.of };
+const HISTORY = { count: trend.newest, of: trend.of };
+
+/** 100 small reports, with the wrong ones marked */
+function Hundred({ hits, title, text }: { hits: number; title: string; text: string }) {
   return (
-    <svg className="companies" viewBox={`0 0 ${across * 10} ${down * 10}`} role="img" aria-label={`${trend.newest} of ${n(trend.of)} companies have at least one year with a wrong direction.`}>
-      <path className="hit" d={path(0, trend.newest)} />
-      <path d={path(trend.newest, trend.of)} />
-    </svg>
+    <div className="hundred">
+      <svg viewBox="0 0 198 118" role="img" aria-label={`${hits} of 100 marked`}>
+        {Array.from({ length: 100 }, (_, i) => <rect key={i} className={i < hits ? "hit" : ""} x={(i % 20) * 10} y={Math.floor(i / 20) * 24} width="8" height="20" rx="1" />)}
+      </svg>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </div>
   );
 }
 
@@ -38,11 +41,11 @@ export function App() {
         <nav aria-label="Parts of this page"><a href="#agent">The agent</a><a href="#check">Check a company</a><a href="#test">The AI test</a></nav>
       </header>
       <main>
-        <section className="band first">
+        <section className="band navy first">
           <h1>The fall that never happened</h1>
-          <p className="lead">IBM separated its Kyndryl business in 2021. If an AI agent mixes two of its reports, growth becomes a fall.</p>
-          <Compare company={IBM.id} name={IBM.name} item={IBM.reversed[0]} part="Left out with Kyndryl" one={one} onSwitch={setOne} />
-          <p className="small">The business that IBM kept grew 3.9%, about 1 point of it from new sales to Kyndryl. IBM as a whole is smaller. Both 2020 numbers were correct when they were filed.</p>
+          <p className="lead">IBM's 2020 revenue is printed in two of its reports, with two different amounts. An AI agent that mixes the reports sees a fall. IBM's own report shows growth.</p>
+          <Compare company={IBM.id} name={IBM.name} item={IBM.reversed[0]} notes={{ "0001558370-21-001489 0": "with Kyndryl", "0001558370-22-001584 0": "without Kyndryl", "0001558370-22-001584 1": "without Kyndryl" }} one={one} onSwitch={setOne} />
+          <p className="small">IBM separated its Kyndryl business in 2021, so the newer report shows 2020 again without it. Both amounts were correct when they were filed. IBM as a whole is smaller now, and the business it kept grew. About 1 point of that growth is new sales to Kyndryl.</p>
         </section>
 
         <Agent />
@@ -53,14 +56,15 @@ export function App() {
         </section>
 
         <section className="band">
-          <h2>Mixing reports gives {trend.newest} of {n(trend.of)} companies a wrong direction</h2>
-          <p className="lead">Ten years of revenue, with the newest number reported for each year</p>
-          <Companies />
-          <p className="legend"><span className="hit">{trend.newest} companies with at least one wrong direction</span><span>{n(trend.of - trend.newest)} with none</span></p>
-          <p className="small">For one pair of years it is about 1%: {n(counts.newest.count)} of {n(counts.newest.of)} for revenue, operating income and net income. With the first reported numbers, as in the IBM example, it is {n(counts.first.count)}.</p>
+          <h2>The longer the history, the more often it goes wrong</h2>
+          <p className="lead">What happens if a data tool takes the newest number reported for each year</p>
+          <div className="hundreds">
+            <Hundred hits={perHundred(YEARLY)} title="Comparing two years" text={`About ${perHundred(YEARLY)} in 100 comparisons goes the wrong way: ${n(YEARLY.count)} of ${n(YEARLY.of)}.`} />
+            <Hundred hits={perHundred(HISTORY)} title="Ten years of revenue" text={`About ${perHundred(HISTORY)} in 100 companies have at least one year going the wrong way: ${HISTORY.count} of ${n(HISTORY.of)}.`} />
+          </div>
           <details>
             <summary>What is counted, and why it happens</summary>
-            <p>Each square is a company with at least nine yearly comparisons from 2014 to 2023. A wrong direction means that the mixed numbers go up when a single report says down, or the other way round. A changed number is usually normal accounting, not a mistake.</p>
+            <p>The two-year count covers revenue, operating income and net income. With the first reported numbers, as in the IBM example, it is {n(counts.first.count)}. The ten-year count has companies with at least nine yearly comparisons of revenue from 2014 to 2023. A wrong direction means that the mixed numbers go up when a single report says down, or the other way round. A changed number is usually normal accounting, not a mistake.</p>
             <p>The newest numbers go wrong when a new report shows only some of the old years again. Pfizer separated its Upjohn business in 2020. The new report left Upjohn out of 2018, but 2017 was too old to be in it.</p>
             <p>For 2025, the newest numbers are wrong in only {recent["2025"].count} of {n(recent["2025"].of)}, and the first reported numbers in {recent["2025"].first}. For 2023, which has had more time to change, the newest numbers are wrong in {recent["2023"].count} of {n(recent["2023"].of)}.</p>
             <p>Two groups are not counted: years that follow a loss, because growth from a loss has no percentage, and {counts["two reports disagree, left out"]} cases where two reports each show both years and still disagree on the direction. For those, the agent shows both answers.</p>

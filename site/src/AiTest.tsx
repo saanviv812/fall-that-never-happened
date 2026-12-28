@@ -38,7 +38,7 @@ export function AiTest() {
               <th scope="row">{label}</th>
               {[newest, first].map((group) => {
                 const cell = groups[group][reply]["false direction"];
-                return <td key={group}><b className={cell.count ? "some" : ""}>{cell.count}</b> of {cell.of}<small>95% range {percent(cell.low)} to {percent(cell.high)}</small></td>;
+                return <td key={group}><b>{cell.count}</b> of {cell.of}<span className="bar" aria-hidden="true"><i style={{ width: `${(cell.count / cell.of) * 100}%` }} /></span><small>95% range {percent(cell.low)} to {percent(cell.high)}</small></td>;
               })}
             </tr>
           ))}

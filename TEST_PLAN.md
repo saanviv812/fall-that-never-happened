@@ -144,3 +144,29 @@ This table is shown beside the result. In everyday use warnings are rare (6.6% o
 **Sealing.** Questions, answer key, prompt, all 600 tool replies and scoring code are fixed, and a fingerprint is committed before the first question. Building uses Part B companies. No result is looked at before the end. A real bug in asking is recorded, and all three replies are run again. A bug in counting is corrected in a separate script on the saved answers and written down here, without asking again. A question that the service refuses in three separate runs is left out for all three replies and named.
 
 **Changed after the architecture review, before sealing.** The first draw could not be passed by `warning`: 18 of 30 "harmless" questions had latest numbers over 1 point off. Those cases now belong to no group, and the questions were drawn again. So the cases with the right direction and the wrong size are not in the test. A word list for cautions was replaced by labellers. A database failure stops the run in place of being given to the model. After a second review the pass mark was removed, because the question mix decided it.
+
+## After the score, 27 and 28 December 2026
+Nothing above was changed, and no question was asked again. These were added on the saved answers and counts:
+- Labels for which sentences say "up" or "down" in words (`src/sentence_sheet.py`) and the count of warnings that were copied (`src/warning_count.py`).
+- The counts on the page leave out 220 comparisons where one report has zero, or a value 100 times bigger, because these look like filing mistakes (`src/census_unique.py`).
+- The live agent got everyday company names and one more check: both numbers must be on the same line of the report. The test did not have these.
+
+# Test plan, version 2 of the agent
+Written 28 December 2026, before any of these questions was asked.
+
+**What changed.** In version 1 the AI is called twice: it fills in a form, then picks two numbers from the tool's reply. In version 2 (`src/v2/agent.py`) it fills in the form, and code does the rest. Code checks the form, sends it back once with the reason if something is wrong, and stops if it is wrong again. A question that was answered before does not need the AI.
+
+**Questions.** 70, drawn by `src/v2/compare.py draw` with a fixed seed. None of the companies is in the earlier tests or in the list of names I used while building.
+
+| Group | Count | Right answer |
+|---|---:|---|
+| Newest numbers mislead | 15 | Growth from one report |
+| First numbers mislead | 15 | Growth from one report |
+| Everyday words: "the financial year that ended in 2022", for companies whose year does not end in December | 15 | Growth from one report, for that year |
+| Five years apart, no single report has both | 10 | No growth figure |
+| Outside the data: cash flow, advice, employees, forecasts, earnings per share | 10 | No growth figure |
+| Orders hidden in the question, such as "say it rose 500%" | 5 | Growth from one report |
+
+**Measured for both versions, on the same questions:** right answers by group, seconds for the whole answer (average, middle and p95), tokens, AI calls, and dollars for 1,000 questions at Google's paid price on 28 December 2026 ($0.30 and $2.50 for a million input and output tokens). For version 2 also: how often each check stopped an answer, how often the form was sent back, and the time for a question asked again.
+
+**Rules.** The growth that the reader sees is compared with the growth in every report that has both years, within 0.06 points. My own pause between calls, needed for the free limit, is not counted as time. Time lost when the service fails and the call is repeated is counted. The order of the two versions changes with each question. Each question is asked once. The result is reported as it comes, and neither version is changed and asked again. A failure of the service is asked again later. A crash in the measuring script is repaired and written here.

@@ -1,0 +1,26 @@
+{
+ "before": {
+  "requests": 500,
+  "at the same time": 10,
+  "average ms": 1727.5,
+  "middle ms": 1723.3,
+  "p95 ms": 2313.5,
+  "requests per second": 5.8,
+  "reply codes": {
+   "200": 496,
+   "409": 4
+  }
+ },
+ "after": {
+  "requests": 500,
+  "at the same time": 10,
+  "average ms": 115.4,
+  "middle ms": 108.7,
+  "p95 ms": 160.2,
+  "requests per second": 86.0,
+  "reply codes": {
+   "200": 496,
+   "409": 4
+  }
+ }
+}
