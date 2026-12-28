@@ -12,21 +12,7 @@ No number was wrong. The mistake was to compare numbers from two different repor
 
 **[Try it on the live page](https://saanviv812.github.io/fall-that-never-happened/)**. No sign-in is needed.
 
-```mermaid
-flowchart TD
-  A["One question about IBM gets a wrong answer"] --> B["Is it only IBM?<br/>No. 288 of 2,129 companies"]
-  B --> C["I warn the AI<br/>70 of 70 answers still wrong"]
-  C --> D["I give it only the matching numbers<br/>0 of 70 wrong"]
-  D --> E["I build an agent on this idea<br/>65 of 70 right, $0.73 for 1,000 questions"]
-  E --> F["I move one step from the AI to code<br/>67 of 70 right, $0.25"]
-  F --> G["I try prompt caching<br/>It costs more, so I leave it out"]
-  classDef bad fill:#fdeeed,stroke:#c8372d,color:#14213d
-  classDef good fill:#e9f6f1,stroke:#0f7f5a,color:#14213d
-  classDef plain fill:#f4f6fa,stroke:#24406e,color:#14213d
-  class A,C,G bad
-  class D,F good
-  class B,E plain
-```
+<img src="images/journey.svg" width="560" alt="The path of the project. An AI gets one IBM question wrong. 288 of 2,129 companies have the same problem. With a warning, 70 of 70 answers are still wrong. With only the matching numbers, 0 of 70. The first agent gets 65 of 70 right for $0.73. With one step moved to code, 67 of 70 for $0.25. Prompt caching costs $0.45 at best against $0.27, so it is left out.">
 
 ## Why this, and why now
 
@@ -91,7 +77,7 @@ A guardrail is a check that stops a wrong answer before it reaches a person. Her
 
 - **Both numbers must be on one line of one report.** If not, there is no growth figure. This stopped all 8 such answers that reached it.
 - **Questions about something else get "I cannot answer this".** This happened 13 times: 10 were right, 2 were questions with no answer in one report, and 1 was a good question refused by mistake.
-- **The form must match the question.** If the AI writes a company or a year that is not in the question, code sends the form back. This happened twice.
+- **The form must match the question.** If the AI writes a company or a year that is not in the question, or a year end that is not in the data, the form goes back. This happened twice.
 
 The tool can only read the data, and there are limits: 300 characters for a question, two AI calls for an answer and 400 calls in a day.
 

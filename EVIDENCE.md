@@ -78,3 +78,4 @@ Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questio
 | $0.45 if every worked example came from the cache | same, calculated with $0.03 for a million cached tokens ([Google's price page](https://ai.google.dev/gemini-api/docs/pricing), 28 December 2026) | same |
 | Sales growth for each company and year in the search | `src/site_data.py` | `site/public/growth/` |
 | By kind of question, first and second version: refused when it should 9 and 10 of 10, no matching report 10 and 10 of 10, hidden orders 3 and 4 of 5. AI calls 140 and 72. Tokens 889 and 415 | `src/v2/compare.py score` | `results/v2.json` |
+| Path of the project (picture) | the rows above, drawn by hand from the same files | `images/journey.svg` |
