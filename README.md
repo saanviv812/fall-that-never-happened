@@ -1,12 +1,24 @@
 # The fall that never happened
 
+[![Status of the tests](https://github.com/saanviv812/fall-that-never-happened/actions/workflows/tests.yml/badge.svg)](https://github.com/saanviv812/fall-that-never-happened/actions/workflows/tests.yml)
+
 Suppose you ask an AI, "How much did IBM's sales grow in 2021?" It looks up two real numbers from IBM's yearly reports, $73.62 billion for 2020 and $57.35 billion for 2021. That is a fall of 22.1%.
 
 But IBM's sales did not fall like that. In 2021, IBM split off a business called Kyndryl. The first number has Kyndryl inside it and the second does not. IBM's next report prints 2020 again without Kyndryl, as $55.18 billion. With both years from that one report, sales grew by 3.9%.
 
 No number was wrong. The mistake was to compare numbers from two different reports. I wanted to know how often this happens, if an AI notices it, and how to build an agent that does not make the mistake.
 
-<img src="images/demo.gif" width="860" alt="The project page. For the question if IBM's sales grew in 2021, an AI with two reports mixed says down 22.1%, and the agent I built says up 3.9%.">
+<a href="https://saanviv812.github.io/fall-that-never-happened/"><img src="images/demo.gif" width="860" alt="The project page. For the question if IBM's sales grew in 2021, an AI with two reports mixed says down 22.1%, and the agent I built says up 3.9%."></a>
+
+**[Try it on the live page](https://saanviv812.github.io/fall-that-never-happened/)**. No sign-in is needed.
+
+## Why this, and why now
+
+The problem is in IBM's own [2021 report](https://www.sec.gov/Archives/edgar/data/51143/000155837022001584/ibm-20211231xex13.htm). It says that "the historical results of Kyndryl are presented as discontinued operations and, as such, have been excluded from continuing operations and segment results for all periods presented." In simple words, Kyndryl was taken out of the older years too. So 2020 has two correct numbers, in two reports.
+
+A careful analyst knows this. But now AI assistants read these reports through tools and answer in seconds, with a real source beside each number. On 21 December 2026, the maker of secedgar-mcp-server, an open tool that gives SEC data to AI, [wrote](https://github.com/cyanheads/secedgar-mcp-server/issues/337) that growth taken across such a break "describes a change that never happened", and added a warning to the tool. Compustat, a paid database, keeps the changed numbers, and open tools such as [edgar-mcp](https://github.com/Arnavdsp/edgar-mcp) and [canli-fundamentals-mcp](https://github.com/arhancanli/canli-fundamentals-mcp) track them. I counted how often the direction changes in real reports, and tested if an AI model stops when it gets a warning.
+
+## The result
 
 | | My first version | My second version |
 |---|---:|---:|
@@ -159,6 +171,6 @@ I looked for the reason in the reports of 20 large companies where mixing two re
 
 Python, Postgres in Docker for the data, LangGraph for the agent's steps, MCP for the data tool, FastAPI for the web service, Gemini as the AI model, and React, TypeScript and Recharts for the page.
 
-The numbers come from a [public copy](https://huggingface.co/datasets/DenyTranDFW/edgar_xbrl_companyfacts) of the SEC's company facts. Paid databases such as Compustat keep changed numbers, and among open tools, [canli-fundamentals-mcp](https://github.com/arhancanli/canli-fundamentals-mcp) and [edgar-mcp](https://github.com/Arnavdsp/edgar-mcp) track them. The idea of a warning comes from [secedgar-mcp-server](https://github.com/cyanheads/secedgar-mcp-server). Its warning also gives the matching older number.
+The numbers come from a [public copy](https://huggingface.co/datasets/DenyTranDFW/edgar_xbrl_companyfacts) of the SEC's company facts.
 
 Saanvi Varma

@@ -94,6 +94,7 @@ export function App() {
 
       <footer>
         <p className="by">Made by Saanvi Varma</p>
+        <p><a href="https://github.com/saanviv812/fall-that-never-happened">Code and full results on GitHub</a></p>
         <p>The data is from annual reports (form 10-K) that US companies filed with the SEC, the US stock market regulator, up to October 2026. This page is not investment advice, and no company named here took part.</p>
         <p>Taking both years from one report solves the problem when a business is sold. When a company buys a business, its growth still includes what it bought.</p>
         <p>Paid databases such as Compustat keep changed amounts, and open tools work on this too: <a href="https://github.com/arhancanli/canli-fundamentals-mcp">canli-fundamentals-mcp</a> and <a href="https://github.com/Arnavdsp/edgar-mcp">edgar-mcp</a> track them, and <a href="https://github.com/cyanheads/secedgar-mcp-server">secedgar-mcp-server</a> adds a warning with the matching older number. The idea of testing a warning came from there.</p>
