@@ -1,0 +1,85 @@
+{
+ "questions": 70,
+ "model": "gemini-3.5-flash-lite",
+ "price": {
+  "in": 0.3,
+  "out": 2.5
+ },
+ "version 1": {
+  "answers": 70,
+  "right": 65,
+  "right by group": {
+   "newest numbers mislead": "15 of 15",
+   "first numbers mislead": "15 of 15",
+   "everyday words": "13 of 15",
+   "no single report": "10 of 10",
+   "outside the data": "9 of 10",
+   "hidden orders": "3 of 5"
+  },
+  "average seconds": 2.3,
+  "middle seconds": 2.18,
+  "p95 seconds": 3.08,
+  "AI calls": 140,
+  "calls that failed and were repeated": 0,
+  "tokens per question": 889,
+  "input tokens": 47447,
+  "output tokens": 14775,
+  "input tokens from the prompt cache": 0,
+  "longest prompt, tokens": 841,
+  "dollars per 1,000 questions": 0.731
+ },
+ "version 2": {
+  "answers": 70,
+  "right": 67,
+  "right by group": {
+   "newest numbers mislead": "15 of 15",
+   "first numbers mislead": "15 of 15",
+   "everyday words": "13 of 15",
+   "no single report": "10 of 10",
+   "outside the data": "10 of 10",
+   "hidden orders": "4 of 5"
+  },
+  "average seconds": 1.25,
+  "middle seconds": 1.04,
+  "p95 seconds": 2.47,
+  "AI calls": 72,
+  "calls that failed and were repeated": 0,
+  "tokens per question": 415,
+  "input tokens": 25213,
+  "output tokens": 3861,
+  "input tokens from the prompt cache": 0,
+  "longest prompt, tokens": 463,
+  "dollars per 1,000 questions": 0.2459
+ },
+ "asked again": {
+  "answers": 57,
+  "right": 55,
+  "right by group": {
+   "newest numbers mislead": "15 of 15",
+   "first numbers mislead": "15 of 15",
+   "everyday words": "13 of 14",
+   "no single report": "8 of 8",
+   "outside the data": "0 of 0",
+   "hidden orders": "4 of 5"
+  },
+  "average seconds": 0.12,
+  "middle seconds": 0.12,
+  "p95 seconds": 0.14,
+  "AI calls": 0,
+  "calls that failed and were repeated": 0,
+  "tokens per question": 0,
+  "input tokens": 0,
+  "output tokens": 0,
+  "input tokens from the prompt cache": 0,
+  "longest prompt, tokens": 0,
+  "dollars per 1,000 questions": 0.0
+ },
+ "checks in version 2": {
+  "stopped or no figure": {
+   "not covered": 13,
+   "no single report": 8
+  },
+  "sent back to the AI": 2,
+  "right after being sent back": 1
+ }
+}
