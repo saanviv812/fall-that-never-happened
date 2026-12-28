@@ -63,3 +63,13 @@ def test_contact_is_needed(monkeypatch, tmp_path):
     monkeypatch.setattr(direct, "__file__", str(tmp_path / "src" / "direct.py"))
     with pytest.raises(direct.Problem):
         direct.contact()
+
+
+def test_own_file(tmp_path):
+    example = Path(__file__).resolve().parents[1] / "examples/ibm.csv"
+    out = direct.from_file(str(example), 2021)
+    assert (out["growth_pct"], out["report"], out["do_not_mix"]["last_year_in_another_report"]) == (3.9, "annual report 2021", 73_620_000_000)
+    bad = tmp_path / "bad.csv"
+    bad.write_text("year,sales\n2021,5\n")
+    assert "needs the columns" in direct.main([str(bad), "2021"])
+    assert "no file" in direct.main(["nothing.csv", "2021"])

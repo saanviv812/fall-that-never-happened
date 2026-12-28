@@ -1,16 +1,16 @@
 """Growth of one US company, read straight from the SEC. No download, no database, no AI key.
 Run: python src/direct.py IBM 2021
+     python src/direct.py examples/ibm.csv 2021        your own numbers from a file, nothing is sent anywhere
      python src/direct.py "Dollar Tree" 2025 "net income"
      python src/direct.py --server        the same as an MCP tool, for any AI assistant that can use one
 The SEC asks for a contact email with each request. Put your own in SEC_CONTACT, in .env or the environment."""
+import csv
 import os
 import re
 import sys
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
-
-import httpx
 
 from one_line import reply
 from replies import growth
@@ -38,6 +38,7 @@ def contact() -> str:
 
 @lru_cache(maxsize=20)  # one company is read once while the tool runs
 def read(url: str) -> dict:
+    import httpx  # not needed when the numbers come from a file
     try:
         answer = httpx.get(url, headers={"User-Agent": f"company growth tool {contact()}"}, timeout=30)
     except httpx.HTTPError:
@@ -87,20 +88,16 @@ def two_years(rows: list[dict], year: int) -> tuple[str, str]:
     return this[-1], before[-1]
 
 
-def look_up(company: str, year: int, measure: str = "revenue") -> dict:
-    if measure not in MEASURES:
-        raise Problem("The measure can be revenue, operating income or net income.")
-    chosen = choose(company, list(read("https://www.sec.gov/files/company_tickers.json").values()))
-    rows = rows_of(read(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{chosen['cik_str']:010d}.json"), measure)
+def compare(rows: list[dict], year: int, about: dict) -> tuple[dict, dict | None]:
+    """The answer from any rows, and the pair of numbers it used."""
     this_end, last_end = two_years(rows, year)
     found = reply([r for r in rows if r["year_end"] in (this_end, last_end)], this_end, last_end, "matched_pair")
     pair = found["same_report"]
-    out = {"company": chosen["title"], "measure": measure, "this_year_end": this_end, "last_year_end": last_end}
+    out = {**about, "this_year_end": this_end, "last_year_end": last_end}
     if not pair:
-        return {**out, "growth_pct": None, "reason": "No single report has both years, so no growth figure is given."}
+        return {**out, "growth_pct": None, "reason": "No single report has both years, so no growth figure is given."}, None
     percent = growth(pair["this_year"], pair["last_year"])
-    out |= {"growth_pct": None if percent is None else round(percent, 1), "this_year": pair["this_year"], "last_year": pair["last_year"], "report_filed": pair["filed"],
-            "report": f"https://www.sec.gov/Archives/edgar/data/{chosen['cik_str']}/{pair['filing'].replace('-', '')}/{pair['filing']}-index.htm"}
+    out |= {"growth_pct": None if percent is None else round(percent, 1), "this_year": pair["this_year"], "last_year": pair["last_year"], "report_filed": pair["filed"], "report": pair["filing"]}
     if percent is None:
         out["reason"] = "The year before was a loss or zero, so growth has no percentage."
     if "other_report" in found:
@@ -109,6 +106,29 @@ def look_up(company: str, year: int, measure: str = "revenue") -> dict:
     far = [v for v in found.get("other_values", []) if v["year_end"] == last_end and abs(v["value"] - pair["last_year"]) > 0.01 * abs(pair["last_year"])]
     if far:
         out["do_not_mix"] = {"last_year_in_another_report": far[0]["value"], "filed": far[0]["filed"]}
+    return out, pair
+
+
+def from_file(path: str, year: int) -> dict:
+    """Your own numbers. One row for each amount in each report, with the columns line, report, filed, year_end and value."""
+    try:
+        with open(path, newline="", encoding="utf-8-sig") as file:
+            rows = [{"tag": r["line"], "accn": r["report"], "filed": date.fromisoformat(r["filed"]).isoformat(), "year_end": date.fromisoformat(r["year_end"]).isoformat(), "value": float(r["value"])} for r in csv.DictReader(file)]
+    except FileNotFoundError:
+        raise Problem(f"There is no file {path}.") from None
+    except (KeyError, ValueError, TypeError) as error:
+        raise Problem(f"The file needs the columns line, report, filed, year_end and value, with dates as 2021-12-31 and plain numbers. Problem: {error}") from None
+    return compare(rows, year, {"file": path})[0]
+
+
+def look_up(company: str, year: int, measure: str = "revenue") -> dict:
+    if measure not in MEASURES:
+        raise Problem("The measure can be revenue, operating income or net income.")
+    chosen = choose(company, list(read("https://www.sec.gov/files/company_tickers.json").values()))
+    rows = rows_of(read(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{chosen['cik_str']:010d}.json"), measure)
+    out, pair = compare(rows, year, {"company": chosen["title"], "measure": measure})
+    if pair:
+        out["report"] = f"https://www.sec.gov/Archives/edgar/data/{chosen['cik_str']}/{pair['filing'].replace('-', '')}/{pair['filing']}-index.htm"
     return out
 
 
@@ -131,7 +151,7 @@ def main(words: list[str]) -> str:
     if len(words) not in (2, 3) or not re.fullmatch(r"(19|20)\d\d", words[1]):
         return __doc__
     try:
-        out = look_up(words[0], int(words[1]), *words[2:])
+        out = from_file(words[0], int(words[1])) if words[0].lower().endswith(".csv") else look_up(words[0], int(words[1]), *words[2:])
     except Problem as problem:
         return str(problem)
     return "\n".join(f"{key.replace('_', ' ')}: {value:,.0f}" if key in ("this_year", "last_year") else f"{key.replace('_', ' ')}: {value}" for key, value in out.items())
