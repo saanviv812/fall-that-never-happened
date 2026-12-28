@@ -29,7 +29,7 @@ def long_guide() -> str:
     """Rules and worked examples that are the same in every request. The companies are invented, so no test question is helped."""
     months = {"January": "01", "March": "03", "June": "06", "September": "09", "December": "12"}
     measures = ("revenue", "operating income", "net income")
-    names = [f"{a} {b}" for a in ("Example North", "Example South", "Example East", "Example West", "Example Hill", "Example Lake") for b in ("Foods Inc", "Motors Corp", "Energy Co", "Software Inc", "Retail Group", "Health Corp", "Steel Co")]
+    names = [f"{a} {b}" for a in ("Example North", "Example South", "Example East", "Example West", "Example Hill", "Example Lake", "Example Bay", "Example Park", "Example Field") for b in ("Foods Inc", "Motors Corp", "Energy Co", "Software Inc", "Retail Group", "Health Corp", "Steel Co")]
     lines = ["Here are worked examples. The year ends are always the month in which the financial year ended. The company is copied from the question."]
     for i, name in enumerate(names):
         month, number = list(months.items())[i % 5]

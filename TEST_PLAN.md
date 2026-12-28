@@ -202,7 +202,7 @@ Written 28 December 2026, before it was run.
 **Three ways, the same agent and the same model.**
 1. *New connection:* version 2 as it was tested. A new connection to Google for each AI call.
 2. *Open connection:* the same request, but the connection stays open between questions.
-3. *Long prompt with caching:* also an open connection, with 42 worked examples before the question. This part is the same in each request, so Google can keep it in its prompt cache (the minimum is 4,096 tokens).
+3. *Long prompt with caching:* also an open connection, with 63 worked examples before the question. This part is the same in each request, so Google can keep it in its prompt cache (the minimum is 4,096 tokens).
 
 **Questions.** The 30 from version 2 in the groups "first numbers mislead" and "everyday words". They were asked before, so this is a test of speed and cost. The right answers are counted only to see that nothing gets worse. The companies in the worked examples are invented.
 
