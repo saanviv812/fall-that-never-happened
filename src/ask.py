@@ -2,17 +2,20 @@
 Run: .venv/Scripts/python src/ask.py "How much did IBM's revenue grow in 2021?"
      .venv/Scripts/python src/ask.py --server      the data tool alone, for any assistant that speaks MCP
 
-It is the tested agent with three additions: everyday names, a link to the report, and no growth figure
-unless both numbers are in one report. The additions were made after the AI test and are not part of its result."""
+It is the tested agent with additions: everyday names, a link to the report, and no growth figure
+unless both numbers are on one line of one report. The additions were made after the AI test and are not part of its result."""
 import asyncio
 import logging
 import sys
 
 import server
 from names import find
+from one_line import reply
+from replies import growth
 from store import connect
 
-server.find_company = find  # server.py is locked with the test, so the better name search is put in from here
+# server.py is locked with the test, so the better name search and the stricter reply are put in from here
+server.find_company, server.reply = find, reply
 
 MODEL = "gemini-3.5-flash-lite"
 
@@ -59,10 +62,16 @@ def final(state: dict, company_id: str) -> str:
             title += "no percentage, because the year before was a loss or zero"
         else:
             title += {"up": "Up", "down": "Down", "same": "No change,"}[result["direction"]] + f" {abs(result['growth_pct']):.1f}%"
+        rival = next((p for p in (data.get("other_report"), data["same_report"]) if p and p["filing"] != report["filing"]), None)
+        more = []
+        if rival and (other := growth(rival["this_year"], rival["last_year"])) is not None:
+            against = (now - before) * (rival["this_year"] - rival["last_year"]) < 0
+            more = [f"The report filed {rival['filed']} also has both years and gives {'up' if other > 0 else 'down'} {abs(other):.1f}%."
+                    + (" The two reports disagree on the direction, so read both." if against else "")]
         return "\n".join([title, f"{money(before)} to {money(now)}, both from the report filed {report['filed']}", link(company_id, report["filing"]),
-                          *others(data, {this_end: now, last_end: before})])
+                          *(more or others(data, {this_end: now, last_end: before}))])
     if data.get("same_report"):
-        return "The AI did not use two numbers from one report, so no growth figure is given."
+        return "The AI did not give two numbers from one report, so no growth figure is given. The data has revenue, operating income and net income only."
     lines = [f"Year ended {data[f'{y}_end']}: {money(data[y]['value'])}, report filed {data[y]['filed']}, {link(company_id, data[y]['filing'])}" for y in ("last_year", "this_year")]
     return "\n".join([f"{data['company']}, {data['measure']}: no single report has both years, so no growth figure is given.", *lines])
 

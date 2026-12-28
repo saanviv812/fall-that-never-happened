@@ -20,12 +20,10 @@ const example = (pfizer as unknown as Company).reversed.find((r) => r.measure ==
 export function AiTest() {
   const wrong = groups[newest].warning["false direction"];
   return (
-    <section>
+    <section className="band navy" id="test">
       <h2>The AI copied the warning and answered anyway</h2>
-      <p>I gave Gemini 3.5 Flash-Lite the same 200 growth questions with three versions of a data tool. One version gives the newest number for each year. If no single report has those two numbers together, it adds a warning that they may not be comparable.</p>
-      <p>A warning appeared in {appeared} questions. The AI was allowed to say "cannot compare", but it answered all {appeared}, and copied the warning into its note for the reader each time. My instructions asked for such a note, so the copying is expected. The choice to answer was its own.</p>
-      <p>In {wrong.count} of these questions the two numbers point the wrong way, so the growth from its answer was wrong too. Pfizer's 2018 revenue is one: {change(example.mixed).toLowerCase()} from the newest numbers, {change(example.same).toLowerCase()} inside one report.</p>
-      <table>
+      <p className="lead">A warning came with {appeared} questions. The AI could say "cannot compare", but it answered all {appeared}.</p>
+      <div className="wide"><table>
         <caption>Answers whose growth had the wrong direction</caption>
         <thead>
           <tr>
@@ -45,12 +43,15 @@ export function AiTest() {
             </tr>
           ))}
         </tbody>
-      </table>
-      <p>In the IBM type of question the newest numbers are already right, so 0 of 40 in the first row is expected. The last row is also expected, because that tool hands over the matching numbers.</p>
-      <p>For a team that builds such a tool, my suggestion is to return both years from one report. Giving every reported number also did well here: this model was wrong in 3 of 110, so it rarely mixes reports when it can see all of them. I did not test clearer instructions or a stronger model. The agent above also has a check in code that was added after this test, so it is not part of the result.</p>
+      </table></div>
+      <p className="small">I chose the {wrong.of} and 40 questions because mixing reports reverses the answer, so they do not show how often this happens in daily use. The last row is expected to be 0, because that tool hands over the matching numbers.</p>
       <details>
         <summary>How the test was done</summary>
-        <p>The {wrong.of} and 40 questions were chosen because mixing reports clearly reverses the answer, so these counts do not show how often it happens in daily use. All three versions answered 60 of 60 easier questions correctly, and said that the data was missing in 15 of 15 questions about companies or years that are not there. With every number given, the AI said "cannot compare" in 2 of the 40.</p>
+        <p>I gave Gemini 3.5 Flash-Lite the same 200 growth questions with three versions of a data tool. The first version gives the newest number for each year. If no single report has those two numbers together, it adds a warning that they may not be comparable.</p>
+        <p>The AI copied the warning into its note for the reader each time. My instructions asked for such a note, so the copying is expected. The choice to answer was its own.</p>
+        <p>In {wrong.count} of the {appeared} questions the two numbers point the wrong way, so the growth from the answer was wrong too. Pfizer's 2018 revenue is one: {change(example.mixed).toLowerCase()} from the newest numbers, {change(example.same).toLowerCase()} inside one report. In the IBM type of question the newest numbers are already right, so 0 of 40 is expected there.</p>
+        <p>For a team that builds such a tool, my suggestion is to return both years from one report. Giving every reported number also did well: this model was wrong in 1 of 70 and 2 of 40. I did not test clearer instructions or a stronger model. The agent on this page has extra checks that were added after this test, so they are not part of the result.</p>
+        <p>All three versions answered 60 of 60 easier questions correctly, and said that the data was missing in 15 of 15 questions about companies or years that are not there. With every number given, the AI said "cannot compare" in 2 of the 40.</p>
         <p>A reader who always follows the warning would get 0 of {wrong.of} wrong, but would also leave 30 easier questions unanswered. A reader who never follows it would get all {wrong.of} wrong. The AI did the second.</p>
         <p>In {sentences["false direction in words"]} of the {sentences.answers} answers, the sentence for the reader said "up" or "down" in words. The other {sentences["two amounts, no direction in words"]} gave the two amounts beside the warning.</p>
         <p>In an earlier test with 30 other questions, each asked twice, the same model saw one report at a time and gave no wrong direction in 60 answers. When it saw every number, 3 of 60 were wrong.</p>

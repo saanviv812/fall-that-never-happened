@@ -37,13 +37,14 @@ export function Search({ start }: { start: Company }) {
     return asked.current;
   }
 
-  const found = useMemo(() => {
+  function match(all: Company[]): Company[] {
     const typed = bare(text);
-    if (typed.length < 2 || !Array.isArray(all)) return [];
+    if (typed.length < 2) return [];
     const starts = all.filter((c) => key(c.name).startsWith(typed) || initials(c.name).startsWith(typed));
     const known = all.filter((c) => KNOWN.get(typed)?.includes(c.id));
     return [...new Set([...known, ...starts, ...all.filter((c) => !starts.includes(c) && key(c.name).includes(typed))])].slice(0, 6);
-  }, [text, all]);
+  }
+  const found = useMemo(() => (Array.isArray(all) ? match(all) : []), [text, all]);
 
   function choose(c: Company) {
     setCompany(c); setAt(0); setText("");
@@ -67,7 +68,7 @@ export function Search({ start }: { start: Company }) {
         <input id="company" ref={input} type="search" autoComplete="off" value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value); }}
           onKeyDown={(e) => {
             if (e.key === "Escape") setText("");
-            if (e.key === "Enter" && found[0]) choose(found[0]);
+            if (e.key === "Enter") load().then((every) => { const first = match(every)[0]; if (first) choose(first); }, () => undefined);
             if (e.key === "ArrowDown") { e.preventDefault(); list.current?.querySelector("button")?.focus(); }
           }} />
         <div role="status">
@@ -96,7 +97,7 @@ export function Search({ start }: { start: Company }) {
         <h3 ref={title} tabIndex={-1}>{company.name}</h3>
         <p>
           {company.reversed.length
-            ? `Mixing two reports reverses the direction in ${company.reversed.length} of ${company.checked} ${times}.`
+            ? `Taking the first or the newest number for each year reverses the direction in ${company.reversed.length} of ${company.checked} ${times}.`
             : `Mixing reports does not reverse the direction in ${company.checked === 1 ? "the one yearly comparison" : `any of the ${company.checked} yearly comparisons`} I checked.`}
         </p>
         {company.reversed.length > 1 && (

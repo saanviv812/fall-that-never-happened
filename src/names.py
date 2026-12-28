@@ -39,8 +39,9 @@ def choose(name: str, every: list[tuple[str, str]]) -> list[dict]:
         sure = len(numbers) == 1
     else:
         found = [(i, n) for i, n in every if core(n) == typed]
-        sure = len(found) == 1
-        found = found or [(i, n) for i, n in every if core(n).startswith(typed + " ")][:5]
+        longer = [(i, n) for i, n in every if core(n).startswith(typed + " ")]  # "Vertex" can also be Vertex Pharmaceuticals
+        sure = len(found) == 1 and not longer
+        found = (found + longer)[:6]
     named = [{"id": i, "name": NAMES.get(int(i[3:])) or tidy(n)} for i, n in found]
     if sure or not named:
         return named

@@ -19,7 +19,9 @@ export function Compare({ company, name, item, part, one, onSwitch }: Props) {
   const box = (a: number, b: number) => ({ bottom: `${pct(Math.min(a, b))}%`, height: `${pct(Math.max(a, b)) - pct(Math.min(a, b))}%` });
   const line = (v: [number, number]) => ({ x1: 0, y1: 100 - pct(v[0]), x2: 100, y2: 100 - pct(v[1]) });
   const why = reasons.find((r) => r.quote && r.id === company && item.measure === "revenue" && r.years[1] === item.years[1]);
-  const changed = [0, 1].filter((i) => item.mixed[i] !== item.same[i]).map((i) => `${year(item.years[i])} as ${money(item.same[i])}, not ${money(item.mixed[i])}`);
+  // 7 pairs look the same after rounding, so they are written in full
+  const both = (a: number, b: number) => (money(a) === money(b) ? [a, b].map((v) => `$${v.toLocaleString("en-US")}`) : [money(a), money(b)]);
+  const changed = [0, 1].filter((i) => item.mixed[i] !== item.same[i]).map((i) => { const [right, other] = both(item.same[i], item.mixed[i]); return `${year(item.years[i])} as ${right}, not ${other}`; });
 
   const bought = BOUGHT[`${company} ${item.years[1]} ${item.measure}`];
 
@@ -44,7 +46,7 @@ export function Compare({ company, name, item, part, one, onSwitch }: Props) {
           return (
             <div className="column" key={i}>
               <div className="solid" style={box(0, solid)} />
-              {mixed !== solid && <div className={extra ? "part mixed off" : "part mixed"} style={box(solid, mixed)}>{extra && room && <span>{part ? `${part}, ${amount}` : `${amount}, in this number only`}</span>}</div>}
+              {mixed !== solid && <div className={extra ? "part mixed off" : "part mixed"} style={box(solid, mixed)}>{extra && room && <span>{part ? `${part}, ${amount}` : one ? `${amount}, left out` : `${amount}, in this number only`}</span>}</div>}
               {same !== solid && <div className="part same" style={box(solid, same)}>{room && <span>{amount} missing</span>}</div>}
             </div>
           );
@@ -55,6 +57,10 @@ export function Compare({ company, name, item, part, one, onSwitch }: Props) {
           <line className="of-same" {...line(item.same)} />
         </svg>
       </div>
+      <p className="key">
+        {[0, 1].some((i) => Math.abs(item.mixed[i]) > Math.abs(item.same[i]) || item.mixed[i] * item.same[i] < 0) && <span className="mixed">{one ? "Not in this report" : "Not in the report with both years"}</span>}
+        {!one && [0, 1].some((i) => Math.abs(item.mixed[i]) < Math.abs(item.same[i]) || item.mixed[i] * item.same[i] < 0) && <span className="same">Missing from the mixed number</span>}
+      </p>
       <div className="labels">
         {[0, 1].map((i) => (
           <p key={i}>

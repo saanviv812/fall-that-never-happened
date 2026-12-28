@@ -7,7 +7,8 @@ import psycopg
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
-from replies import REPLIES, growth, reply
+from one_line import reply
+from replies import REPLIES, growth
 from names import find
 from store import connect, read_rows, year_end_in
 

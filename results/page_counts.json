@@ -1,4 +1,5 @@
 {
+ "two reports disagree, left out": 467,
  "repeats left out": 153,
  "sign mistakes left out": 59,
  "over 100 times apart left out": 220,
@@ -20,30 +21,37 @@
  "newest by year": {
   "2020": {
    "count": 57,
+   "first": 60,
    "of": 8850
   },
   "2021": {
    "count": 67,
+   "first": 68,
    "of": 8529
   },
   "2022": {
    "count": 97,
+   "first": 58,
    "of": 9309
   },
   "2023": {
    "count": 90,
+   "first": 71,
    "of": 8946
   },
   "2024": {
    "count": 10,
+   "first": 67,
    "of": 8531
   },
   "2025": {
    "count": 2,
+   "first": 70,
    "of": 8148
   },
   "2026": {
    "count": 0,
+   "first": 5,
    "of": 1183
   }
  },

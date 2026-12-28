@@ -27,6 +27,8 @@ def far_apart(pairs: pd.DataFrame, times: float = 100) -> pd.Series:
 
 def counts(pairs: pd.DataFrame) -> dict:
     clear = pairs[~pairs.fair_disagree]
+    split = one_report_once(pairs[pairs.fair_disagree])
+    split = split[~sign_mistake(split) & ~far_apart(split)]
     once = one_report_once(clear)
     signs = sign_mistake(once)
     repeats = len(clear) - len(once)
@@ -36,9 +38,9 @@ def counts(pairs: pd.DataFrame) -> dict:
     trend = once[(once.measure == "revenue") & year.between(2014, 2023)].groupby("company").agg(
         years=("year_end", "nunique"), newest=("latest_wrong_direction", "any"), first=("first_wrong_direction", "any"))
     trend = trend[trend.years >= 9]
-    return {"repeats left out": repeats, "sign mistakes left out": int(signs.sum()), "over 100 times apart left out": int(far.sum()), "companies": int(once.company.nunique()),
+    return {"two reports disagree, left out": len(split), "repeats left out": repeats, "sign mistakes left out": int(signs.sum()), "over 100 times apart left out": int(far.sum()), "companies": int(once.company.nunique()),
             "newest": rate(once, "latest_wrong_direction"), "first": rate(once, "first_wrong_direction"),
-            "newest by year": {str(y): {"count": int(g.latest_wrong_direction.sum()), "of": len(g)} for y, g in once.groupby(year) if y >= 2020},
+            "newest by year": {str(y): {"count": int(g.latest_wrong_direction.sum()), "first": int(g.first_wrong_direction.sum()), "of": len(g)} for y, g in once.groupby(year) if y >= 2020},
             "revenue trend 2014 to 2023": {"of": len(trend), "newest": int(trend.newest.sum()), "first": int(trend["first"].sum())}}
 
 

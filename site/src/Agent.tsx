@@ -12,8 +12,9 @@ function Line({ text }: { text: string }) {
 
 export function Agent() {
   return (
-    <section>
-      <h2>I built an AI agent that shows growth only from one report</h2>
+    <section className="band navy" id="agent">
+      <h2>I built an AI agent that avoids this mistake</h2>
+      <p className="lead">It shows growth only when one report has both years.</p>
       <div className="chats">
         {examples.map((e) => (
           <div key={e.question} className="chat">
@@ -23,13 +24,15 @@ export function Agent() {
         ))}
       </div>
       <p className="note">Real answers, saved on {day(examples[0].asked)}.</p>
-      <ol className="steps">
-        <li><b>The AI model</b> finds the company, the measure and the two years in the question.</li>
-        <li><b>The tool</b> looks in 608,188 reported values for one annual report that has both years.</li>
-        <li><b>The AI model</b> picks the two numbers. It does not calculate.</li>
-        <li><b>Code</b> checks that both numbers are in one report and calculates the growth.</li>
-      </ol>
-      <p>Built with Python, Postgres, Docker, LangGraph, an MCP tool server, FastAPI, Gemini, React and TypeScript.</p>
+      <details>
+        <summary>How the agent works</summary>
+        <ol>
+          <li>The AI model finds the company, the measure and the two years in the question.</li>
+          <li>The tool looks in 608,188 reported values for one annual report that has both years on the same line.</li>
+          <li>The AI model picks the two numbers. It does not calculate.</li>
+          <li>Code checks that both numbers are from one report, and calculates the growth.</li>
+        </ol>
+      </details>
     </section>
   );
 }
