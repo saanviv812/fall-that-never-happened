@@ -8,6 +8,9 @@ const BOUGHT: Record<string, string> = { "101829 2020-12-31 revenue": "Most of t
 type Paper = { filing: string; filed: string; values: [number?, number?] };
 type Props = { company: number; name: string; item: Reversal; notes?: Record<string, string>; one: boolean; onSwitch: (one: boolean) => void };
 
+/** The report a mixed number is shown on. If the report with both years prints the same number, no third report is needed. */
+const source = (item: Reversal, i: number) => (item.mixed[i] === item.same[i] ? item.sameFrom : item.mixedFrom[i]);
+
 /** The reports that the numbers come from, oldest first */
 function papers(item: Reversal): Paper[] {
   const all = new Map<string, Paper>();
@@ -16,7 +19,7 @@ function papers(item: Reversal): Paper[] {
     paper.values[i] = value;
     all.set(filing, paper);
   };
-  [0, 1].forEach((i) => { add(item.mixedFrom[i], item.mixedFiled[i], i, item.mixed[i]); add(item.sameFrom, item.sameFiled, i, item.same[i]); });
+  [0, 1].forEach((i) => { if (source(item, i) !== item.sameFrom) add(item.mixedFrom[i], item.mixedFiled[i], i, item.mixed[i]); add(item.sameFrom, item.sameFiled, i, item.same[i]); });
   return [...all.values()].sort((a, b) => a.filed.localeCompare(b.filed));
 }
 
@@ -27,7 +30,7 @@ export function Compare({ company, name, item, notes, one, onSwitch }: Props) {
   // 7 pairs look the same after rounding, so they are written in full
   const alike = [0, 1].some((i) => item.mixed[i] !== item.same[i] && money(item.mixed[i]) === money(item.same[i]));
   const amount = (v: number) => (alike ? `$${v.toLocaleString("en-US")}` : money(v));
-  const used = (paper: Paper, i: number) => (one ? paper.filing === item.sameFrom : paper.filing === item.mixedFrom[i]);
+  const used = (paper: Paper, i: number) => (one ? paper.filing === item.sameFrom : paper.filing === source(item, i));
   const sheets = papers(item);
 
   return (
