@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from "react";
-import { Compare } from "./Compare";
+import { Answers } from "./Answers";
+import { TwoWays } from "./charts";
+import reasons from "../../results/reasons.json";
 import names from "../../src/names.json";
-import { change, year } from "./format";
+import { month, report, year } from "./format";
 import type { Company } from "./types";
 
 const words = (s: string) => s.toLowerCase().replace(/&/g, " ").replace(/['’.]/g, "").split(/[^a-z0-9]+/).filter((w) => w && w !== "and");
@@ -16,17 +18,19 @@ const EXTRA = new Set("inc corp corporation company co ltd plc the revenue sales
 const bare = (s: string) => words(s).filter((w) => !EXTRA.has(w) && !/^(19|20)\d\d$/.test(w)).join("") || key(s);
 const EXAMPLES = [["IBM", 51143], ["General Electric", 40545], ["Pfizer", 78003], ["Dollar Tree", 935703], ["AIG", 5272], ["RTX", 101829]] as const;
 
+/** One report does not remove the effect of a business that was bought */
+const BOUGHT: Record<string, string> = { "101829 2020-12-31 revenue": "Most of this rise is the merger with Raytheon. Without such changes, sales fell by $10.4 billion." };
+const PLAIN: Record<string, string> = { revenue: "sales" };
+
 export function Search({ start }: { start: Company }) {
   const [all, setAll] = useState<Company[] | "failed" | null>(null);
   const [text, setText] = useState("");
   const [company, setCompany] = useState(start);
   const [at, setAt] = useState(0);
-  const [one, setOne] = useState(false);
   const asked = useRef<Promise<Company[]> | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const input = useRef<HTMLInputElement>(null);
-  const drawing = useRef<HTMLDivElement>(null);
 
   function load(): Promise<Company[]> {
     if (!asked.current) {
@@ -53,19 +57,17 @@ export function Search({ start }: { start: Company }) {
   }
   const example = (id: number) => load().then((every) => { const c = every.find((x) => x.id === id); if (c) choose(c); }, () => undefined);
   const move = (from: Element | null, step: 1 | -1) => ((step === 1 ? from?.nextElementSibling : from?.previousElementSibling)?.querySelector("button"))?.focus();
-  function pick(i: number) {
-    setAt(i);
-    // on a phone the drawing is below the list, so it is brought into view
-    if (window.matchMedia("(max-width: 860px)").matches) requestAnimationFrame(() => drawing.current?.scrollIntoView({ block: "start" }));
-  }
   const item = company.reversed[at];
-  const times = company.checked === 1 ? "yearly comparison" : "yearly comparisons";
+  const name = EXAMPLES.find(([, id]) => id === company.id)?.[0] ?? company.name;
+  const why = item && reasons.find((r) => r.quote && r.id === company.id && item.measure === "revenue" && r.years[1] === item.years[1]);
+  const bought = item && BOUGHT[`${company.id} ${item.years[1]} ${item.measure}`];
+  const filings = item ? [...new Map([[item.mixedFrom[0], item.mixedFiled[0]], [item.mixedFrom[1], item.mixedFiled[1]], [item.sameFrom, item.sameFiled]])].sort((a, b) => a[1].localeCompare(b[1])) : [];
 
   return (
     <div className="search">
       <div className="finder">
-        <label htmlFor="company">Company name</label>
-        <input id="company" ref={input} type="search" autoComplete="off" value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value); }}
+        <label htmlFor="company" className="hidden">Company name</label>
+        <input id="company" ref={input} type="search" placeholder="Type a company name" autoComplete="off" value={text} onFocus={load} onChange={(e) => { load(); setText(e.target.value); }}
           onKeyDown={(e) => {
             if (e.key === "Escape") setText("");
             if (e.key === "Enter") load().then((every) => { const first = match(every)[0]; if (first) choose(first); }, () => undefined);
@@ -88,30 +90,35 @@ export function Search({ start }: { start: Company }) {
             {found.map((c) => (
               <li key={c.id}><button onClick={() => choose(c)}>
                 <span>{c.name}{found.some((o) => o !== c && o.name === c.name) && `, SEC number ${c.id}`}</span>
-                <span>{c.reversed.length} of {c.checked} reversed</span>
+                <span>{c.reversed.length ? `${c.reversed.length} wrong ${c.reversed.length === 1 ? "year" : "years"}` : "none wrong"}</span>
               </button></li>
             ))}
           </ul>
         )}
-        <p className="examples">{EXAMPLES.map(([name, id]) => <button key={id} onClick={() => example(id)}>{name}</button>)}</p>
-        <h3 ref={title} tabIndex={-1}>{company.name}</h3>
-        <p>
-          {company.reversed.length
-            ? `Taking the first or the newest number for each year reverses the direction in ${company.reversed.length} of ${company.checked} ${times}.`
-            : `Mixing reports does not reverse the direction in ${company.checked === 1 ? "the one yearly comparison" : `any of the ${company.checked} yearly comparisons`} I checked.`}
-        </p>
-        {company.reversed.length > 1 && (
-          <>
-            <p className="head"><span>Year and measure</span><span>Inside one report</span></p>
-            <ul className="years">
-              {company.reversed.map((r, i) => (
-                <li key={i}><button aria-pressed={i === at} onClick={() => pick(i)}><span>{year(r.years[1])}, {r.measure}</span><span>{change(r.same)}</span></button></li>
-              ))}
-            </ul>
-          </>
-        )}
+        <p className="examples">{EXAMPLES.map(([name, id]) => <button key={id} className="chip" aria-pressed={company.id === id} onClick={() => example(id)}>{name}</button>)}</p>
       </div>
-      <div ref={drawing}>{item && <Compare company={company.id} name={company.name} item={item} one={one} onSwitch={setOne} />}</div>
+      <div className="card">
+        <h3 ref={title} tabIndex={-1}>{item ? `Did ${name}'s ${PLAIN[item.measure] ?? item.measure} grow in ${item.years[1].slice(5, 7) === "12" ? "" : "the year to "}${year(item.years[1])}?` : company.name}</h3>
+        {company.reversed.length > 1 && (
+          <p className="chips" role="group" aria-label="Year and measure">
+            {company.reversed.map((r, i) => <button key={i} className="chip" aria-pressed={i === at} onClick={() => setAt(i)}>{year(r.years[1])} {PLAIN[r.measure] ?? r.measure}</button>)}
+          </p>
+        )}
+        {item ? (
+          <>
+            <TwoWays item={item} />
+            <Answers item={item} />
+            {bought && <p><b>{bought}</b></p>}
+            <details>
+              <summary>Why it changed, and the reports</summary>
+              {why?.quote && <blockquote cite={why.url ?? undefined}>“{why.quote}”</blockquote>}
+              <p>{why?.quote ? "This sentence is from the company's report. " : "A changed amount is usually normal accounting, for example after a business is sold. "}
+                The reports: {filings.map(([filing, filed], i) => <span key={filing}>{i > 0 && ", "}<a href={report(company.id, filing)}>filed {month(filed)}</a></span>)}.</p>
+              <p>I checked {company.checked} yearly comparisons for this company. The chart is for {year(item.years[0])} to {year(item.years[1])}.</p>
+            </details>
+          </>
+        ) : <p>Mixing reports does not change the direction in {company.checked === 1 ? "the one yearly comparison" : `any of the ${company.checked} yearly comparisons`} I checked.</p>}
+      </div>
     </div>
   );
 }

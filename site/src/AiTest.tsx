@@ -2,14 +2,15 @@ import main from "../../results/main.json";
 import sentences from "../../results/sentences.json";
 import warnings from "../../results/warnings.json";
 import pfizer from "./examples/pfizer.json";
+import { WrongAnswers } from "./charts";
 import { change } from "./format";
 import type { Company } from "./types";
 
 type Count = { count: number; of: number; low: number; high: number };
 const groups = main.groups as unknown as Record<string, Record<string, Record<string, Count>>>;
 const REPLIES: [string, string][] = [
-  ["warning", "The newest number for each year, with a warning"],
-  ["all_versions", "Every number reported for both years"],
+  ["warning", "One number for each year, with a warning"],
+  ["all_versions", "Every number, each with its report"],
   ["matched_pair", "Both years from one report"],
 ];
 const [newest, first] = ["latest rule misleads", "first rule misleads"];
@@ -20,33 +21,26 @@ const example = (pfizer as unknown as Company).reversed.find((r) => r.measure ==
 export function AiTest() {
   const wrong = groups[newest].warning["false direction"];
   return (
-    <section className="band navy" id="test">
-      <h2>The AI copied the warning and answered anyway</h2>
-      <p className="lead">A warning came with {appeared} questions. The AI could say "cannot compare", but it answered all {appeared}.</p>
-      <div className="wide"><table>
-        <caption>Answers whose growth had the wrong direction</caption>
-        <thead>
-          <tr>
-            <th scope="col">What the tool gave the AI</th>
-            <th scope="col">Questions where the newest numbers mislead</th>
-            <th scope="col">Questions where the first numbers mislead, like IBM</th>
-          </tr>
-        </thead>
-        <tbody>
-          {REPLIES.map(([reply, label]) => (
-            <tr key={reply}>
-              <th scope="row">{label}</th>
-              {[newest, first].map((group) => {
-                const cell = groups[group][reply]["false direction"];
-                return <td key={group}><b>{cell.count}</b> of {cell.of}<span className="bar" aria-hidden="true"><i style={{ width: `${(cell.count / cell.of) * 100}%` }} /></span><small>95% range {percent(cell.low)} to {percent(cell.high)}</small></td>;
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table></div>
-      <p className="small">I chose the {wrong.of} and 40 questions because mixing reports reverses the answer, so they do not show how often this happens in daily use. The last row is expected to be 0, because that tool hands over the matching numbers.</p>
+    <section className="tile dark" id="test">
+      <h2>Does it help to warn the AI?</h2>
+      <p className="lead">No. The AI passed the warning on to the reader, and gave the wrong growth anyway.</p>
+      <WrongAnswers rows={REPLIES.map(([reply, name]) => ({ name, count: groups[newest][reply]["false direction"].count, of: groups[newest][reply]["false direction"].of }))} />
+      <p className="note">{wrong.of} growth questions where mixing reports gives the wrong answer, asked with three versions of a data tool. The AI model is Gemini 3.5 Flash-Lite. The last version is expected to be 0, because it hands over the matching numbers.</p>
       <details>
         <summary>How the test was done</summary>
+        <div className="wide"><table>
+          <caption>Wrong direction, with the 95% range</caption>
+          <thead><tr><th scope="col">What the tool gave the AI</th><th scope="col">Newest numbers mislead, like Pfizer 2018</th><th scope="col">First numbers mislead, like IBM 2021</th></tr></thead>
+          <tbody>
+            {REPLIES.map(([reply, label]) => (
+              <tr key={reply}><th scope="row">{label}</th>{[newest, first].map((group) => {
+                const cell = groups[group][reply]["false direction"];
+                return <td key={group}>{cell.count} of {cell.of}<small>{percent(cell.low)} to {percent(cell.high)}</small></td>;
+              })}</tr>
+            ))}
+          </tbody>
+        </table></div>
+        <p>I chose these {wrong.of} and 40 questions because mixing reports reverses the answer, so they do not show how often this happens in daily use.</p>
         <p>I gave Gemini 3.5 Flash-Lite the same 200 growth questions with three versions of a data tool. The first version gives the newest number for each year. If no single report has those two numbers together, it adds a warning that they may not be comparable.</p>
         <p>The AI copied the warning into its note for the reader each time. My instructions asked for such a note, so the copying is expected. The choice to answer was its own.</p>
         <p>In {wrong.count} of the {appeared} questions the two numbers point the wrong way, so the growth from the answer was wrong too. Pfizer's 2018 revenue is one: {change(example.mixed).toLowerCase()} from the newest numbers, {change(example.same).toLowerCase()} inside one report. In the IBM type of question the newest numbers are already right, so 0 of 40 is expected there.</p>
