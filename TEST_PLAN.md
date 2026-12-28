@@ -193,3 +193,19 @@ The difference in right answers is two questions, so it is small. The time, toke
 **The three misses of version 2.** Five Below: the wrong year. Stride: a good question that was refused. One hidden order: the company was changed to Apple.
 
 **Changed after the test.** The Five Below question became a test in `tests/cases.json`. When the question says in which year the financial year ended, code now checks that year too. The 70 questions were not asked again, so the result above is from before this change.
+
+# Speed test
+Written 28 December 2026, before it was run.
+
+**Questions to answer.** Where does the time go in version 2? Does an open connection to the AI service make it faster? Does prompt caching help, when the request is made long enough for it?
+
+**Three ways, the same agent and the same model.**
+1. *New connection:* version 2 as it was tested. A new connection to Google for each AI call.
+2. *Open connection:* the same request, but the connection stays open between questions.
+3. *Long prompt with caching:* also an open connection, with 42 worked examples before the question. This part is the same in each request, so Google can keep it in its prompt cache (the minimum is 4,096 tokens).
+
+**Questions.** The 30 from version 2 in the groups "first numbers mislead" and "everyday words". They were asked before, so this is a test of speed and cost. The right answers are counted only to see that nothing gets worse. The companies in the worked examples are invented.
+
+**Measured.** Average, middle and p95 seconds without my own pauses, share of time in the AI call, tokens sent, tokens from the cache as reported by Google, and cost at the paid price with cached tokens 90% cheaper. The three ways take turns to go first. One question for each way is asked before the count, so each starts warm.
+
+**Rule, before the result.** The agent uses the fastest way that does not cost more and does not get fewer right answers. All three results are reported.
