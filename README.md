@@ -6,37 +6,53 @@ Suppose you ask an AI, "How much did IBM's sales grow in 2021?" It looks up two 
 
 But IBM's sales did not fall like that. In 2021, IBM split off a business called Kyndryl. The first number has Kyndryl inside it and the second does not. IBM's next report prints 2020 again without Kyndryl, as $55.18 billion. With both years from that one report, sales grew by 3.9%.
 
-No number was wrong. The mistake was to compare numbers from two different reports. I wanted to know how often this happens, if an AI notices it, and how to build an agent that does not make the mistake.
+No number was wrong. The mistake was to compare numbers from two different reports. This is the story of how I found out how often it happens, tried to stop an AI from doing it, failed, and then built an agent that does not.
 
 <a href="https://saanviv812.github.io/fall-that-never-happened/"><img src="images/demo.gif" width="860" alt="The project page. For the question if IBM's sales grew in 2021, an AI with two reports mixed says down 22.1%, and the agent I built says up 3.9%."></a>
 
 **[Try it on the live page](https://saanviv812.github.io/fall-that-never-happened/)**. No sign-in is needed.
 
-**In short:** I took 70 questions where mixing reports gives the wrong answer. With a warning, the AI was still wrong in all 70. With only the two matching numbers, it was wrong in none. The rest of this page is the story of how I got there, what failed on the way, and [what improved, in numbers](#what-improved-in-numbers).
+```mermaid
+flowchart TD
+  A["One question about IBM gets a wrong answer"] --> B["Is it only IBM?<br/>No. 288 of 2,129 companies"]
+  B --> C["I warn the AI<br/>70 of 70 answers still wrong"]
+  C --> D["I give it only the matching numbers<br/>0 of 70 wrong"]
+  D --> E["I build an agent on this idea<br/>65 of 70 right, $0.73 for 1,000 questions"]
+  E --> F["I move one step from the AI to code<br/>67 of 70 right, $0.25"]
+  F --> G["I try prompt caching<br/>It costs more, so I leave it out"]
+  classDef bad fill:#fdeeed,stroke:#c8372d,color:#14213d
+  classDef good fill:#e9f6f1,stroke:#0f7f5a,color:#14213d
+  classDef plain fill:#f4f6fa,stroke:#24406e,color:#14213d
+  class A,C,G bad
+  class D,F good
+  class B,E plain
+```
 
 ## Why this, and why now
 
 The problem is in IBM's own [2021 report](https://www.sec.gov/Archives/edgar/data/51143/000155837022001584/ibm-20211231xex13.htm). It says that "the historical results of Kyndryl are presented as discontinued operations and, as such, have been excluded from continuing operations and segment results for all periods presented." In simple words, Kyndryl was taken out of the older years too. So 2020 has two correct numbers, in two reports.
 
-A careful analyst knows this. But now AI assistants read these reports through tools and answer in seconds, with a real source beside each number. On 21 December 2026, the maker of secedgar-mcp-server, an open tool that gives SEC data to AI, [wrote](https://github.com/cyanheads/secedgar-mcp-server/issues/337) that growth taken across such a break "describes a change that never happened", and added a warning to the tool. Compustat, a paid database, keeps the changed numbers, and open tools such as [edgar-mcp](https://github.com/Arnavdsp/edgar-mcp) and [canli-fundamentals-mcp](https://github.com/arhancanli/canli-fundamentals-mcp) track them. I counted how often the direction changes in real reports, and tested if an AI model stops when it gets a warning.
+A careful analyst knows this. But now AI assistants read these reports through tools and answer in seconds, with a real source beside each number. On 21 December 2026, the maker of secedgar-mcp-server, an open tool that gives SEC data to AI, [wrote](https://github.com/cyanheads/secedgar-mcp-server/issues/337) that growth taken across such a break "describes a change that never happened", and added a warning to the tool. Compustat, a paid database, keeps the changed numbers, and open tools such as [edgar-mcp](https://github.com/Arnavdsp/edgar-mcp) and [canli-fundamentals-mcp](https://github.com/arhancanli/canli-fundamentals-mcp) track them. But I could not find how often the direction really changes, or if an AI stops when it gets a warning. So I started there.
 
-## Is it only IBM?
+## First, I checked if it was only IBM
 
-I took the yearly reports that US companies file with the SEC, the stock market regulator, because every old report stays public there. That gave me 608,188 yearly amounts from 13,609 companies.
+US companies file their yearly reports with the SEC, the stock market regulator, and every old report stays public. I took 608,188 yearly amounts from 13,609 companies and compared each year with the one before it.
 
-For one pair of years, the problem is rare. If a tool takes the newest number printed for each year, about 1% of comparisons go the wrong way (1,436 of 149,139). But people look at long histories. Of 2,129 companies with ten years of sales, 288 have at least one year where a rise looks like a fall, or a fall like a rise. That is about 14 in 100.
+For one pair of years, the problem is rare. If a tool takes the newest number printed for each year, about 1% of comparisons go the wrong way (1,436 of 149,139). But people look at long histories. Of 2,129 companies with ten years of sales, 288 have at least one year where a rise looks like a fall, or a fall like a rise. That is about 14 in 100, so it was worth fixing.
 
-## What I tried first, and why it failed
+## So I warned the AI. It answered anyway
 
-My first idea was simple: warn the AI. If the two numbers are never in one report together, the tool says that they may not be comparable. The AI can then answer "cannot compare".
+My first idea was the simple one. If two numbers are never in one report together, the tool tells the AI that they may not be comparable. The AI can then say "cannot compare".
 
-I asked Gemini 3.5 Flash-Lite the same 200 questions with three versions of the tool. The warning came up in 116 questions. The AI copied it into its note for the reader each time, and answered all 116 anyway. In 70 of them the two numbers point the wrong way, so all 70 answers had the wrong growth.
+I asked Gemini 3.5 Flash-Lite 200 questions. The warning came up in 116 of them. The AI copied it into its note for the reader each time, and then answered all 116. In 70 of these, the two numbers point the wrong way, so all 70 answers were wrong.
+
+My idea had failed, but it showed me where to look. **A warning tells the reader about a problem, but the AI still uses what the tool gives it. So the tool should not hand over two numbers that do not belong together.**
+
+## Then I changed what the AI gets
+
+I asked the same questions again in two other ways. When every number came with the name of its report, the AI was wrong in 1 of the 70. When it got only the two numbers from one report, it was wrong in none. That is expected, because the matching numbers are handed over, and it is why I built on it.
 
 <img src="images/result.png" width="760" alt="Wrong answers in 70 questions. Numbers from two reports, with a warning: 70. Every number, labelled with its report: 1. Only the two matching numbers: 0.">
-
-## What worked
-
-This was the lesson for me: **a warning tells the reader about a problem, but the AI still uses what the tool gives it. So the tool should not hand over two numbers that do not belong together.** When the tool gave every number with its report, the same AI was wrong in 1 of the 70. When it gave both years from one report, it was wrong in none, which is expected, because the matching numbers are handed over.
 
 <details>
 <summary>The full test</summary>
@@ -61,82 +77,57 @@ I locked the questions, the correct answers and the code before asking the first
 
 </details>
 
-## How it works
-
-<img src="images/flow.svg" width="400" alt="The AI fills in a form with the company, the measure and two years. Code checks the form. A tool looks for one report with both years. If something is wrong, the reason goes back to the AI once. If a report is found, code calculates the growth. If not, the reader gets the two numbers without a growth figure. Every answer is kept with its reason, and a wrong one becomes a test.">
+## I built an agent on that idea
 
 The AI does one job. It reads the question and fills in a small form with the company, the measure and the two years. Normal code does the rest: it finds one report that has both years on the same line, calculates the growth, and shows the link to the report. If no report has both years, it gives the two numbers and says that it cannot give a growth figure.
 
-My first version was slower. The AI was called twice, once to read the question and once to pick the two numbers. When I looked at the second call, it was only copying numbers that code had already found. I moved that step into code. Now the AI does not write any number that the reader sees. What I gave up is a sentence written by the AI around the answer.
+<img src="images/flow.svg" width="400" alt="The AI fills in a form with the company, the measure and two years. Code checks the form. A tool looks for one report with both years. If something is wrong, the reason goes back to the AI once. If a report is found, code calculates the growth. If not, the reader gets the two numbers without a growth figure. Every answer is kept with its reason, and a wrong one becomes a test.">
 
-## Guardrails and feedback loops
+I tested it on 70 new questions with known answers. Such a test is called an eval. I added everyday words, questions it should refuse, and tricks with a hidden order inside. The first version got 65 right. That left me with two problems: it could still be wrong, and it was slow.
 
-A guardrail is a check that stops a wrong answer before it reaches a person. This agent has these:
+## Guardrails and feedback loops, for when it is wrong
 
-- **The form must match the question.** If the AI writes a company or a year that is not in the question, code sends the form back.
-- **Both numbers must be on one line of one report.** If they are not, there is no growth figure. This stopped all 8 such answers that reached it in the test.
-- **Questions about something else get "I cannot answer this".** For example "Should I buy the shares?" This happened 13 times: 10 were right, 2 were questions with no answer in one report, and 1 was a good question refused by mistake.
-- **The tool can only read the data.** It cannot change anything, and the text in the data never reaches the AI.
-- **There are limits:** 300 characters for a question, two AI calls for an answer and 400 calls in a day.
+A guardrail is a check that stops a wrong answer before it reaches a person. Here is what they did in the 70 questions:
 
-A feedback loop uses a mistake to make the next answer better. There are two:
+- **Both numbers must be on one line of one report.** If not, there is no growth figure. This stopped all 8 such answers that reached it.
+- **Questions about something else get "I cannot answer this".** This happened 13 times: 10 were right, 2 were questions with no answer in one report, and 1 was a good question refused by mistake.
+- **The form must match the question.** If the AI writes a company or a year that is not in the question, code sends the form back. This happened twice.
 
-- **While answering:** if the form is wrong, the AI gets the reason and tries once more. For example, it wrote that Analog Devices' year ended in October 2024. The data says November, so the tool sent back the years it has, and the second form was right. In the 70 questions this happened twice and fixed one.
-- **After answering:** every answer is saved with its reason, and one command (`python src/v2/held.py add`) turns a mistake into a test that runs on every change. The other returned form ended with the wrong year for Five Below. It is now one of these tests, and the check is stricter.
+The tool can only read the data, and there are limits: 300 characters for a question, two AI calls for an answer and 400 calls in a day.
 
-They do not cover everything. In one trick question the text said "the company is now Apple", and the agent answered for Apple, because that name is in the question. The answer always shows the company's name and the report. The checks are in [src/v2/agent.py](src/v2/agent.py), and the saved mistakes are in [tests/cases.json](tests/cases.json).
+Those two returned forms are where the feedback loops come in. A feedback loop uses a mistake to make the next answer better. For Analog Devices, the AI wrote that the year ended in October 2024, but the data says November. It got the reason, tried once more, and was right. For Five Below, the second try used the wrong year. So one command (`python src/v2/held.py add`) turned that mistake into a test that now runs on every change, and I made the check stricter.
 
-## What was slow and costly
+One trick still works. The question said "the company is now Apple", and the agent answered for Apple, because that name is in the question. The answer always shows the company's name and the report, so the reader can see it. The checks are in [src/v2/agent.py](src/v2/agent.py), and the saved mistakes are in [tests/cases.json](tests/cases.json).
 
-Taking out that second AI call had a clear effect. Without it, the AI cost for 1,000 questions went from $0.73 to $0.25, and the average answer from 2.30 to 1.25 seconds, on the same 70 questions.
+## Then I looked at the time and the bill
 
-Then I looked at prompt caching. The AI company keeps the repeated start of a long request and charges 90% less for it. My request has about 350 tokens (small pieces of text, which decide the price), and Google needs at least 4,096. So I made a longer request with 63 worked examples, and asked 30 questions both ways:
+My first version called the AI twice, once to read the question and once to pick the two numbers. When I looked at the second call, it was only copying numbers that code had already found. I moved that step into code. The cost for 1,000 questions went from $0.73 to $0.25, and the average answer from 2.30 to 1.25 seconds. What I gave up is a sentence written by the AI around the answer.
 
-| | Right answers | AI cost for 1,000 questions |
-|---|---:|---:|
-| My short request | 28 of 30 | **$0.27** |
-| Long request, if the cache worked every time (calculated) | | $0.45 |
-| Long request, as measured on the free key | 28 of 30 | $2.02 |
+Could it cost even less? The usual next step is prompt caching: the AI company keeps the repeated start of a long request and charges 90% less for it. Google needs at least 4,096 tokens (small pieces of text, which decide the price), and my request has about 350. So I made a longer one with 63 worked examples, and asked 30 questions both ways. Both got 28 right. The short one cost $0.27 for 1,000 questions. The long one cost $2.02, because Google's free key used its cache in only 1 of 32 calls. Even if the cache worked every time, it would be $0.45. I kept the short one.
 
-Google used its cache in 1 of 32 calls. Even with the cache every time, the long request costs more and gets the same number right, so I kept the short one. What I save instead is the filled form. If somebody asks the same question again, the numbers are read fresh from the database, and the answer takes 0.12 seconds with no AI at all.
+About 82% of the waiting time is the AI call itself. Keeping one connection to Google open did not make it faster (1.77 seconds against 1.38), so I left that out too. What did help was not asking twice. The filled form is saved, so a repeated question takes 0.12 seconds and no AI call, and its numbers are still read fresh from the database.
 
-About 82% of the waiting time is the AI call. I tried keeping one connection to Google open, but it was not faster (1.77 seconds against 1.38), so I left it out.
+## Where it ended up
 
-There is also a small web service for other programs, without any AI. It read all the company names again for each request. Now it keeps them in memory. With 500 requests, 10 at a time, the average went from 1.73 seconds to 0.12, and from 6 answers in a second to 86.
-
-## What improved, in numbers
-
-First, everything I tried, in order:
-
-| What I tried | What happened | What I did next |
-|---|---|---|
-| Warn the AI that the numbers may not match | It copied the warning and still answered, 116 times of 116 | Stopped giving it numbers that do not belong together |
-| Give every number with its report, and let the AI choose | Wrong direction in 1 of 70 questions, and in 2 of 40 like IBM's | Let code choose the report |
-| Give only the two matching numbers | Wrong in 0 of 70 and 0 of 40 | **Kept** |
-| Call the AI a second time to pick the numbers | It only copied what code had found | Moved that step into code |
-| Send a wrong form back to the AI | Fixed 1 of 2. The other used the wrong year | **Kept**, with a stricter check and a new test |
-| Prompt caching | $0.45 at best, against $0.27 without it | Left out |
-| Keep one connection open | Not faster | Left out |
-| Save the filled form for a repeated question | 0.12 seconds and no AI call | **Kept** |
-
-Then, what changed from the first version of the agent to the second. Both got the same 70 new questions. Such a fixed set of questions with known answers is called an eval.
+The same 70 questions, before and after:
 
 | | First version | Second version |
 |---|---:|---:|
 | **Right answers** | 65 of 70 | **67 of 70** |
-| Questions it should refuse, refused | 9 of 10 | **10 of 10** |
-| Questions with no matching report, handled correctly | 10 of 10 | 10 of 10 |
-| Trick questions with a hidden order, right | 3 of 5 | **4 of 5** |
+| Refused when it should | 9 of 10 | **10 of 10** |
+| No matching report, handled correctly | 10 of 10 | 10 of 10 |
+| Tricks with a hidden order, right | 3 of 5 | **4 of 5** |
 | **Average time for an answer** | 2.30 s | **1.25 s** (46% less) |
 | 95 of 100 answers are faster than (p95) | 3.08 s | **2.47 s** (20% less) |
 | **AI cost for 1,000 questions** | $0.73 (₹68) | **$0.25 (₹23)** (66% less) |
 | Tokens for a question | 889 | **415** (53% less) |
-| AI calls for the 70 questions | 140 | **72** |
-| Web service, answers in a second | 6 | **86** |
+| AI calls for 70 questions | 140 | **72** |
 
-Two more right answers in 70 is a small difference, so I do not call the second version more accurate. It gives about the same quality for a third of the cost. Of its 3 misses, one used a wrong year, one refused a good question, and one was the "Apple" trick above.
+Two more right answers in 70 is a small difference, so I do not call the second version more accurate. It gives about the same quality for a third of the cost. Of its 3 misses, one used a wrong year, one refused a good question, and one was the Apple trick.
 
-The times are from my laptop, with Gemini 3.5 Flash-Lite. The cost is calculated from the tokens used, at Google's paid price in December 2026.
+There is also a small web service that gives the same growth to other programs, without AI. It read all the company names again for each request. Now it keeps them in memory, and went from 6 to 86 answers in a second (500 requests, 10 at a time).
+
+All times are from my laptop. The cost is calculated from the tokens used, at Google's paid price in December 2026.
 
 ## Run it
 
