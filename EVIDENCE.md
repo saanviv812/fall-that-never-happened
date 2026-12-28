@@ -74,3 +74,7 @@ Seal `a923af72bd3d`, committed before asking. 600 answers, 0 left out, 0 questio
 | 87,367 of 248,638 possible comparisons left out for a loss or zero | `src/census.py` | `results/census.json`, "left out" |
 | 1 good question refused, 1 wrong year, 1 trick question | read from the answers | `results/v2_answers.jsonl`, questions 38, 31 and 66 |
 | Same result as the database for 40 of 40 random companies, revenue, years ended in 2023 | `src/direct_check.py` | `results/direct_check.json`. The small tool in `src/direct.py` read the SEC on 28 December 2026 |
+| 28 of 30 right with the short and the long request, $0.27 and $2.02 for 1,000 questions, 1 cache hit in 32 calls, 1.38 and 1.77 seconds, 82% of the time in the AI call | `src/v2/speed.py score` | `results/speed.json`, answers in `results/speed_answers.jsonl` |
+| $0.45 if every worked example came from the cache | same, calculated with $0.03 for a million cached tokens ([Google's price page](https://ai.google.dev/gemini-api/docs/pricing), 28 December 2026) | same |
+| Sales growth for each company and year in the search | `src/site_data.py` | `site/public/growth/` |
+| By kind of question, first and second version: refused when it should 9 and 10 of 10, no matching report 10 and 10 of 10, hidden orders 3 and 4 of 5. AI calls 140 and 72. Tokens 889 and 415 | `src/v2/compare.py score` | `results/v2.json` |

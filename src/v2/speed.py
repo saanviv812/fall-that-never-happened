@@ -83,7 +83,7 @@ def ask() -> None:
                 try:
                     state = asyncio.run(second.build_agent(fill=caller).ainvoke({"question": q["question"]}))
                 except httpx.HTTPError as problem:  # not saved, so the next run asks it again
-                    print(q["id"], way, type(problem).__name__, flush=True)
+                    print(q["id"], way, getattr(getattr(problem, "response", None), "status_code", type(problem).__name__), flush=True)
                     continue
                 total = time.time() - began - sum(c["pause"] for c in caller.calls)
                 file.write(json.dumps({"id": q["id"], "way": way, "seconds": round(total, 3), "calls": caller.calls, "right": right(q, state["text"])}) + "\n")
@@ -104,6 +104,11 @@ def score() -> None:
                     "p95 seconds": round(float(np.percentile(seconds, 95)), 2), "share of time in the AI call": round(sum(model) / sum(seconds), 3), "AI calls": len(calls),
                     "input tokens for a call": round(sent / len(calls)), "input tokens from the prompt cache": cached, "share from the prompt cache": round(cached / sent, 3), "calls with a cache hit": sum(c["cached"] > 0 for c in calls),
                     "dollars per 1,000 questions": round(cost(cached), 4), "dollars per 1,000 without the cache discount": round(cost(0), 4), "rupees per 1,000 questions": round(cost(cached) * RUPEES, 1)}
+    # what prompt caching could give at best: the examples always come from the cache, at Google's price for cached tokens
+    short, long = out[WAYS[1]], out[WAYS[2]]
+    fixed = long["input tokens for a call"] - short["input tokens for a call"]
+    best = long["dollars per 1,000 without the cache discount"] - fixed * long["AI calls"] / long["answers"] * (PRICE_IN - PRICE_CACHED) / 1000
+    out["long prompt, calculated with every example from the cache"] = {"dollars per 1,000 questions": round(best, 4)}
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out, indent=1))
 

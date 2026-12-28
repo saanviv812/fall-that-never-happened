@@ -1,6 +1,6 @@
 """Small files for the page: every company, and each comparison whose direction reverses when reports are mixed.
 Run after census.py: .venv/Scripts/python src/site_data.py
-Out: site/public/companies.json, site/src/examples/ibm.json, dollar-tree.json and pfizer.json, the examples on the page"""
+Out: site/public/companies.json, site/public/growth/ with the yearly sales growth of each company, site/src/examples/ibm.json, dollar-tree.json and pfizer.json, the examples on the page"""
 import json
 import re
 
@@ -45,6 +45,21 @@ def reversals(row) -> dict | None:
             "same": [row.fair_prior, row.fair_now], "sameFrom": row.fair_accn, "sameFiled": row.fair_filed}
 
 
+FILES = 64  # the growth of all companies is split, so that a visitor loads one small file
+
+
+def yearly_growth(rows: pd.DataFrame) -> dict[int, list]:
+    """For each company, newest first: year end, growth of sales in percent from one report, that report.
+    Growth is left empty when two reports disagree on the direction."""
+    sales = rows[(rows.measure == "revenue") & (rows.fair_prior > 0)]
+    sales = sales.sort_values("fair_now", ascending=False).drop_duplicates(["company", "year_end"])  # the biggest line is the company's total
+    found: dict[int, list] = {}
+    for row in sales.sort_values("year_end", ascending=False).itertuples():
+        growth = None if row.fair_disagree else round((row.fair_now / row.fair_prior - 1) * 100, 1)
+        found.setdefault(int(row.company[3:13]), []).append([str(row.year_end)[:10], growth, row.fair_accn])
+    return found
+
+
 def main() -> None:
     db = duckdb.connect()
     annual = ROOT / "data/annual.parquet"
@@ -80,6 +95,10 @@ def main() -> None:
     public = ROOT / "site/public"
     public.mkdir(parents=True, exist_ok=True)
     (public / "companies.json").write_text(json.dumps(out, separators=(",", ":")))
+    (public / "growth").mkdir(exist_ok=True)
+    growth = yearly_growth(rows)
+    for part in range(FILES):
+        (public / f"growth/{part}.json").write_text(json.dumps({i: g for i, g in growth.items() if i % FILES == part}, separators=(",", ":")))
     (ROOT / "site/src/examples").mkdir(parents=True, exist_ok=True)
     for file, number in (("ibm", 51143), ("dollar-tree", 935703), ("pfizer", 78003)):
         one = next(c for c in out if c["id"] == number)

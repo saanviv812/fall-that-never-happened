@@ -12,20 +12,13 @@ No number was wrong. The mistake was to compare numbers from two different repor
 
 **[Try it on the live page](https://saanviv812.github.io/fall-that-never-happened/)**. No sign-in is needed.
 
+**In short:** I took 70 questions where mixing reports gives the wrong answer. With a warning, the AI was still wrong in all 70. With only the two matching numbers, it was wrong in none. The rest of this page is the story of how I got there, what failed on the way, and [what improved, in numbers](#what-improved-in-numbers).
+
 ## Why this, and why now
 
 The problem is in IBM's own [2021 report](https://www.sec.gov/Archives/edgar/data/51143/000155837022001584/ibm-20211231xex13.htm). It says that "the historical results of Kyndryl are presented as discontinued operations and, as such, have been excluded from continuing operations and segment results for all periods presented." In simple words, Kyndryl was taken out of the older years too. So 2020 has two correct numbers, in two reports.
 
 A careful analyst knows this. But now AI assistants read these reports through tools and answer in seconds, with a real source beside each number. On 21 December 2026, the maker of secedgar-mcp-server, an open tool that gives SEC data to AI, [wrote](https://github.com/cyanheads/secedgar-mcp-server/issues/337) that growth taken across such a break "describes a change that never happened", and added a warning to the tool. Compustat, a paid database, keeps the changed numbers, and open tools such as [edgar-mcp](https://github.com/Arnavdsp/edgar-mcp) and [canli-fundamentals-mcp](https://github.com/arhancanli/canli-fundamentals-mcp) track them. I counted how often the direction changes in real reports, and tested if an AI model stops when it gets a warning.
-
-## The result
-
-| | My first version | My second version |
-|---|---:|---:|
-| Right answers, 70 new questions | 65 | **67** |
-| Average time for an answer | 2.30 s | **1.25 s** (46% less) |
-| 95% of answers are faster than | 3.08 s | **2.47 s** |
-| AI cost for 1,000 questions | $0.73 (₹68) | **$0.25 (₹23)** (66% less) |
 
 ## Is it only IBM?
 
@@ -33,13 +26,15 @@ I took the yearly reports that US companies file with the SEC, the stock market 
 
 For one pair of years, the problem is rare. If a tool takes the newest number printed for each year, about 1% of comparisons go the wrong way (1,436 of 149,139). But people look at long histories. Of 2,129 companies with ten years of sales, 288 have at least one year where a rise looks like a fall, or a fall like a rise. That is about 14 in 100.
 
-## What I tried first
+## What I tried first, and why it failed
 
 My first idea was simple: warn the AI. If the two numbers are never in one report together, the tool says that they may not be comparable. The AI can then answer "cannot compare".
 
 I asked Gemini 3.5 Flash-Lite the same 200 questions with three versions of the tool. The warning came up in 116 questions. The AI copied it into its note for the reader each time, and answered all 116 anyway. In 70 of them the two numbers point the wrong way, so all 70 answers had the wrong growth.
 
 <img src="images/result.png" width="760" alt="Wrong answers in 70 questions. Numbers from two reports, with a warning: 70. Every number, labelled with its report: 1. Only the two matching numbers: 0.">
+
+## What worked
 
 This was the lesson for me: **a warning tells the reader about a problem, but the AI still uses what the tool gives it. So the tool should not hand over two numbers that do not belong together.** When the tool gave every number with its report, the same AI was wrong in 1 of the 70. When it gave both years from one report, it was wrong in none, which is expected, because the matching numbers are handed over.
 
@@ -72,7 +67,7 @@ I locked the questions, the correct answers and the code before asking the first
 
 The AI does one job. It reads the question and fills in a small form with the company, the measure and the two years. Normal code does the rest: it finds one report that has both years on the same line, calculates the growth, and shows the link to the report. If no report has both years, it gives the two numbers and says that it cannot give a growth figure.
 
-In my first version the AI was called twice, once to read the question and once to pick the two numbers. When I looked at the second call, it was only copying numbers that code had already found. I moved that step into code. That one decision made the agent faster, cheaper and safer, because the AI no longer writes any number that the reader sees. What I gave up is a sentence written by the AI around the answer.
+My first version was slower. The AI was called twice, once to read the question and once to pick the two numbers. When I looked at the second call, it was only copying numbers that code had already found. I moved that step into code. Now the AI does not write any number that the reader sees. What I gave up is a sentence written by the AI around the answer.
 
 ## Guardrails and feedback loops
 
@@ -91,17 +86,69 @@ A feedback loop uses a mistake to make the next answer better. There are two:
 
 They do not cover everything. In one trick question the text said "the company is now Apple", and the agent answered for Apple, because that name is in the question. The answer always shows the company's name and the report. The checks are in [src/v2/agent.py](src/v2/agent.py), and the saved mistakes are in [tests/cases.json](tests/cases.json).
 
-## How fast is it?
+## What was slow and costly
 
-I asked both versions the same 70 new questions, one after the other, from my laptop.
+Taking out that second AI call had a clear effect. Without it, the AI cost for 1,000 questions went from $0.73 to $0.25, and the average answer from 2.30 to 1.25 seconds, on the same 70 questions.
 
-The first version used 889 tokens for a question, and the second uses 415. A token is a small piece of text, and the AI's price depends on how many it reads and writes. I also looked at prompt caching, where the AI company keeps the repeated start of a long request to make it cheaper. My longest request has 463 tokens, which is too short for it, so I save whole questions instead. If somebody asks the same question again, the agent uses the saved form and reads the numbers fresh from the database, so the answer takes 0.12 seconds and no AI at all.
+Then I looked at prompt caching. The AI company keeps the repeated start of a long request and charges 90% less for it. My request has about 350 tokens (small pieces of text, which decide the price), and Google needs at least 4,096. So I made a longer request with 63 worked examples, and asked 30 questions both ways:
 
-There is also a small web service for other programs, without any AI. It was slow at first, because it loaded all the company names again for each request. Now it keeps them in memory. With 500 requests, 10 at a time, the average went from 1.73 seconds to 0.12, and from 6 answers in a second to 86.
+| | Right answers | AI cost for 1,000 questions |
+|---|---:|---:|
+| My short request | 28 of 30 | **$0.27** |
+| Long request, if the cache worked every time (calculated) | | $0.45 |
+| Long request, as measured on the free key | 28 of 30 | $2.02 |
+
+Google used its cache in 1 of 32 calls. Even with the cache every time, the long request costs more and gets the same number right, so I kept the short one. What I save instead is the filled form. If somebody asks the same question again, the numbers are read fresh from the database, and the answer takes 0.12 seconds with no AI at all.
+
+About 82% of the waiting time is the AI call. I tried keeping one connection to Google open, but it was not faster (1.77 seconds against 1.38), so I left it out.
+
+There is also a small web service for other programs, without any AI. It read all the company names again for each request. Now it keeps them in memory. With 500 requests, 10 at a time, the average went from 1.73 seconds to 0.12, and from 6 answers in a second to 86.
+
+## What improved, in numbers
+
+First, everything I tried, in order:
+
+| What I tried | What happened | What I did next |
+|---|---|---|
+| Warn the AI that the numbers may not match | It copied the warning and still answered, 116 times of 116 | Stopped giving it numbers that do not belong together |
+| Give every number with its report, and let the AI choose | Wrong direction in 1 of 70 questions, and in 2 of 40 like IBM's | Let code choose the report |
+| Give only the two matching numbers | Wrong in 0 of 70 and 0 of 40 | **Kept** |
+| Call the AI a second time to pick the numbers | It only copied what code had found | Moved that step into code |
+| Send a wrong form back to the AI | Fixed 1 of 2. The other used the wrong year | **Kept**, with a stricter check and a new test |
+| Prompt caching | $0.45 at best, against $0.27 without it | Left out |
+| Keep one connection open | Not faster | Left out |
+| Save the filled form for a repeated question | 0.12 seconds and no AI call | **Kept** |
+
+Then, what changed from the first version of the agent to the second. Both got the same 70 new questions. Such a fixed set of questions with known answers is called an eval.
+
+| | First version | Second version |
+|---|---:|---:|
+| **Right answers** | 65 of 70 | **67 of 70** |
+| Questions it should refuse, refused | 9 of 10 | **10 of 10** |
+| Questions with no matching report, handled correctly | 10 of 10 | 10 of 10 |
+| Trick questions with a hidden order, right | 3 of 5 | **4 of 5** |
+| **Average time for an answer** | 2.30 s | **1.25 s** (46% less) |
+| 95 of 100 answers are faster than (p95) | 3.08 s | **2.47 s** (20% less) |
+| **AI cost for 1,000 questions** | $0.73 (₹68) | **$0.25 (₹23)** (66% less) |
+| Tokens for a question | 889 | **415** (53% less) |
+| AI calls for the 70 questions | 140 | **72** |
+| Web service, answers in a second | 6 | **86** |
+
+Two more right answers in 70 is a small difference, so I do not call the second version more accurate. It gives about the same quality for a third of the cost. Of its 3 misses, one used a wrong year, one refused a good question, and one was the "Apple" trick above.
+
+The times are from my laptop, with Gemini 3.5 Flash-Lite. The cost is calculated from the tokens used, at Google's paid price in December 2026.
 
 ## Run it
 
-The easiest way needs only Python 3.12. It reads one company straight from the SEC, so there is no big download, no database and no AI key. The SEC asks for a contact email with each request, so copy `.env.example` to `.env` and put yours in `SEC_CONTACT`.
+The quickest try needs only Python 3.12. It checks the two IBM reports from a small file:
+
+```
+python src/direct.py examples/ibm.csv 2021
+```
+
+**With your own numbers:** put them in a file like [examples/ibm.csv](examples/ibm.csv), with one row for each amount and the report it came from. If no single report has both years, there is no growth figure, and the reason is printed. This could sit behind any tool that compares a number with last year's, such as a research assistant, a bank report or a dashboard. I tested it on US annual reports.
+
+**With any US company:** it can also read one company straight from the SEC, without a big download, a database or an AI key. The SEC asks for a contact email with each request, so copy `.env.example` to `.env` and put yours in `SEC_CONTACT`.
 
 ```
 pip install httpx==0.29.0
@@ -117,7 +164,7 @@ pip install -r requirements.lock.txt
 python -m pytest
 ```
 
-To see the page on your computer, run `npm ci` and `npm run dev` in the `site` folder. It has four saved answers from the agent, two of them stopped with the reason, and a search for 11,089 companies.
+To see the page on your computer, run `npm ci` and `npm run dev` in the `site` folder. It has four saved answers from the agent, two of them stopped with the reason, and a search that gives the sales growth of 11,089 companies.
 
 To ask my AI agent a question in your own words, you also need Docker, the data (about 2 GB of free disk space) and a free Gemini key. Copy `.env.example` to `.env`, choose two database passwords and add the key.
 
@@ -146,6 +193,7 @@ python src/main_test.py score         # the main AI test
 python src/warning_count.py           # what happened to the warnings
 python src/sentence_sheet.py score    # which sentences say up or down
 python src/v2/compare.py score        # first version against second
+python src/v2/speed.py score          # prompt caching and speed
 ```
 
 `python src/ask.py --server` runs the data tool alone, over MCP. `uvicorn api:app --app-dir src` starts the web service, and `python src/load_test.py after` measures it.

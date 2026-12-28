@@ -34,7 +34,7 @@ export function AiTest() {
           return <div key={reply}><p><span>{name}</span><b>{count} of {of} wrong</b></p><Near height={28}><Track row={{ name, count, of }} /></Near></div>;
         })}
       </div>
-      <p className="note">{wrong.of} questions where mixing reports gives a wrong answer, asked to Gemini 3.5 Flash-Lite. With the warning, the AI did not have the matching number, so the right reply was "cannot compare". With only the matching numbers, 0 is expected.</p>
+      <p className="note">I chose {wrong.of} questions where mixing reports gives a wrong answer, and asked them to Gemini 3.5 Flash-Lite. With the warning, the AI did not have the matching number, so the right reply was "cannot compare". With only the matching numbers, 0 is expected.</p>
       <details>
         <summary>How the test was done</summary>
         <div className="wide"><table>

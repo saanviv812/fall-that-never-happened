@@ -53,12 +53,12 @@ export function Pair({ item, values, kind }: { item: Reversal; values: [number, 
 }
 
 /** Wrong answers out of all the questions */
-export function Track({ row }: { row: { name: string; count: number; of: number } }) {
+export function Track({ row, color = "var(--wrong)" }: { row: { name: string; count: number; of: number }; color?: string }) {
   return (
     <BarChart responsive accessibilityLayer={false} data={[row]} layout="vertical" className="track" style={{ height: 28 }} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
       <XAxis type="number" hide domain={[0, row.of]} />
       <YAxis type="category" dataKey="name" hide />
-      <Bar dataKey="count" fill="var(--wrong)" barSize={28} radius={6} />
+      <Bar dataKey="count" fill={color} barSize={28} radius={6} />
     </BarChart>
   );
 }

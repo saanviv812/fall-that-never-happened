@@ -1,0 +1,60 @@
+{
+ "questions": 30,
+ "model": "gemini-3.5-flash-lite",
+ "price": {
+  "in": 0.3,
+  "cached": 0.03,
+  "out": 2.5
+ },
+ "new connection": {
+  "answers": 30,
+  "right": 28,
+  "average seconds": 1.38,
+  "middle seconds": 1.13,
+  "p95 seconds": 2.63,
+  "share of time in the AI call": 0.823,
+  "AI calls": 32,
+  "input tokens for a call": 352,
+  "input tokens from the prompt cache": 0,
+  "share from the prompt cache": 0.0,
+  "calls with a cache hit": 0,
+  "dollars per 1,000 questions": 0.268,
+  "dollars per 1,000 without the cache discount": 0.268,
+  "rupees per 1,000 questions": 24.9
+ },
+ "open connection": {
+  "answers": 29,
+  "right": 27,
+  "average seconds": 1.77,
+  "middle seconds": 1.27,
+  "p95 seconds": 3.11,
+  "share of time in the AI call": 0.86,
+  "AI calls": 31,
+  "input tokens for a call": 353,
+  "input tokens from the prompt cache": 0,
+  "share from the prompt cache": 0.0,
+  "calls with a cache hit": 0,
+  "dollars per 1,000 questions": 0.2683,
+  "dollars per 1,000 without the cache discount": 0.2683,
+  "rupees per 1,000 questions": 24.9
+ },
+ "long prompt with caching": {
+  "answers": 30,
+  "right": 28,
+  "average seconds": 1.79,
+  "middle seconds": 1.39,
+  "p95 seconds": 3.93,
+  "share of time in the AI call": 0.867,
+  "AI calls": 32,
+  "input tokens for a call": 5945,
+  "input tokens from the prompt cache": 3892,
+  "share from the prompt cache": 0.02,
+  "calls with a cache hit": 1,
+  "dollars per 1,000 questions": 2.0232,
+  "dollars per 1,000 without the cache discount": 2.0582,
+  "rupees per 1,000 questions": 187.9
+ },
+ "long prompt, calculated with every example from the cache": {
+  "dollars per 1,000 questions": 0.4477
+ }
+}

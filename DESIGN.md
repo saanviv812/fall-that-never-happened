@@ -18,8 +18,11 @@
 3. What is the right way? The two reports, with the numbers to use marked.
 4. Is it only IBM? 14 of 100 squares.
 5. Can we simply warn the AI? Three bars.
-6. How does my agent work? Three steps, then the result beside the first version.
-7. Try another company.
+6. How does my agent work? Three steps, then saved answers to open.
+7. What stops a wrong answer? How often each check acted, and how a mistake is used.
+8. What was slow and costly? Before and after, then the prompt caching test.
+9. Try another company.
+10. Where can this be used? One command for a reader's own numbers.
 
 ## Why each picture
 | Data | Picture | Reason |
@@ -28,6 +31,7 @@
 | Exact printed numbers | Two reports as paper | The point is where each number is printed |
 | 14 in 100 | 100 squares | A share is easier to see as a count |
 | 70, 1 and 0 wrong of 70 | Bars on a full track | The track shows all 70 questions |
+| Three costs for the same questions | Bars from zero with one scale | The shortest bar is the choice that was made |
 | Two years, wrong and right | Two small bar charts with one scale | The heights can be compared between the two |
 
 Recharts draws the bars.

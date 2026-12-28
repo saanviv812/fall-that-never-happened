@@ -2,6 +2,8 @@ import counts from "../../results/page_counts.json";
 import reasons from "../../results/reasons.json";
 import { Agent } from "./Agent";
 import { AiTest } from "./AiTest";
+import { Checks } from "./Checks";
+import { Cost } from "./Cost";
 import { TakeOut } from "./TakeOut";
 import { change } from "./format";
 import ibm from "./examples/ibm.json";
@@ -33,7 +35,7 @@ export function App() {
     <>
       <header className="nav">
         <b>The fall that never happened</b>
-        <nav aria-label="Parts of this page"><a href="#why">Why</a><a href="#test">The test</a><a href="#agent">My agent</a><a className="pill" href="#check">Try a company</a></nav>
+        <nav aria-label="Parts of this page"><a href="#why">Why</a><a href="#test">The test</a><a href="#agent">My agent</a><a href="#checks">Checks</a><a href="#cost">Time and cost</a><a className="pill" href="#check">Try a company</a></nav>
       </header>
       <main>
         <section className="tile first">
@@ -71,7 +73,7 @@ export function App() {
           <h2>Is it only IBM?</h2>
           <p className="lead">No. About {hundred} in 100 US companies have at least one year where mixing reports turns growth into a fall, or a fall into growth.</p>
           <Hundred hits={hundred} />
-          <p className="note">{trend.newest} of the {n(trend.of)} companies with ten years of sales, 2014 to 2023, when a tool takes the newest number for each year. When it takes the first number, as in the IBM example, it is {trend.first}. Both ways can mix two reports.</p>
+          <p className="note">{trend.newest} of the {n(trend.of)} companies with ten years of sales, 2014 to 2023, when a tool takes the newest number for each year. When it takes the first number, as in the IBM example, it is {trend.first}. Both ways can mix two reports. For one company and one pair of years, it is about 1 in 100.</p>
           <details>
             <summary>What is counted</summary>
             <p>A year is wrong when the mixed amounts go up and a single report says down, or the other way round. These companies have at least nine yearly comparisons of revenue from 2014 to 2023.</p>
@@ -85,10 +87,22 @@ export function App() {
 
         <Agent />
 
+        <Checks />
+
+        <Cost />
+
         <section className="tile" id="check">
           <h2>Try another company</h2>
-          <p className="lead">Pick any of {n(counts.companies)} US companies to see if mixing reports gives a wrong answer. Code worked these out earlier, so no AI runs here.</p>
+          <p className="lead">Type a company, or a question such as "Did Apple's sales grow in 2023?" The answers for {n(counts.companies)} US companies were worked out by code, so no AI runs here.</p>
           <Search start={dollarTree as unknown as Company} />
+        </section>
+
+        <section className="tile grey">
+          <h2>Where can this be used?</h2>
+          <p className="lead">In any tool that compares a number with last year's: research assistants, bank reports, dashboards.</p>
+          <p className="body near">The check also works alone. Give it a file with each number and the report it came from. It needs only Python, and nothing is sent anywhere.</p>
+          <pre><code>python src/direct.py examples/ibm.csv 2021</code></pre>
+          <p className="note">Tested with US annual reports. The <a href="https://github.com/saanviv812/fall-that-never-happened#run-it">README</a> shows how to add your own numbers.</p>
         </section>
       </main>
 

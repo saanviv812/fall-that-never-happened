@@ -209,3 +209,17 @@ Written 28 December 2026, before it was run.
 **Measured.** Average, middle and p95 seconds without my own pauses, share of time in the AI call, tokens sent, tokens from the cache as reported by Google, and cost at the paid price with cached tokens 90% cheaper. The three ways take turns to go first. One question for each way is asked before the count, so each starts warm.
 
 **Rule, before the result.** The agent uses the fastest way that does not cost more and does not get fewer right answers. All three results are reported.
+
+## Result of the speed test, 28 December 2026
+| | New connection | Open connection | Long prompt with caching |
+|---|---:|---:|---:|
+| Answers | 30 | 29 | 30 |
+| Right | 28 | 27 | 28 |
+| Average, middle and p95 seconds | 1.38, 1.13, 2.63 | 1.77, 1.27, 3.11 | 1.79, 1.39, 3.93 |
+| Input tokens for a call | 352 | 353 | 5,945 |
+| Calls with a cache hit | 0 of 32 | 0 of 31 | 1 of 32 |
+| Cost of 1,000 questions | $0.268 | $0.268 | $2.023 |
+
+By the rule above, the agent stays as it was: a new connection and the short request. If every worked example came from the cache, the long prompt would cost $0.448. This is calculated from Google's price and not measured.
+
+The free service refused some calls (codes 429 and 503), and these were asked again in later runs on the same day. One question was refused each time for the open connection, so it has 29 answers. The runs were at different minutes, so small differences in time should not be read as real.

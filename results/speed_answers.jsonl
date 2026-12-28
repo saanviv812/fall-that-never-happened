@@ -1,0 +1,89 @@
+{"id": 15, "way": "new connection", "seconds": 3.361, "calls": [{"seconds": 2.6708524227142334, "pause": 3.9205663204193115, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 15, "way": "open connection", "seconds": 0.955, "calls": [{"seconds": 0.7655296325683594, "pause": 1.673354148864746, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 15, "way": "long prompt with caching", "seconds": 1.169, "calls": [{"seconds": 1.0154638290405273, "pause": 4.065080404281616, "in": 5944, "cached": 0, "out": 59}], "right": true}
+{"id": 16, "way": "open connection", "seconds": 0.72, "calls": [{"seconds": 0.5450940132141113, "pause": 3.860250949859619, "in": 351, "cached": 0, "out": 60}], "right": true}
+{"id": 16, "way": "long prompt with caching", "seconds": 0.864, "calls": [{"seconds": 0.7030293941497803, "pause": 4.308329343795776, "in": 5944, "cached": 0, "out": 60}], "right": true}
+{"id": 16, "way": "new connection", "seconds": 0.828, "calls": [{"seconds": 0.6832587718963623, "pause": 4.163564920425415, "in": 351, "cached": 0, "out": 60}], "right": true}
+{"id": 17, "way": "long prompt with caching", "seconds": 1.505, "calls": [{"seconds": 1.0631980895996094, "pause": 4.189998388290405, "in": 5943, "cached": 0, "out": 58}], "right": true}
+{"id": 17, "way": "new connection", "seconds": 0.842, "calls": [{"seconds": 0.6937687397003174, "pause": 3.5334203243255615, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 17, "way": "open connection", "seconds": 0.903, "calls": [{"seconds": 0.7554025650024414, "pause": 4.193854808807373, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 18, "way": "new connection", "seconds": 0.878, "calls": [{"seconds": 0.7250113487243652, "pause": 4.117271423339844, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 18, "way": "open connection", "seconds": 1.764, "calls": [{"seconds": 1.6059918403625488, "pause": 4.143101692199707, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 18, "way": "long prompt with caching", "seconds": 1.483, "calls": [{"seconds": 1.337500810623169, "pause": 3.2576708793640137, "in": 5944, "cached": 0, "out": 59}], "right": true}
+{"id": 19, "way": "open connection", "seconds": 1.203, "calls": [{"seconds": 1.037588357925415, "pause": 3.5416653156280518, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 19, "way": "long prompt with caching", "seconds": 1.156, "calls": [{"seconds": 1.0128798484802246, "pause": 3.81921124458313, "in": 5944, "cached": 0, "out": 59}], "right": true}
+{"id": 19, "way": "new connection", "seconds": 1.332, "calls": [{"seconds": 1.181774616241455, "pause": 3.8609843254089355, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 20, "way": "long prompt with caching", "seconds": 1.152, "calls": [{"seconds": 0.96317458152771, "pause": 3.6928298473358154, "in": 5942, "cached": 0, "out": 57}], "right": true}
+{"id": 20, "way": "new connection", "seconds": 0.778, "calls": [{"seconds": 0.6362001895904541, "pause": 3.864339590072632, "in": 349, "cached": 0, "out": 57}], "right": true}
+{"id": 20, "way": "open connection", "seconds": 1.495, "calls": [{"seconds": 1.3261992931365967, "pause": 4.241912364959717, "in": 349, "cached": 0, "out": 57}], "right": true}
+{"id": 21, "way": "open connection", "seconds": 1.504, "calls": [{"seconds": 1.2176544666290283, "pause": 4.157046318054199, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 22, "way": "open connection", "seconds": 1.273, "calls": [{"seconds": 1.057408332824707, "pause": 1.4735982418060303, "in": 351, "cached": 0, "out": 60}], "right": true}
+{"id": 22, "way": "long prompt with caching", "seconds": 3.025, "calls": [{"seconds": 2.757024049758911, "pause": 3.774571657180786, "in": 5944, "cached": 0, "out": 60}], "right": true}
+{"id": 22, "way": "new connection", "seconds": 0.846, "calls": [{"seconds": 0.655958890914917, "pause": 1.959150791168213, "in": 351, "cached": 0, "out": 60}], "right": true}
+{"id": 23, "way": "new connection", "seconds": 1.1, "calls": [{"seconds": 0.9067127704620361, "pause": 4.019262313842773, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 23, "way": "open connection", "seconds": 0.939, "calls": [{"seconds": 0.7587754726409912, "pause": 3.93756365776062, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 24, "way": "new connection", "seconds": 1.12, "calls": [{"seconds": 0.9658570289611816, "pause": 4.091066837310791, "in": 353, "cached": 0, "out": 61}], "right": true}
+{"id": 24, "way": "open connection", "seconds": 1.85, "calls": [{"seconds": 1.6941685676574707, "pause": 3.8965511322021484, "in": 353, "cached": 0, "out": 61}], "right": true}
+{"id": 24, "way": "long prompt with caching", "seconds": 1.311, "calls": [{"seconds": 1.1230792999267578, "pause": 3.171980381011963, "in": 5946, "cached": 0, "out": 61}], "right": true}
+{"id": 25, "way": "open connection", "seconds": 1.759, "calls": [{"seconds": 1.5685851573944092, "pause": 3.702256441116333, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 25, "way": "new connection", "seconds": 1.21, "calls": [{"seconds": 1.0633513927459717, "pause": 3.9741320610046387, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 26, "way": "long prompt with caching", "seconds": 1.913, "calls": [{"seconds": 1.4939978122711182, "pause": 3.812657594680786, "in": 5945, "cached": 0, "out": 60}], "right": true}
+{"id": 26, "way": "new connection", "seconds": 1.261, "calls": [{"seconds": 0.9727463722229004, "pause": 3.0293309688568115, "in": 352, "cached": 0, "out": 61}], "right": true}
+{"id": 26, "way": "open connection", "seconds": 2.288, "calls": [{"seconds": 2.099073886871338, "pause": 3.8488399982452393, "in": 352, "cached": 0, "out": 61}], "right": true}
+{"id": 27, "way": "new connection", "seconds": 3.072, "calls": [{"seconds": 2.7341694831848145, "pause": 2.7506473064422607, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 28, "way": "long prompt with caching", "seconds": 1.202, "calls": [{"seconds": 1.036942720413208, "pause": 4.855145692825317, "in": 5944, "cached": 0, "out": 59}], "right": true}
+{"id": 28, "way": "new connection", "seconds": 1.057, "calls": [{"seconds": 0.8888583183288574, "pause": 3.8173654079437256, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 29, "way": "long prompt with caching", "seconds": 1.535, "calls": [{"seconds": 1.3540709018707275, "pause": 3.9648666381835938, "in": 5943, "cached": 0, "out": 58}], "right": true}
+{"id": 29, "way": "new connection", "seconds": 2.055, "calls": [{"seconds": 1.4647786617279053, "pause": 3.488565444946289, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 29, "way": "open connection", "seconds": 1.403, "calls": [{"seconds": 1.006181240081787, "pause": 2.9894654750823975, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 30, "way": "open connection", "seconds": 1.38, "calls": [{"seconds": 1.1858108043670654, "pause": 3.790079116821289, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 31, "way": "open connection", "seconds": 3.135, "calls": [{"seconds": 0.9532520771026611, "pause": 3.9961159229278564, "in": 339, "cached": 0, "out": 59}, {"seconds": 1.1248655319213867, "pause": 3.089825391769409, "in": 463, "cached": 0, "out": 59}], "right": false}
+{"id": 32, "way": "long prompt with caching", "seconds": 1.383, "calls": [{"seconds": 1.0364789962768555, "pause": 4.505831718444824, "in": 5932, "cached": 0, "out": 59}], "right": true}
+{"id": 32, "way": "new connection", "seconds": 1.178, "calls": [{"seconds": 0.9507477283477783, "pause": 3.675158977508545, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 32, "way": "open connection", "seconds": 1.202, "calls": [{"seconds": 0.9026219844818115, "pause": 3.8655333518981934, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 33, "way": "new connection", "seconds": 1.908, "calls": [{"seconds": 1.5097737312316895, "pause": 3.8473994731903076, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 33, "way": "open connection", "seconds": 1.157, "calls": [{"seconds": 0.793372392654419, "pause": 3.075943946838379, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 34, "way": "long prompt with caching", "seconds": 1.368, "calls": [{"seconds": 1.0482063293457031, "pause": 3.545846462249756, "in": 5933, "cached": 0, "out": 60}], "right": true}
+{"id": 34, "way": "new connection", "seconds": 1.139, "calls": [{"seconds": 0.9557418823242188, "pause": 3.676959276199341, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 36, "way": "new connection", "seconds": 1.894, "calls": [{"seconds": 1.6667869091033936, "pause": 4.653923511505127, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 36, "way": "open connection", "seconds": 1.011, "calls": [{"seconds": 0.8138964176177979, "pause": 3.1355555057525635, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 36, "way": "long prompt with caching", "seconds": 1.36, "calls": [{"seconds": 1.106872320175171, "pause": 4.017397880554199, "in": 5932, "cached": 0, "out": 59}], "right": true}
+{"id": 37, "way": "open connection", "seconds": 0.847, "calls": [{"seconds": 0.4887099266052246, "pause": 3.652308225631714, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 37, "way": "long prompt with caching", "seconds": 3.673, "calls": [{"seconds": 3.3278310298919678, "pause": 4.181070804595947, "in": 5933, "cached": 0, "out": 60}], "right": true}
+{"id": 37, "way": "new connection", "seconds": 1.79, "calls": [{"seconds": 1.5652666091918945, "pause": 1.3526415824890137, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 38, "way": "long prompt with caching", "seconds": 1.09, "calls": [{"seconds": 1.0092284679412842, "pause": 3.2269866466522217, "in": 5932, "cached": 0, "out": 35}], "right": false}
+{"id": 38, "way": "new connection", "seconds": 1.074, "calls": [{"seconds": 1.0033917427062988, "pause": 3.9385781288146973, "in": 339, "cached": 0, "out": 29}], "right": false}
+{"id": 38, "way": "open connection", "seconds": 0.868, "calls": [{"seconds": 0.7818281650543213, "pause": 3.965135097503662, "in": 339, "cached": 0, "out": 27}], "right": false}
+{"id": 39, "way": "new connection", "seconds": 1.044, "calls": [{"seconds": 0.6411468982696533, "pause": 4.067843675613403, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 40, "way": "open connection", "seconds": 1.752, "calls": [{"seconds": 1.5238010883331299, "pause": 4.820026874542236, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 40, "way": "long prompt with caching", "seconds": 1.389, "calls": [{"seconds": 1.156369924545288, "pause": 3.306211471557617, "in": 5932, "cached": 0, "out": 59}], "right": true}
+{"id": 40, "way": "new connection", "seconds": 1.024, "calls": [{"seconds": 0.8849105834960938, "pause": 3.6203854084014893, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 41, "way": "long prompt with caching", "seconds": 1.061, "calls": [{"seconds": 0.8883607387542725, "pause": 4.026463270187378, "in": 5932, "cached": 0, "out": 59}], "right": true}
+{"id": 41, "way": "new connection", "seconds": 1.093, "calls": [{"seconds": 0.9611117839813232, "pause": 3.941739082336426, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 42, "way": "new connection", "seconds": 0.996, "calls": [{"seconds": 0.6845123767852783, "pause": 4.059053182601929, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 42, "way": "open connection", "seconds": 1.163, "calls": [{"seconds": 0.8423709869384766, "pause": 4.094585657119751, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 43, "way": "open connection", "seconds": 0.985, "calls": [{"seconds": 0.7722804546356201, "pause": 4.798482656478882, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 44, "way": "long prompt with caching", "seconds": 1.101, "calls": [{"seconds": 0.9201517105102539, "pause": 4.76607084274292, "in": 5933, "cached": 0, "out": 60}], "right": true}
+{"id": 44, "way": "open connection", "seconds": 9.809, "calls": [{"seconds": 9.499954462051392, "pause": 3.6156985759735107, "in": 340, "cached": 0, "out": 59}], "right": true}
+{"id": 21, "way": "new connection", "seconds": 1.579, "calls": [{"seconds": 0.9987716674804688, "pause": 3.847616195678711, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 21, "way": "long prompt with caching", "seconds": 1.191, "calls": [{"seconds": 1.0433392524719238, "pause": 3.4701132774353027, "in": 5943, "cached": 0, "out": 58}], "right": true}
+{"id": 23, "way": "long prompt with caching", "seconds": 4.141, "calls": [{"seconds": 3.9953572750091553, "pause": 3.8345460891723633, "in": 5943, "cached": 0, "out": 58}], "right": true}
+{"id": 25, "way": "long prompt with caching", "seconds": 3.133, "calls": [{"seconds": 2.986625909805298, "pause": 0.8797307014465332, "in": 5944, "cached": 0, "out": 59}], "right": true}
+{"id": 27, "way": "open connection", "seconds": 3.065, "calls": [{"seconds": 2.881937265396118, "pause": 1.8913905620574951, "in": 350, "cached": 0, "out": 58}], "right": true}
+{"id": 28, "way": "open connection", "seconds": 3.062, "calls": [{"seconds": 2.910867214202881, "pause": 4.8161211013793945, "in": 351, "cached": 0, "out": 59}], "right": true}
+{"id": 31, "way": "long prompt with caching", "seconds": 3.065, "calls": [{"seconds": 1.568809986114502, "pause": 4.802545070648193, "in": 5932, "cached": 0, "out": 59}, {"seconds": 1.0602664947509766, "pause": 3.0689380168914795, "in": 6056, "cached": 0, "out": 59}], "right": false}
+{"id": 33, "way": "long prompt with caching", "seconds": 4.327, "calls": [{"seconds": 4.179117679595947, "pause": 4.019305944442749, "in": 5933, "cached": 0, "out": 60}], "right": true}
+{"id": 34, "way": "open connection", "seconds": 1.019, "calls": [{"seconds": 0.810185432434082, "pause": 0.6986265182495117, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 27, "way": "long prompt with caching", "seconds": 1.559, "calls": [{"seconds": 1.065610408782959, "pause": 3.6020989418029785, "in": 5943, "cached": 0, "out": 58}], "right": true}
+{"id": 30, "way": "new connection", "seconds": 1.105, "calls": [{"seconds": 0.9443652629852295, "pause": 3.4743783473968506, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 30, "way": "long prompt with caching", "seconds": 0.997, "calls": [{"seconds": 0.8511044979095459, "pause": 3.912565231323242, "in": 5932, "cached": 0, "out": 59}], "right": true}
+{"id": 31, "way": "new connection", "seconds": 1.764, "calls": [{"seconds": 0.9160630702972412, "pause": 4.021274089813232, "in": 339, "cached": 0, "out": 59}, {"seconds": 0.6511728763580322, "pause": 3.9543163776397705, "in": 463, "cached": 0, "out": 59}], "right": false}
+{"id": 41, "way": "open connection", "seconds": 1.022, "calls": [{"seconds": 0.8681468963623047, "pause": 4.748688459396362, "in": 339, "cached": 0, "out": 59}], "right": true}
+{"id": 42, "way": "long prompt with caching", "seconds": 1.406, "calls": [{"seconds": 1.259918451309204, "pause": 4.001078367233276, "in": 5932, "cached": 0, "out": 59}], "right": true}
+{"id": 43, "way": "long prompt with caching", "seconds": 1.389, "calls": [{"seconds": 1.2232284545898438, "pause": 3.6103248596191406, "in": 5933, "cached": 0, "out": 60}], "right": true}
+{"id": 43, "way": "new connection", "seconds": 1.235, "calls": [{"seconds": 1.0856735706329346, "pause": 3.625401020050049, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 44, "way": "new connection", "seconds": 0.736, "calls": [{"seconds": 0.6000351905822754, "pause": 3.7918002605438232, "in": 340, "cached": 0, "out": 60}], "right": true}
+{"id": 35, "way": "long prompt with caching", "seconds": 2.969, "calls": [{"seconds": 1.2763996124267578, "pause": 3.637138605117798, "in": 5932, "cached": 3892, "out": 59}, {"seconds": 1.070826530456543, "pause": 3.285597801208496, "in": 6056, "cached": 0, "out": 59}], "right": true}
+{"id": 35, "way": "new connection", "seconds": 2.085, "calls": [{"seconds": 1.0183258056640625, "pause": 3.799755096435547, "in": 339, "cached": 0, "out": 59}, {"seconds": 0.7797796726226807, "pause": 3.860805034637451, "in": 463, "cached": 0, "out": 59}], "right": true}
+{"id": 35, "way": "open connection", "seconds": 1.933, "calls": [{"seconds": 0.7997231483459473, "pause": 4.097760200500488, "in": 339, "cached": 0, "out": 59}, {"seconds": 0.8496870994567871, "pause": 4.076680660247803, "in": 463, "cached": 0, "out": 59}], "right": true}
+{"id": 39, "way": "long prompt with caching", "seconds": 0.848, "calls": [{"seconds": 0.6885945796966553, "pause": 4.879245042800903, "in": 5933, "cached": 0, "out": 60}], "right": true}
