@@ -127,3 +127,10 @@ def test_the_score_needs_no_figure_when_there_is_no_answer():
 def test_a_question_that_says_when_the_year_ended_gets_only_that_year():
     later = {**GOOD, "this_year_end": "2023-01", "last_year_end": "2022-01"}
     assert agent.form_problem(later, QUESTION) and not agent.form_problem(later, "How much did Dollar Tree grow in fiscal 2022?")
+
+
+def test_the_marking_catches_planted_wrong_answers():
+    from v2 import repeat
+    for question in ({"fair": [3.94]}, {"fair": [-22.1]}, {"fair": []}):
+        for kind, (text, should) in repeat.planted(question).items():
+            assert repeat.right(question, text) == should, kind

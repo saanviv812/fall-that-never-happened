@@ -223,3 +223,14 @@ Written 28 December 2026, before it was run.
 By the rule above, the agent stays as it was: a new connection and the short request. If every worked example came from the cache, the long prompt would cost $0.448. This is calculated from Google's price and not measured.
 
 The free service refused some calls (codes 429 and 503), and these were asked again in later runs on the same day. One question was refused each time for the open connection, so it has 29 answers. The runs were at different minutes, so small differences in time should not be read as real.
+
+# Repeat test
+Written 30 December 2026, before it was run.
+
+**Questions to answer.** Does the agent give the right answer every time, or only sometimes? Does the marking code catch wrong answers?
+
+**Marking code first, without AI.** For each of the 70 questions, answers are made on purpose: a correct one, an empty one, one with the opposite direction, one that is 5 points too high, and a refusal, or a figure where there should be none. The correct ones must pass and the others must fail. If the marking misses a kind, it is repaired in `src/v2/repeat.py`, the earlier answers are marked again, and both results are reported. The answers that were marked right on 28 December also get a second check: the link must be for the company in the question.
+
+**Repeats.** 20 of the 70 questions, drawn with a fixed seed. Each is asked three times to version 2 as it is today, with the stricter year check that was added after the first test. The saved form is not used, so the AI reads the question each time. All 20 are asked once, then all again.
+
+**Reported:** right in the first try, right at least once, and right every time, each out of 20. The last one is the main result. A failure of the service is not an answer and is asked again. The earlier 67 of 70 does not change. The agent is not changed after this test.

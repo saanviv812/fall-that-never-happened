@@ -1,0 +1,146 @@
+{
+ "planted": {
+  "marking used on 28 December": {
+   "correct": "70 of 70",
+   "empty": "50 of 70",
+   "refused": "50 of 50",
+   "opposite direction": "50 of 50",
+   "5 points too high": "50 of 50",
+   "a figure where there is none": "20 of 20"
+  },
+  "marking now": {
+   "correct": "70 of 70",
+   "empty": "70 of 70",
+   "refused": "50 of 50",
+   "opposite direction": "50 of 50",
+   "5 points too high": "50 of 50",
+   "a figure where there is none": "20 of 20"
+  }
+ },
+ "missed": [
+  [
+   "marking used on 28 December",
+   "empty",
+   45,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   46,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   47,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   48,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   49,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   50,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   51,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   52,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   53,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   54,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   55,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   56,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   57,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   58,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   59,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   60,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   61,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   62,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   63,
+   ""
+  ],
+  [
+   "marking used on 28 December",
+   "empty",
+   64,
+   ""
+  ]
+ ],
+ "right on 28 December": 67,
+ "of these, right with the marking now": 67,
+ "with a growth figure": 47,
+ "of these, the link is for the company in the question": 47
+}
